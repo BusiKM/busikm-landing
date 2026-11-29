@@ -44,6 +44,7 @@ export function Galeria({
 }) {
   const tor = useRef<HTMLDivElement>(null);
   const karty = useRef<(HTMLDivElement | null)[]>([]);
+  const dotyk = useRef<{ x: number; y: number } | null>(null);
   const bezRuchu = useBezRuchu();
   const [aktywny, setAktywny] = useState(0);
   // null = jeszcze nikt nie kliknął: decyduje ustawienie ruchu.
@@ -123,7 +124,22 @@ export function Galeria({
         onWheel={(e) => {
           if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 4) wstrzymaj();
         }}
-        onTouchMove={wstrzymaj}
+        // Pokaz staje tylko od przesunięcia w bok. Przewijanie strony palcem
+        // w pionie po galerii (na telefonie karta zajmuje prawie cały ekran)
+        // nie może go zatrzymać.
+        onTouchStart={(e) => {
+          dotyk.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }}
+        onTouchMove={(e) => {
+          const start = dotyk.current;
+          if (!start) return;
+          const dx = Math.abs(e.touches[0].clientX - start.x);
+          const dy = Math.abs(e.touches[0].clientY - start.y);
+          if (dx > 10 && dx > dy) {
+            dotyk.current = null;
+            wstrzymaj();
+          }
+        }}
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-(--wciecie) [scroll-padding-inline:var(--wciecie)] [scrollbar-width:none] lg:gap-6 [&::-webkit-scrollbar]:hidden"
       >
         {slajdy.map((s, i) => {

@@ -311,7 +311,41 @@
     }
   }
 
+  /* --- Galeria „Co wyróżnia BusiKM.” ---------------------------------------
+     Postęp aktywnej kropki: koniec animacji przesuwa galerię na kolejny
+     slajd (Galeria.tsx), więc pauza animacji jest zarazem pauzą galerii. */
+  .postep-slajdu {
+    animation-name: postep-slajdu;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    transform-origin: left center;
+  }
+
+  @keyframes postep-slajdu {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Błysk aparatu na slajdzie z paragonem. */
+  .blysk {
+    animation: blysk 420ms ease-out both;
+  }
+
+  @keyframes blysk {
+    from {
+      opacity: 0.95;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .blysk,
     .ikona-unosi,
     .wchodzi,
     .menu-wchodzi,

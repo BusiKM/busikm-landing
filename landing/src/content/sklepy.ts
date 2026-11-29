@@ -73,6 +73,13 @@ export const iosWSklepie = process.env.NEXT_PUBLIC_IOS_W_SKLEPIE === '1';
 export const pasekAppStore = true;
 
 /**
+ * Czy kierowca z iPhone'em pobierze dziś aplikację. Sama flaga App Store
+ * nie wystarcza: dopóki stoi pasek „chwilowo niedostępna”, instrukcje
+ * mówią to samo co pasek, a nie odsyłają do App Store.
+ */
+export const iosDoPobrania = iosWSklepie && !pasekAppStore;
+
+/**
  * Głowa robota i znak słowny Android w hero (`MarkaAndroid`) oraz nota
  * o licencji robota w stopce. Pliki z Partner Marketing Hub są poufne do
  * akceptacji zespołu marki Android (zgłoszenie a384508e8b7b), a repozytorium

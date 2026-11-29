@@ -23,12 +23,16 @@ const TEKSTY: Tlumaczenia<{ nadtytul: string; naglowekPytan: string; pytania: Py
         'Automatycznie, na maila, po każdej opłacie. Z NIP-em, który podałeś przy zakładaniu konta. Ceny w cenniku są netto, na fakturze doliczamy 23% VAT.',
       ],
       [
+        'Czy do okresu próbnego potrzebna jest karta?',
+        'Nie. 14 dni próby zaczyna się po potwierdzeniu adresu e-mail, bez karty. Kartę podajesz dopiero wtedy, gdy wybierzesz plan.',
+      ],
+      [
         'Co po 14 dniach?',
         'Jeśli w trakcie próby wybrałeś plan i podałeś kartę, pierwsza opłata schodzi dopiero po okresie próbnym. Jeśli nie, konto przechodzi w tryb tylko do odczytu - nic nie ginie.',
       ],
       [
         'Mogę zmienić plan w trakcie?',
-        'Tak, w obie strony. Różnicę rozliczamy proporcjonalnie do dni.',
+        'Tak, w obie strony. Wyższy plan działa od razu, a dopłatę za resztę opłaconego okresu pobieramy z karty. Niższy plan wchodzi z końcem opłaconego okresu. W okresie próbnym każda zmiana działa od razu i bez dopłaty.',
       ],
       [
         'Jak rezygnuję?',
@@ -49,12 +53,16 @@ const TEKSTY: Tlumaczenia<{ nadtytul: string; naglowekPytan: string; pytania: Py
         'Automatically, by email, after every payment. With the tax ID (NIP) you gave when you set up your account. Prices on this page are net, and the invoice adds 23% VAT.',
       ],
       [
+        'Do I need a card for the trial?',
+        'No. The 14-day trial starts once you confirm your email address, with no card. You add a card only when you pick a plan.',
+      ],
+      [
         'What happens after 14 days?',
         'If you picked a plan and added a card during the trial, the first payment is taken only once the trial ends. If you didn’t, your account switches to read-only - nothing is lost.',
       ],
       [
         'Can I change plans along the way?',
-        'Yes, in both directions. We settle the difference pro rata, by the day.',
+        'Yes, in both directions. A higher plan works straight away, and we charge your card for the rest of the period you’ve paid for. A lower plan starts at the end of the paid period. During the trial, every change works straight away and costs nothing extra.',
       ],
       [
         'How do I cancel?',

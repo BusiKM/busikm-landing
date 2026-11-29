@@ -87,11 +87,13 @@ export function Wyrozniki({
           type="button"
           onClick={() => okno.current?.close()}
           aria-label={teksty.zamknij}
-          className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-full bg-line-dark-2 text-paper transition-colors hover:bg-[#4a4a52] motion-reduce:transition-none lg:top-6 lg:right-6"
+          className="absolute top-4 right-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-full bg-line-dark-2/85 text-paper backdrop-blur-md transition-colors hover:bg-[#4a4a52] motion-reduce:transition-none lg:top-6 lg:right-6"
         >
           <X className="size-5" strokeWidth={2.25} aria-hidden />
         </button>
-        <div className="flex h-full items-center justify-center px-4 lg:px-[13vw]">
+        {/* Telefon obrócony poziomo: film zajmuje cały ekran, bez marginesów
+            i zaokrągleń, a krzyżyk leży na nim. */}
+        <div className="flex h-full items-center justify-center px-4 lg:px-[13vw] [@media(orientation:landscape)_and_(max-height:540px)]:px-0">
           <video
             ref={wideo}
             src={film.src}
@@ -100,7 +102,7 @@ export function Wyrozniki({
             controls
             playsInline
             preload="none"
-            className="block aspect-video w-full max-w-[calc((100dvh-144px)*16/9)] rounded-card bg-ink object-contain"
+            className="block aspect-video w-full max-w-[calc((100dvh-144px)*16/9)] rounded-card bg-ink object-contain [@media(orientation:landscape)_and_(max-height:540px)]:aspect-auto [@media(orientation:landscape)_and_(max-height:540px)]:h-full [@media(orientation:landscape)_and_(max-height:540px)]:max-w-none [@media(orientation:landscape)_and_(max-height:540px)]:rounded-none"
           />
         </div>
       </dialog>

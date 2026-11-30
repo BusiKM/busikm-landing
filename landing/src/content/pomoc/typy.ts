@@ -55,6 +55,11 @@ export type Artykul = {
   tytul: string;
   /** Jedno zdanie: co czytelnik będzie umiał po przeczytaniu. */
   lead: string;
+  /**
+   * Opis dla wyszukiwarki, gdy `lead` jest za krótki (poniżej ~70 znaków)
+   * albo za długi (powyżej ~155) na wynik w Google. Bez niego opisem jest `lead`.
+   */
+  opisSeo?: string;
   /** Kto to robi – pokazujemy jako etykiety pod tytułem. */
   role: Rola[];
   /** Ścieżka w aplikacji, np. „Kierowcy → Zaproś kierowcę". */

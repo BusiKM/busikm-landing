@@ -229,6 +229,8 @@ export const artykulyKsiegowosc: Artykul[] = [
     kategoria: 'ksiegowosc',
     tytul: 'Raporty',
     lead: 'Siedem zakładek. Każda pokazuje jedną rzecz, o którą i tak pytasz.',
+    opisSeo:
+      'Raporty w BusiKM: wynik, klienci, zlecenia, flota, kierowcy, koszty i należności. Porównanie okresów i pobieranie do PDF, Excela albo CSV.',
     role: ['wlasciciel', 'ksiegowa'],
     gdzie: 'Raporty',
     rozdzialy: [

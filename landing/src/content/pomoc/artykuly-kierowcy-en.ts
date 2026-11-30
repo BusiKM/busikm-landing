@@ -81,6 +81,8 @@ export const artykulyKierowcyEn: Artykul[] = [
     kategoria: 'kierowcy',
     tytul: 'The driver’s first sign-in',
     lead: 'What the driver does on their own phone to get into the app.',
+    opisSeo:
+      'First sign-in to the BusiKM Kierowca app: install it, enter the invitation code from the email, set your own password and allow location. About five minutes.',
     role: ['kierowca'],
     gdzie: 'The BusiKM Driver app (BusiKM Kierowca)',
     czas: 'Five minutes',
@@ -327,6 +329,8 @@ export const artykulyKierowcyEn: Artykul[] = [
     kategoria: 'kierowcy',
     tytul: 'Working time, breaks and rest',
     lead: 'Driving and other work log themselves, and you switch on a break or rest with one button. On international jobs the phone reminds you 15 minutes before a break is due.',
+    opisSeo:
+      'Driving and other work log themselves, and you switch on a break or rest with one button. On international jobs the phone reminds you 15 minutes ahead.',
     role: ['kierowca', 'wlasciciel'],
     gdzie: 'BusiKM Driver app → Me → Working time (BusiKM Kierowca → Ja → Czas pracy)',
     rozdzialy: [

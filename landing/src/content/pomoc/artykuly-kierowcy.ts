@@ -81,6 +81,8 @@ export const artykulyKierowcy: Artykul[] = [
     kategoria: 'kierowcy',
     tytul: 'Pierwsze logowanie kierowcy',
     lead: 'Co kierowca robi na swoim telefonie, żeby wejść do aplikacji.',
+    opisSeo:
+      'Pierwsze logowanie w aplikacji BusiKM Kierowca: instalacja, kod zaproszenia z maila, własne hasło i zgoda na lokalizację. Zajmuje około pięciu minut.',
     role: ['kierowca'],
     gdzie: 'Aplikacja BusiKM Kierowca',
     czas: 'Pięć minut',
@@ -325,6 +327,8 @@ export const artykulyKierowcy: Artykul[] = [
     kategoria: 'kierowcy',
     tytul: 'Czas pracy, przerwy i odpoczynek',
     lead: 'Jazda i praca zapisują się same, przerwę i odpoczynek włączasz jednym przyciskiem. Przy przewozie międzynarodowym telefon przypomina o przerwie 15 minut wcześniej.',
+    opisSeo:
+      'Jazda i praca zapisują się same, przerwę i odpoczynek włączasz jednym przyciskiem. W trasie za granicę telefon przypomni o przerwie 15 minut wcześniej.',
     role: ['kierowca', 'wlasciciel'],
     gdzie: 'Aplikacja BusiKM Kierowca → Ja → Czas pracy',
     rozdzialy: [

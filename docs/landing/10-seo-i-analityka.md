@@ -140,8 +140,24 @@ i podglądy na Vercelu nie zaśmiecają statystyk.
 5. **Profil firmy w Google** - jeśli ma być widoczność lokalna; wtedy dopisz
    `sameAs` w `schema.ts`.
 6. Sprawdź podgląd kafelka: Facebook Sharing Debugger, LinkedIn Post
-   Inspector. Oba trzymają obraz w pamięci - po podmianie `og-image`
-   trzeba wymusić odświeżenie.
+   Inspector. Oba trzymają obraz w pamięci po adresie, dlatego nowa grafika
+   dostaje nową nazwę pliku (`serwis.ogImage` w `seo.ts`, osobno PL i EN).
+   Stara nazwa z nowym obrazem zostałaby w kafelkach do ręcznego odświeżenia.
+
+## Obraz podglądu (OG)
+
+`public/og-image/busikm-pl.jpg` (polski) i `busikm-pl-en.jpg` (angielski,
+odznaki sklepów po angielsku), 1200 × 630. Wygląd jak hero i okładka na
+Facebooku: niebieskie tło #0b5fff z winietą i poświatą, rozsypane ikony
+BusiKM Kierowca, napis busikm.pl, pod nim oficjalne odznaki App Store
+i Google Play bez przeróbek. Wymiary `og:image:width/height` czyta z pliku
+`src/lib/metadata.ts`, brak pliku zatrzymuje build. Strony serii „5 kroków”
+(`/itd`, `/ksef`, `/kalkulator`) mają własne obrazy `krok-*.png`.
+
+## Opisy w wynikach wyszukiwania
+
+Opis strony ma 70-155 znaków. Artykuł pomocy bierze opis z `lead`, a gdy
+`lead` jest za krótki albo za długi na wynik w Google, z pola `opisSeo`.
 
 ## Czego świadomie nie ma
 

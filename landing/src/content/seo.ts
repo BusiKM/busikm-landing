@@ -15,7 +15,7 @@ export const serwis = {
   url: 'https://busikm.pl',
   nazwa: 'BusiKM',
   /**
-   * Obraz do podglądu w mediach społecznościowych – w `public/`. Adres pliku
+   * Obraz do podglądu w mediach społecznościowych, w `public/`. Adres pliku
    * zmieniamy przy każdej nowej grafice: Facebook i LinkedIn trzymają obraz
    * w pamięci po adresie, więc nowa nazwa to nowy kafelek bez ręcznego
    * odświeżania. Wersja angielska ma odznaki sklepów po angielsku.

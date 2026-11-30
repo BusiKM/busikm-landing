@@ -71,7 +71,7 @@ const obrazy = {
 for (const j of ['pl', 'en'] as const) {
   if (!obrazy[j]) {
     // Lepiej zatrzymać budowanie niż wypuścić stronę z podglądem, którego nie
-    // ma albo którego wymiary są zmyślone – błąd zobaczymy w logu wdrożenia,
+    // ma albo którego wymiary są zmyślone. Błąd zobaczymy w logu wdrożenia,
     // a nie dopiero w kafelku wklejonym na LinkedInie.
     throw new Error(
       `Nie udało się odczytać wymiarów obrazu podglądu: public${serwis.ogImage[j]}`,

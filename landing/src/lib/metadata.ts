@@ -63,23 +63,28 @@ function wymiaryObrazu(plik: string): { width: number; height: number } | null {
   return null;
 }
 
-const obraz = wymiaryObrazu(serwis.ogImage);
+const obrazy = {
+  pl: wymiaryObrazu(serwis.ogImage.pl),
+  en: wymiaryObrazu(serwis.ogImage.en),
+};
 
-if (!obraz) {
-  // Lepiej zatrzymać budowanie niż wypuścić stronę z podglądem, którego nie
-  // ma albo którego wymiary są zmyślone – błąd zobaczymy w logu wdrożenia,
-  // a nie dopiero w kafelku wklejonym na LinkedInie.
-  throw new Error(
-    `Nie udało się odczytać wymiarów obrazu podglądu: public${serwis.ogImage}`,
-  );
+for (const j of ['pl', 'en'] as const) {
+  if (!obrazy[j]) {
+    // Lepiej zatrzymać budowanie niż wypuścić stronę z podglądem, którego nie
+    // ma albo którego wymiary są zmyślone. Błąd zobaczymy w logu wdrożenia,
+    // a nie dopiero w kafelku wklejonym na LinkedInie.
+    throw new Error(
+      `Nie udało się odczytać wymiarów obrazu podglądu: public${serwis.ogImage[j]}`,
+    );
+  }
 }
 
 /** Obraz podglądu w formie, jakiej oczekuje `Metadata`. */
 export function obrazPodgladu(jezyk: Jezyk) {
   return {
-    url: serwis.ogImage,
-    width: obraz!.width,
-    height: obraz!.height,
+    url: serwis.ogImage[jezyk],
+    width: obrazy[jezyk]!.width,
+    height: obrazy[jezyk]!.height,
     alt: opisSerwisu[jezyk].tytul,
   };
 }
@@ -230,7 +235,7 @@ export function pageMetadata(slug: string, jezyk: Jezyk, opcje: Opcje = {}): Met
       card: 'summary_large_image',
       title: tytul,
       description: opisPodgladu,
-      images: [serwis.ogImage],
+      images: [serwis.ogImage[jezyk]],
     },
   };
 }
@@ -280,7 +285,7 @@ export function metadataStronyGlownej(jezyk: Jezyk): Metadata {
       card: 'summary_large_image',
       title: tytul,
       description: opisOg,
-      images: [serwis.ogImage],
+      images: [serwis.ogImage[jezyk]],
     },
     /**
      * Kod z Google Search Console. Trzymany w zmiennej środowiskowej, bo

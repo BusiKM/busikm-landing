@@ -47,7 +47,7 @@ function organizacja() {
       width: 512,
       height: 512,
     },
-    image: `${serwis.url}${serwis.ogImage}`,
+    image: `${serwis.url}${serwis.ogImage.pl}`,
     email: firma.email,
     sameAs: [firma.facebook],
     address: adres(),
@@ -133,7 +133,7 @@ function aplikacja(jezyk: Jezyk) {
     description: opisSerwisu[jezyk].opis,
     inLanguage: KODY[jezyk].lang,
     provider: { '@id': ID_FIRMA },
-    screenshot: `${serwis.url}${serwis.ogImage}`,
+    screenshot: `${serwis.url}${serwis.zrzut}`,
     featureList: FUNKCJE[jezyk],
     offers: {
       '@type': 'AggregateOffer',
@@ -294,7 +294,7 @@ export function artykulPomocy(artykul: Artykul, jezyk: Jezyk) {
     inLanguage: KODY[jezyk].lang,
     url,
     mainEntityOfPage: url,
-    image: `${serwis.url}${serwis.ogImage}`,
+    image: `${serwis.url}${serwis.ogImage[jezyk]}`,
     author: { '@type': 'Organization', '@id': ID_FIRMA, name: serwis.nazwa, url: serwis.url },
     publisher: { '@id': ID_FIRMA },
   };

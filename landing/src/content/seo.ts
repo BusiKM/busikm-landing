@@ -14,8 +14,15 @@ import type { Tlumaczenia } from '@/i18n/jezyki';
 export const serwis = {
   url: 'https://busikm.pl',
   nazwa: 'BusiKM',
-  /** Obraz do podglądu w mediach społecznościowych – w `public/`. */
-  ogImage: '/og-image/og-image.jpg',
+  /**
+   * Obraz do podglądu w mediach społecznościowych, w `public/`. Adres pliku
+   * zmieniamy przy każdej nowej grafice: Facebook i LinkedIn trzymają obraz
+   * w pamięci po adresie, więc nowa nazwa to nowy kafelek bez ręcznego
+   * odświeżania. Wersja angielska ma odznaki sklepów po angielsku.
+   */
+  ogImage: { pl: '/og-image/busikm-pl.jpg', en: '/og-image/busikm-pl-en.jpg' },
+  /** Prawdziwy ekran aplikacji do `SoftwareApplication.screenshot` w danych strukturalnych. */
+  zrzut: '/galeria/dyspozytornia-jasny.webp',
   /** Znak firmowy dla danych strukturalnych. Google woli rastrowy, kwadratowy. */
   logo: '/web-app-manifest-512x512.png',
 } as const;
@@ -86,9 +93,11 @@ export type Trasa = {
  * – od najważniejszej.
  */
 export const trasy: Trasa[] = [
-  { sciezka: '', priorytet: 1, czestotliwosc: 'weekly' },
+  // Hero ze sklepami i galeria „Co wyróżnia BusiKM.” (koniec listopada 2026).
+  { sciezka: '', priorytet: 1, czestotliwosc: 'weekly', zmieniono: '2026-11-30' },
 
-  { sciezka: '/cennik', priorytet: 0.9, czestotliwosc: 'monthly' },
+  // Pytania o kartę przy okresie próbnym i o zmianę planu.
+  { sciezka: '/cennik', priorytet: 0.9, czestotliwosc: 'monthly', zmieniono: '2026-11-30' },
   { sciezka: '/program-tms-dla-busow', priorytet: 0.9, czestotliwosc: 'monthly', zmieniono: NOWE },
   { sciezka: '/demo', priorytet: 0.8, czestotliwosc: 'monthly' },
 

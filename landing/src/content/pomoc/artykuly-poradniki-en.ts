@@ -11,6 +11,8 @@ export const artykulyPoradnikiEn: Artykul[] = [
     kategoria: 'zlecenia',
     tytul: 'KSeF for carriers: what changes from 1 January 2027',
     lead: 'From January KSeF, Poland’s national e-invoicing system, covers every invoice to a business, including the smallest transport companies. Four changes you need to know.',
+    opisSeo:
+      'From January, KSeF, Poland’s national e-invoicing system, covers every invoice to a business, even in the smallest transport companies. Four key changes.',
     role: ['wlasciciel', 'ksiegowa'],
     czas: '5 minutes to read',
     rozdzialy: [
@@ -129,6 +131,8 @@ export const artykulyPoradnikiEn: Artykul[] = [
     kategoria: 'kierowcy',
     tytul: 'Tachograph in 2.5-3.5 t vans from 1 July 2026',
     lead: 'A van in international transport for hire or reward runs with a tachograph like a lorry. What that means in practice and what the roadside inspector will ask about.',
+    opisSeo:
+      'A van in international transport for hire or reward needs a tachograph, like a lorry. What it means in practice and what a roadside inspector checks.',
     role: ['wlasciciel', 'dyspozytor', 'kierowca'],
     czas: '7 minutes to read',
     rozdzialy: [

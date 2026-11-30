@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: ParametryJezyka) {
   return metadataTresci({
     sciezka: '/ksef',
     tytul: 'KSeF od 1 stycznia 2027: ściąga dla firmy z busami',
-    opis: 'Koniec wyjątku do 10\u00a0000\u00a0zł brutto miesięcznie, faktury dla klienta z zagranicy, certyfikat i uprawnienia dla księgowej. Ściąga PDF do wydruku, mail nieobowiązkowy.',
+    opis: 'Koniec wyjątku do 10\u00a0000\u00a0zł brutto miesięcznie, faktury dla klienta z zagranicy, certyfikat i uprawnienia dla księgowej. Ściąga PDF do wydruku.',
     jezyk: await jezykZParametrow(params),
     obraz: '/og-image/krok-3-ksef.png',
   });

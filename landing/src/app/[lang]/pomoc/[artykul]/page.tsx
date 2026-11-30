@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Parametry) {
   return metadataTresci({
     sciezka: `/pomoc/${artykul.slug}`,
     tytul: artykul.tytul,
-    opis: artykul.lead,
+    opis: artykul.opisSeo ?? artykul.lead,
     jezyk,
   });
 }

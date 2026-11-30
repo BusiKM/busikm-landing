@@ -401,7 +401,7 @@ const strony = {
     title: 'Polityka prywatności strony busikm.pl',
     seoTitle: 'Polityka prywatności strony busikm.pl i plików cookie | BusiKM',
     description:
-      'Jakie dane zbiera strona busikm.pl: formularze, zapisy na listę, statystyka odwiedzin, reklama i pliki cookie. Przetwarzanie danych w usłudze BusiKM opisuje osobna polityka w aplikacji.',
+      'Jakie dane zbiera strona busikm.pl: formularze, zapisy na listę, statystyka odwiedzin, reklama i cookie. Dane w usłudze BusiKM opisuje polityka w aplikacji.',
   },
 } satisfies Record<string, PageSpec>;
 
@@ -637,7 +637,7 @@ const stronyEn: Record<keyof typeof strony, PageSpec> = {
     title: 'BusiKM for owners',
     seoTitle: 'Van fleet software for transport company owners',
     description:
-      'The first screen shows what’s urgent today, with revenue, costs and result below. You know what you keep from every job, without waiting for the end of the month.',
+      'The first screen shows what’s urgent today, with revenue, costs and result below. You see what you keep from every job without waiting for month end.',
   },
 
   'dla-kogo/dyspozytor': {
@@ -763,7 +763,7 @@ const stronyEn: Record<keyof typeof strony, PageSpec> = {
     title: 'busikm.pl Website Privacy Policy',
     seoTitle: 'busikm.pl Website Privacy and Cookie Policy | BusiKM',
     description:
-      'What data the busikm.pl website collects: forms, list sign-ups, visit statistics, advertising and cookies. Data processing in the BusiKM service is described in a separate policy in the app.',
+      'What data the busikm.pl website collects: forms, list sign-ups, visit statistics, advertising and cookies. The BusiKM service has its own policy in the app.',
   },
 };
 

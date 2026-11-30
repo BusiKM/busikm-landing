@@ -16,6 +16,8 @@ export const artykulyStart: Artykul[] = [
     kategoria: 'start',
     tytul: 'Jak założyć konto',
     lead: 'Zaczynasz od NIP-u, resztę danych firmy pobieramy z rejestru.',
+    opisSeo:
+      'Jak założyć konto firmy w BusiKM: wpisujesz NIP, resztę danych pobieramy z rejestru. Pięć minut razem z potwierdzeniem maila, 14 dni próby bez karty.',
     role: ['wlasciciel'],
     czas: 'Pięć minut, razem z potwierdzeniem maila',
     zanim: ['NIP firmy', 'Adres e-mail, na który przyjdzie potwierdzenie'],

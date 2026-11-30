@@ -227,6 +227,8 @@ export const artykulyKsiegowoscEn: Artykul[] = [
     kategoria: 'ksiegowosc',
     tytul: 'Reports',
     lead: 'Seven tabs. Each one shows one thing you end up asking about anyway.',
+    opisSeo:
+      'Reports in BusiKM: result, clients, jobs, fleet, drivers, costs and receivables. Compare periods and download as PDF, Excel or CSV.',
     role: ['wlasciciel', 'ksiegowa'],
     gdzie: 'Reports (Raporty)',
     rozdzialy: [

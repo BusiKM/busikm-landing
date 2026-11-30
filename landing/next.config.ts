@@ -70,10 +70,23 @@ const nextConfig: NextConfig = {
       // „Bezpieczeństwo" to dziś § 9 polityki prywatności — „Jak chronimy dane"
       { source: '/docs/bezpieczenstwo', destination: '/prywatnosc', permanent: true },
       { source: '/docs/funkcje-szczegolowo', destination: '/', permanent: true },
-      // Bez odpowiednika i bez przekierowania: /docs/slownik, /roadmapa,
-      // /technologia i /g2v2-przygotowanie. Roadmapa ma
-      // wrócić pod tym samym adresem, więc 404 jest tu stanem przejściowym,
-      // a nie decyzją.
+      // Przygotowanie do tachografu G2V2 opisuje dziś poradnik w pomocy
+      // (od 15.11.2026). Google zgłaszał stary adres jako 404.
+      {
+        source: '/g2v2-przygotowanie',
+        destination: '/pomoc/tachograf-w-busie-od-lipca-2026',
+        permanent: true,
+      },
+      // Stare angielskie strony ról z Astro (`/en/for-owners`) mają dziś
+      // adres z ukośnikiem w środku (`/en/for/owners`) i tę samą treść.
+      { source: '/en/for-owners', destination: '/en/for/owners', permanent: true },
+      { source: '/en/for-dispatchers', destination: '/en/for/dispatchers', permanent: true },
+      { source: '/en/for-accountants', destination: '/en/for/accountants', permanent: true },
+      { source: '/en/for-drivers', destination: '/en/for/drivers', permanent: true },
+      // Bez odpowiednika i bez przekierowania: /docs/slownik, /docs/deployment,
+      // /docs/architektura (dokumentacja techniczna, dziś w repo backendu),
+      // /roadmapa i /technologia. Roadmapa ma wrócić pod tym samym adresem,
+      // więc 404 jest tu stanem przejściowym, a nie decyzją.
 
       // Dokumenty prawne usługi mają jedno źródło: API backendu, wyświetlane
       // przez aplikację pod app.busikm.pl. Landing publikował drugi komplet,

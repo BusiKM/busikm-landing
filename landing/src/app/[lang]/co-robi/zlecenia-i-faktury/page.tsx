@@ -67,7 +67,7 @@ const TEKSTY: Tlumaczenia<{
     kontrahenci: {
       tytul: 'Kontrahenci w jednym miejscu',
       tresc:
-        'Wpisujesz NIP albo numer VAT z UE - nazwa i adres wpisują się same z GUS i VIES. Co noc sprawdzamy status VAT i rachunek na Białej Liście, a klient podpowiada się przy każdym kolejnym zleceniu.',
+        'Wpisujesz NIP albo numer VAT z UE - nazwa i adres wpisują się same z GUS, a numer VAT z UE sprawdzamy w VIES (część krajów, np. Niemcy, podaje tam tylko ważność numeru). Co noc sprawdzamy status VAT i rachunek na Białej Liście, a klient podpowiada się przy każdym kolejnym zleceniu.',
       alt: 'Nowe zlecenie, krok Klient: w polu wpisane „Agro”, pod nim podpowiedź Agro-Części Radom Sp. z o.o. z NIP-em i miastem oraz „Dodaj nową firmę”.',
     },
     historia: {
@@ -115,7 +115,7 @@ const TEKSTY: Tlumaczenia<{
     kontrahenci: {
       tytul: 'Clients in one place',
       tresc:
-        'You type in the Polish tax number (NIP) or an EU VAT number - the name and address fill in by themselves from the Polish business register (GUS) and VIES. Every night we check the VAT status and the bank account on the Polish VAT White List, and the client is suggested on every order after that.',
+        'You type in the Polish tax number (NIP) or an EU VAT number - the name and address fill in by themselves from the Polish business register (GUS), and we check an EU VAT number in VIES (some countries, such as Germany, only confirm there that the number is valid). Every night we check the VAT status and the bank account on the Polish VAT White List, and the client is suggested on every order after that.',
       alt: 'New order, Client step: “Agro” typed in the field, with Agro-Części Radom Sp. z o.o. suggested below with its tax number and town, plus “Add a new company”.',
     },
     historia: {

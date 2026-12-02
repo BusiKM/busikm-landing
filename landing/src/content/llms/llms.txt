@@ -72,7 +72,8 @@ i z reklamówką paragonów. Często sam jest też dyspozytorem.
 - Faktura w euro przeliczona po kursie NBP z dnia przed datą sprzedaży.
   Kurs zostaje zapisany przy dokumencie na stałe.
 - Kontrahent z NIP-u albo numeru VAT z UE: nazwa i adres wpisują się same
-  z GUS i VIES.
+  z GUS, numer VAT z UE sprawdzamy w VIES (część krajów, np. Niemcy, podaje
+  tam tylko ważność numeru).
 - Kto nie zapłacił: widać, kto zalega, ile dni i ile wpłynie w najbliższych
   tygodniach. Odsetki i rekompensatę 40 € BusiKM liczy sam, przypomnienie
   albo notę obciążeniową wysyłasz jednym kliknięciem.

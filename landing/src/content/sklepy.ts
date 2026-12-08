@@ -63,14 +63,13 @@ export function linkAppStore(jezyk: Jezyk): string {
 export const iosWSklepie = process.env.NEXT_PUBLIC_IOS_W_SKLEPIE === '1';
 
 /**
- * Pasek nad nawigacją (`PasekAppStore`): BusiKM Kierowca jest chwilowo
- * niedostępna w App Store w Polsce. Nie zależy od `iosWSklepie`, bo flaga
- * jest już włączona na produkcji, a Apple nie udostępnia jeszcze aplikacji
- * w Polsce (czeka na potwierdzenie danych przedsiębiorcy wymaganych przez
- * DSA). Gdy aplikację będzie można pobrać z polskiego App Store, ustawić
- * `false` i wydać.
+ * Pasek nad nawigacją (`PasekAppStore`): BusiKM Kierowca chwilowo
+ * niedostępna w App Store w Polsce. Stał od 26.11.2026, dopóki Apple nie
+ * potwierdził danych przedsiębiorcy wymaganych przez DSA. Wyłączony
+ * 8.12.2026: aplikację da się pobrać z polskiego App Store. Komponent
+ * zostaje na wypadek, gdyby sklep znów wstrzymał dystrybucję.
  */
-export const pasekAppStore = true;
+export const pasekAppStore = false;
 
 /**
  * Czy kierowca z iPhone'em pobierze dziś aplikację. Sama flaga App Store

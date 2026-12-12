@@ -331,15 +331,15 @@ const strony = {
   },
 
   zaloguj: {
-    eyebrow: 'Dostęp do aplikacji',
-    heading: 'Konta otwieramy\nwkrótce.',
-    lead: 'BusiKM jest sprawdzany na prawdziwych trasach, w małej grupie firm. Zostaw adres, a odezwiemy się, gdy otworzymy zapisy.',
-    title: 'Dostęp do aplikacji',
-    seoTitle: 'Dostęp do BusiKM - zapisy wkrótce',
+    eyebrow: 'Prace serwisowe',
+    heading: 'Przenosimy BusiKM\nna nowe serwery.',
+    lead: 'Logowanie, zakładanie kont i aplikacja BusiKM Kierowca są chwilowo niedostępne. Demo działa bez przerwy.',
+    title: 'Prace serwisowe',
+    seoTitle: 'BusiKM - prace serwisowe',
     description:
-      'Aplikację sprawdzamy w małej grupie firm transportowych. Zostaw imię i adres, a odezwiemy się, gdy otworzymy zapisy. Pierwsze 14 dni bez opłat.',
+      'Przenosimy BusiKM na nowe serwery. Logowanie i zakładanie kont są chwilowo niedostępne, demo działa bez przerwy.',
     opisOg:
-      'Aplikację sprawdzamy w małej grupie firm transportowych. Zostaw adres, a odezwiemy się, gdy otworzymy zapisy.',
+      'Przenosimy BusiKM na nowe serwery. Logowanie i zakładanie kont są chwilowo niedostępne, demo działa bez przerwy.',
   },
 
   pomoc: {
@@ -695,15 +695,15 @@ const stronyEn: Record<keyof typeof strony, PageSpec> = {
   },
 
   zaloguj: {
-    eyebrow: 'App access',
-    heading: 'Accounts open\nsoon.',
-    lead: 'BusiKM is being tested on real routes with a small group of companies. Leave your email and we’ll be in touch when sign-ups open.',
-    title: 'App access',
-    seoTitle: 'BusiKM access - sign-ups opening soon',
+    eyebrow: 'Maintenance',
+    heading: 'We’re moving BusiKM\nto new servers.',
+    lead: 'Sign-in, new accounts and the BusiKM Kierowca app are temporarily unavailable. The demo is still running.',
+    title: 'Maintenance',
+    seoTitle: 'BusiKM - maintenance',
     description:
-      'We’re testing the app with a small group of transport companies. Leave your name and email, and we’ll be in touch when sign-ups open. First 14 days free.',
+      'We’re moving BusiKM to new servers. Sign-in and new accounts are temporarily unavailable, and the demo is still running.',
     opisOg:
-      'We’re testing the app with a small group of transport companies. Leave your email and we’ll be in touch when sign-ups open.',
+      'We’re moving BusiKM to new servers. Sign-in and new accounts are temporarily unavailable, and the demo is still running.',
   },
 
   pomoc: {

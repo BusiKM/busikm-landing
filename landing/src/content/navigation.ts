@@ -1,5 +1,6 @@
 import type { Jezyk, Tlumaczenia } from '@/i18n/jezyki';
 import { dokumentyUslugi } from '@/content/dokumenty/uslugi';
+import { DEMO_ZASTEPCZE, praceSerwisowe } from '@/content/praceSerwisowe';
 
 /**
  * Nawigacja – jedno źródło dla paska, menu mobilnego i stopki.
@@ -23,6 +24,9 @@ export const PANEL_URL = (process.env.NEXT_PUBLIC_PANEL_URL || 'https://app.busi
   /\/$/,
   '',
 );
+
+/** W czasie prac serwisowych logowanie prowadzi na komunikat pod `/zaloguj`. */
+const LOGOWANIE = praceSerwisowe ? '/zaloguj' : `${PANEL_URL}/login/`;
 
 export type NavLeaf = {
   href: string;
@@ -224,7 +228,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
         benefit: 'Bez konta, na danych przykładowej firmy',
       },
       login: {
-        href: `${PANEL_URL}/login/`,
+        href: LOGOWANIE,
         label: 'Zaloguj się',
         benefit: 'Nowe konto założysz z ekranu logowania',
       },
@@ -385,7 +389,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
         benefit: 'No account, on a sample company’s data',
       },
       login: {
-        href: `${PANEL_URL}/login/`,
+        href: LOGOWANIE,
         label: 'Log in',
         benefit: 'New accounts start from the sign-in screen',
       },
@@ -406,7 +410,9 @@ const TEKSTY: Tlumaczenia<Teksty> = {
  * a pozycje menu `/demo` – na stronę landingu, która mówi, czego się
  * spodziewać, i ma ten sam przycisk.
  */
-export const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || 'https://app.busikm.pl/demo/';
+export const DEMO_URL =
+  process.env.NEXT_PUBLIC_DEMO_URL ||
+  (praceSerwisowe ? DEMO_ZASTEPCZE : 'https://app.busikm.pl/demo/');
 
 /**
  * Adresy aplikacji – w jednym miejscu.
@@ -422,8 +428,8 @@ export const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || 'https://app.busikm.
 export const appLinks = {
   trial: '/cennik',
   demo: DEMO_URL,
-  login: `${PANEL_URL}/login/`,
-  rejestracja: `${PANEL_URL}/register/`,
+  login: LOGOWANIE,
+  rejestracja: praceSerwisowe ? '/zaloguj' : `${PANEL_URL}/register/`,
 } as const;
 
 /** Nawigacja w danym języku – pasek, menu mobilne i stopka. */

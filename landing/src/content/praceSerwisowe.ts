@@ -6,17 +6,17 @@ import type { Tlumaczenia } from '@/i18n/jezyki';
  * Gdy `praceSerwisowe` jest `true`:
  * - „Zaloguj się”, „Załóż konto” i „Wypróbuj” w całym serwisie prowadzą na
  *   `/zaloguj` (po angielsku `/sign-in`), gdzie stoi komunikat o pracach,
- * - przyciski demo prowadzą do demo na stagingu (`DEMO_ZASTEPCZE`), które
+ * - przyciski demo prowadzą do demo w aplikacji (`DEMO_ZASTEPCZE`), które
  *   działa bez przerwy,
  * - dokumenty prawne usługi (regulamin, polityki, podprocesorzy) prowadzą do
- *   tej samej wersji na stagingu, bo app.busikm.pl chwilowo nie odpowiada.
+ *   aplikacji pod app.busikm.pl, która działa już na nowych serwerach.
  *
  * Po przeniesieniu panelu pod app.busikm.pl ustaw `false` i wydaj landing.
  */
 export const praceSerwisowe: boolean = true;
 
-/** Aplikacja, która działa w czasie prac (staging). */
-export const ADRES_ZASTEPCZY = 'https://staging.busikm.pl';
+/** Aplikacja, która działa w czasie prac (od 12.12.2026 na Railway i Vercelu). */
+export const ADRES_ZASTEPCZY = 'https://app.busikm.pl';
 
 export const DEMO_ZASTEPCZE = `${ADRES_ZASTEPCZY}/demo/`;
 

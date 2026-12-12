@@ -16,8 +16,9 @@ import { DEMO_ZASTEPCZE, praceSerwisowe } from '@/content/praceSerwisowe';
  */
 
 /**
- * Panel firmy: logowanie i rejestracja. Produkcja to app.busikm.pl,
- * staging ustawia `NEXT_PUBLIC_PANEL_URL=https://staging.busikm.pl`.
+ * Panel firmy: logowanie i rejestracja. Produkcja to app.busikm.pl.
+ * Osobnego stagingu nie ma (od 12.12.2026), zmienna `NEXT_PUBLIC_PANEL_URL`
+ * zostaje na wypadek, gdyby kiedyś wrócił.
  * Stoi na górze pliku, bo czytają go teksty menu poniżej.
  */
 export const PANEL_URL = (process.env.NEXT_PUBLIC_PANEL_URL || 'https://app.busikm.pl').replace(
@@ -402,9 +403,9 @@ const TEKSTY: Tlumaczenia<Teksty> = {
  * tylko do odczytu, sesja na godzinę.
  *
  * Adres pochodzi ze zmiennej `NEXT_PUBLIC_DEMO_URL` (Vercel → Environment
- * Variables), żeby przejście demo ze stagingu na produkcję było zmianą jednej
- * wartości, bez commita. Domyślnie produkcja (app.busikm.pl). Podgląd
- * develop może wskazać demo na stagingu tą samą zmienną w Preview.
+ * Variables), żeby zmiana adresu demo była zmianą jednej wartości, bez
+ * commita. Domyślnie produkcja (app.busikm.pl). Osobnego stagingu nie ma
+ * (od 12.12.2026), więc podgląd develop też prowadzi do demo na produkcji.
  *
  * `appLinks.demo` prowadzi prosto do aplikacji (przyciski „Zobacz demo”),
  * a pozycje menu `/demo` – na stronę landingu, która mówi, czego się

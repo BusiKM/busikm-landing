@@ -1,6 +1,6 @@
 import type { Jezyk, Tlumaczenia } from '@/i18n/jezyki';
 import { dokumentyUslugi } from '@/content/dokumenty/uslugi';
-import { DEMO_ZASTEPCZE, praceSerwisowe } from '@/content/praceSerwisowe';
+import { praceSerwisowe } from '@/content/praceSerwisowe';
 
 /**
  * Nawigacja – jedno źródło dla paska, menu mobilnego i stopki.
@@ -16,8 +16,8 @@ import { DEMO_ZASTEPCZE, praceSerwisowe } from '@/content/praceSerwisowe';
  */
 
 /**
- * Panel firmy: logowanie i rejestracja. Produkcja to app.busikm.pl,
- * staging ustawia `NEXT_PUBLIC_PANEL_URL=https://staging.busikm.pl`.
+ * Panel firmy: logowanie i rejestracja. Domyślnie app.busikm.pl,
+ * inny adres (np. lokalny panel) ustawia `NEXT_PUBLIC_PANEL_URL`.
  * Stoi na górze pliku, bo czytają go teksty menu poniżej.
  */
 export const PANEL_URL = (process.env.NEXT_PUBLIC_PANEL_URL || 'https://app.busikm.pl').replace(
@@ -401,18 +401,14 @@ const TEKSTY: Tlumaczenia<Teksty> = {
  * Wejście do demo w aplikacji – przykładowa firma, wybór roli przy wejściu,
  * tylko do odczytu, sesja na godzinę.
  *
- * Adres pochodzi ze zmiennej `NEXT_PUBLIC_DEMO_URL` (Vercel → Environment
- * Variables), żeby przejście demo ze stagingu na produkcję było zmianą jednej
- * wartości, bez commita. Domyślnie produkcja (app.busikm.pl). Podgląd
- * develop może wskazać demo na stagingu tą samą zmienną w Preview.
+ * Domyślnie app.busikm.pl. Inny adres (np. lokalny panel) ustawia
+ * `NEXT_PUBLIC_DEMO_URL`.
  *
  * `appLinks.demo` prowadzi prosto do aplikacji (przyciski „Zobacz demo”),
  * a pozycje menu `/demo` – na stronę landingu, która mówi, czego się
  * spodziewać, i ma ten sam przycisk.
  */
-export const DEMO_URL =
-  process.env.NEXT_PUBLIC_DEMO_URL ||
-  (praceSerwisowe ? DEMO_ZASTEPCZE : 'https://app.busikm.pl/demo/');
+export const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || 'https://app.busikm.pl/demo/';
 
 /**
  * Adresy aplikacji – w jednym miejscu.

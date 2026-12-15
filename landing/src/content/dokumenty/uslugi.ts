@@ -1,5 +1,4 @@
 import type { Tlumaczenia } from '@/i18n/jezyki';
-import { ADRES_ZASTEPCZY, praceSerwisowe } from '@/content/praceSerwisowe';
 
 /**
  * Dokumenty prawne usługi BusiKM (aplikacja webowa i mobilna).
@@ -13,7 +12,7 @@ import { ADRES_ZASTEPCZY, praceSerwisowe } from '@/content/praceSerwisowe';
  * na stronie angielskiej. Wiążąca jest wersja polska i tylko taka istnieje,
  * stąd te same adresy w obu językach.
  */
-export const ADRES_APLIKACJI = praceSerwisowe ? ADRES_ZASTEPCZY : 'https://app.busikm.pl';
+export const ADRES_APLIKACJI = 'https://app.busikm.pl';
 
 export const dokumentyUslugi = {
   regulamin: `${ADRES_APLIKACJI}/regulamin`,

@@ -1,7 +1,8 @@
 import type { Tlumaczenia } from '@/i18n/jezyki';
 
 /**
- * Prace serwisowe: przenosimy BusiKM z DigitalOcean na nowe serwery.
+ * Prace serwisowe: przełącznik na czas, gdy logowanie i rejestracja nie działają.
+ * Ostatnio w grudniu 2026, przy przenosinach na nowe serwery.
  *
  * Gdy `praceSerwisowe` jest `true`:
  * - „Zaloguj się”, „Załóż konto” w całym serwisie prowadzą na
@@ -11,7 +12,7 @@ import type { Tlumaczenia } from '@/i18n/jezyki';
  *
  * Na koniec prac ustaw `false` i wydaj landing.
  */
-export const praceSerwisowe: boolean = true;
+export const praceSerwisowe: boolean = false;
 
 export const tekstyPracSerwisowych: Tlumaczenia<{
   plakietka: string;

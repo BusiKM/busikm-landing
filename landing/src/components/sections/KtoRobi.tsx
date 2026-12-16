@@ -73,7 +73,7 @@ export function KtoRobi() {
             <Button href={`mailto:${firma.email}`}>
               {firma.email}
             </Button>
-            <Button href="/rolki" variant="secondary">
+            <Button href={firma.facebook} variant="secondary">
               {t.rolki}
             </Button>
           </div>

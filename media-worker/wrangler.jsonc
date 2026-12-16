@@ -10,9 +10,9 @@
       "bucket_name": "busikm-public"
     }
   ],
-  // Uruchamia akcję „Rolki” w GitHubie (src/index.ts, scheduled).
+  // Pusta lista, nie brak pola: bez niej `wrangler deploy` zostawia stary cron.
   "triggers": {
-    "crons": ["*/15 * * * *"]
+    "crons": []
   },
   "observability": {
     "enabled": true

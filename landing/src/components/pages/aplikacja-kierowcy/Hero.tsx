@@ -192,7 +192,7 @@ const telefony = (t: Teksty) => (
 export function Hero() {
   const t = TEKSTY[biezacyJezyk()];
   return (
-    <section className="relative overflow-hidden bg-ink px-6 pt-24 text-paper lg:px-12 lg:pt-40">
+    <section className="relative overflow-hidden bg-ink px-6 pt-36 text-paper lg:px-12 lg:pt-56">
       <svg
         viewBox="0 0 1440 1100"
         preserveAspectRatio="xMidYMin slice"

@@ -1,4 +1,5 @@
 import { Akordeon } from '@/components/ui/Akordeon';
+import { LIMITY } from '@/content/cennik';
 import type { Tlumaczenia } from '@/i18n/jezyki';
 import { biezacyJezyk } from '@/i18n/serwer';
 
@@ -12,7 +13,7 @@ const TEKSTY: Tlumaczenia<{ naglowek: string; qa: readonly (readonly [string, st
       ],
       [
         'Czy moja księgowa będzie musiała się przestawiać?',
-        'Nie. W planie Firma pobiera gotowy plik i wczytuje go do programu, którego już używa. W planie Start ma dostęp do panelu i ewidencji przebiegu.',
+        'Nie. W darmowym planie raz w miesiącu pobiera rejestry w Excelu i PDF. Z modułem Paczka dla księgowej dostaje też dekrety i JPK_V7M w formacie programu, którego już używa.',
       ],
       [
         'Mam już lokalizator w busach.',
@@ -34,12 +35,19 @@ const TEKSTY: Tlumaczenia<{ naglowek: string; qa: readonly (readonly [string, st
         'Czy dyspozytor widzi, ile zarabiam?',
         'Nie musi. Pieniądze widzi właściciel i osoba od rozliczeń.',
       ],
-      ['Czy przyczepa liczy się jako pojazd?', 'Nie. Płacisz tylko za pojazdy napędzane.'],
+      [
+        'Czy naprawdę jest za darmo?',
+        `Tak. Do ${LIMITY.pojazdy} busów nic nie płacisz, bez limitu czasu i bez karty. Płacisz dopiero, gdy sam dokupisz moduł, np. gdy masz większą flotę albo więcej niż ${LIMITY.faktury} faktur miesięcznie.`,
+      ],
+      [
+        'Czy przyczepa liczy się jako pojazd?',
+        'Nie. Do limitu pojazdów liczą się tylko pojazdy napędzane.',
+      ],
       [
         'Gdzie są moje dane i kto je widzi?',
-        'Na serwerach w Europie (Frankfurt). Kopia powstaje codziennie, zaszyfrowana, u drugiego dostawcy. W aplikacji widać, kto co zmienił i kiedy. Wyjątki, czyli odczyt dokumentów przez AI i powiadomienia w telefonie, opisujemy w rejestrze podprocesorów w dokumentach usługi.',
+        'Na serwerach w Europie (Amsterdam). Kopia powstaje codziennie, zaszyfrowana, u drugiego dostawcy. W aplikacji widać, kto co zmienił i kiedy. Wyjątki, czyli odczyt dokumentów przez AI i powiadomienia w telefonie, opisujemy w rejestrze podprocesorów w dokumentach usługi.',
       ],
-      ['Co z danymi, gdy zrezygnuję?', 'Zostają Twoje. Konto zostaje do odczytu - pobierasz faktury, ewidencje i eksporty.'],
+      ['Co z danymi, gdy zrezygnuję?', 'Zostają Twoje. Gdy wyłączysz moduły, wracają darmowe limity, a faktury, ewidencje i eksporty dalej otworzysz i pobierzesz.'],
     ],
   },
   en: {
@@ -51,7 +59,7 @@ const TEKSTY: Tlumaczenia<{ naglowek: string; qa: readonly (readonly [string, st
       ],
       [
         'Will my accountant have to change how they work?',
-        'No. In the Business plan they download a ready file and load it into the software they already use. In the Start plan they have access to the panel and mileage logs.',
+        'No. On the Free plan they download the registers in Excel and PDF once a month. With the Accountant’s pack module they also get journal entries and JPK_V7M in the format of the software they already use.',
       ],
       [
         'I already have trackers in my vans.',
@@ -73,12 +81,16 @@ const TEKSTY: Tlumaczenia<{ naglowek: string; qa: readonly (readonly [string, st
         'Can the dispatcher see how much I earn?',
         'They don’t need to. The money is visible to the owner and whoever handles the accounts.',
       ],
-      ['Does a trailer count as a vehicle?', 'No. You only pay for powered vehicles.'],
+      [
+        'Is it really free?',
+        `Yes. Up to ${LIMITY.pojazdy} vans you pay nothing, with no time limit and no card. You pay only when you add a module yourself, for example for a bigger fleet or more than ${LIMITY.faktury} invoices a month.`,
+      ],
+      ['Does a trailer count as a vehicle?', 'No. Only powered vehicles count towards the vehicle limit.'],
       [
         'Where is my data and who can see it?',
-        'On servers in Europe (Frankfurt). A backup is made every day, encrypted, with a second provider. In the app you can see who changed what, and when. The exceptions, AI reading of documents and phone notifications, are described in the list of subprocessors in the service documents.',
+        'On servers in Europe (Amsterdam). A backup is made every day, encrypted, with a second provider. In the app you can see who changed what, and when. The exceptions, AI reading of documents and phone notifications, are described in the list of subprocessors in the service documents.',
       ],
-      ['What happens to my data if I cancel?', 'It stays yours. The account stays read-only - you download invoices, logs and exports.'],
+      ['What happens to my data if I cancel?', 'It stays yours. When you turn modules off, the free limits return, and you can still open and download invoices, logs and exports.'],
     ],
   },
 };

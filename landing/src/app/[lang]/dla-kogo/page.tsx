@@ -48,7 +48,7 @@ const TEKSTY: Tlumaczenia<{
         href: '/dla-kogo/ksiegowa',
         nazwa: 'Księgowa',
         gdzie: 'W przeglądarce',
-        zdanie: 'Komplet dokumentów za miesiąc pobierasz jednym przyciskiem, w formacie Twojego programu (plan Firma).',
+        zdanie: 'Paczkę za miesiąc pobierasz jednym przyciskiem, a z modułem dla księgowej także w formacie Twojego programu.',
       },
       {
         href: '/dla-kogo/kierowca',
@@ -86,7 +86,7 @@ const TEKSTY: Tlumaczenia<{
         href: '/dla-kogo/ksiegowa',
         nazwa: 'Accountant',
         gdzie: 'In the browser',
-        zdanie: 'The month’s full set of documents in one click, in the format your software reads (Business plan).',
+        zdanie: 'The month’s pack in one click, and with the accountant’s module also in the format your software reads.',
       },
       {
         href: '/dla-kogo/kierowca',

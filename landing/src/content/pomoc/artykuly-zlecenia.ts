@@ -103,7 +103,7 @@ export const artykulyZlecenia: Artykul[] = [
           },
           {
             typ: 'uwaga',
-            tresc: 'Mapa floty na żywo jest w obu planach, także w Start.',
+            tresc: 'Mapa floty na żywo jest bez limitu, także w darmowym planie.',
           },
         ],
       },

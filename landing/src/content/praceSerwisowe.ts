@@ -4,7 +4,7 @@ import type { Tlumaczenia } from '@/i18n/jezyki';
  * Prace serwisowe: przenosimy BusiKM z DigitalOcean na nowe serwery.
  *
  * Gdy `praceSerwisowe` jest `true`:
- * - „Zaloguj się”, „Załóż konto” i „Wypróbuj” w całym serwisie prowadzą na
+ * - „Zaloguj się”, „Załóż konto” w całym serwisie prowadzą na
  *   `/zaloguj` (po angielsku `/sign-in`), gdzie stoi komunikat o pracach,
  * - demo i dokumenty prawne usługi działają bez przerwy pod app.busikm.pl,
  *   więc ich odnośniki nie zależą od tej flagi.

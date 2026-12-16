@@ -2,18 +2,14 @@
 
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
-import { robotWHero } from '@/content/sklepy';
 
 /**
- * Rozsypane ikony BusiKM Kierowca za hero startu aplikacji. Trzy plany jak
- * w obiektywie: z tyłu małe i rozmyte, z przodu duże i ostre. Za kursorem
- * przesuwają się tym mocniej, im bliżej stoją.
+ * Rozsypane ikony BusiKM Kierowca za hero. Trzy plany jak w obiektywie:
+ * z tyłu małe i rozmyte, z przodu duże i ostre. Za kursorem przesuwają się
+ * tym mocniej, im bliżej stoją.
  *
- * Bez robota Androida i bez ikony Google Play. Zespół marki Android nie
- * zgodził się na unoszące się głowy robota (zgłoszenie a384508e8b7b,
- * 19.11.2026): głowa wolno tylko wyłaniać się zza krawędzi, razem ze
- * znakiem słownym Android (`MarkaAndroid` w Hero). Ikona Google Play
- * tylko w odznace.
+ * Bez robota Androida i bez ikony Google Play: marka Android nie zgodziła
+ * się na unoszące się głowy robota, a ikona Google Play stoi tylko w odznace.
  */
 
 type Plan = 0 | 1 | 2;
@@ -29,7 +25,7 @@ type Ikona = {
   /** Przesunięcie fazy unoszenia, żeby ikony nie falowały razem. */
   faza: number;
   /** Pozycja i szerokość na telefonie. Bez tego ikona znika poniżej `lg`. */
-  telefon?: { x: number; y: number; w: number; ustepujeMarce?: boolean };
+  telefon?: { x: number; y: number; w: number };
 };
 
 const PLANY: Record<Plan, { blur: number; krycie: number; ruch: number }> = {
@@ -38,14 +34,13 @@ const PLANY: Record<Plan, { blur: number; krycie: number; ruch: number }> = {
   2: { blur: 0, krycie: 1, ruch: 32 },
 };
 
-// Lewy i prawy środek banera zostają wolne: tam stoją głowa robota
-// i znak słowny Android (`MarkaAndroid` w Hero). Na telefonie głowa wychodzi
-// z prawej krawędzi u góry, więc dwie ikony z prawego rogu jej ustępują.
+// Środek banera zostaje wolny dla tekstu i przycisków. Na telefonie tylko trzy
+// ikony w prawym górnym rogu, nad nagłówkiem.
 const IKONY: Ikona[] = [
-  { x: 22, y: 93, w: 96, plan: 2, obrot: -11, faza: 0, telefon: { x: 90, y: 7, w: 64, ustepujeMarce: true } },
+  { x: 22, y: 93, w: 96, plan: 2, obrot: -11, faza: 0, telefon: { x: 90, y: 7, w: 64 } },
   { x: 87, y: 20, w: 112, plan: 2, obrot: 9, faza: 1.4 },
   { x: 88, y: 84, w: 88, plan: 1, obrot: 13, faza: 2.2 },
-  { x: 15, y: 16, w: 78, plan: 1, obrot: -7, faza: 0.7, telefon: { x: 70, y: 4, w: 44, ustepujeMarce: true } },
+  { x: 15, y: 16, w: 78, plan: 1, obrot: -7, faza: 0.7, telefon: { x: 70, y: 4, w: 44 } },
   { x: 76, y: 92, w: 50, plan: 0, obrot: -13, faza: 1.9 },
   { x: 72, y: 7, w: 50, plan: 0, obrot: -5, faza: 2.7, telefon: { x: 55, y: 9, w: 30 } },
   { x: 5, y: 9, w: 44, plan: 0, obrot: 11, faza: 0.3 },
@@ -79,7 +74,7 @@ export function IkonyStartu() {
     <div ref={pole} aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {IKONY.map((ik, i) => {
         const p = PLANY[ik.plan];
-        const naTelefonie = ik.telefon && !(robotWHero && ik.telefon.ustepujeMarce);
+        const naTelefonie = Boolean(ik.telefon);
         const styl = {
           '--x': `${ik.x}%`,
           '--y': `${ik.y}%`,

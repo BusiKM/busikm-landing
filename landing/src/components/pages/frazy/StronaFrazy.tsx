@@ -6,6 +6,7 @@ import { Akordeon } from '@/components/ui/Akordeon';
 import { Button } from '@/components/ui/Button';
 import { HeroRoli } from '@/components/ui/HeroRoli';
 import { Section, Bullets } from '@/components/ui/Section';
+import { LIMITY } from '@/content/cennik';
 import { DEMO_URL, appLinks } from '@/content/navigation';
 import { pages } from '@/content/pages';
 import type { Jezyk, Tlumaczenia } from '@/i18n/jezyki';
@@ -42,20 +43,20 @@ export type TrescFrazy = {
   pytania: { naglowek: string; pozycje: [string, string][] };
 };
 
-const CTA: Tlumaczenia<{ naglowek: string; tresc: string; demo: string; zapis: string }> = {
+const CTA: Tlumaczenia<{ naglowek: string; tresc: string; demo: string; konto: string }> = {
   pl: {
     naglowek: 'Sprawdź na danych przykładowej firmy.',
     tresc:
-      'Demo otwiera się bez zakładania konta, tylko do odczytu. Własne konto firmy założysz z ekranu logowania, pierwsze 14 dni bez opłat.',
+      `Demo otwiera się bez zakładania konta, tylko do odczytu. Własne konto firmy jest darmowe do ${LIMITY.pojazdy} busów, bez limitu czasu i bez karty.`,
     demo: 'Zobacz demo',
-    zapis: 'Zaloguj się',
+    konto: 'Załóż konto',
   },
   en: {
     naglowek: 'Try it on a sample company’s data.',
     tresc:
-      'The demo opens without an account and is read-only. You can create your own company account from the sign-in screen, with the first 14 days free.',
+      `The demo opens without an account and is read-only. Your own company account is free for up to ${LIMITY.pojazdy} vans, with no time limit and no card.`,
     demo: 'See the demo',
-    zapis: 'Log in',
+    konto: 'Create account',
   },
 };
 
@@ -144,8 +145,8 @@ export function StronaFrazy({
               <Button href={DEMO_URL} fullWidth className="lg:w-auto">
                 {cta.demo}
               </Button>
-              <Button href={appLinks.login} variant="secondaryDark" fullWidth className="lg:w-auto">
-                {cta.zapis}
+              <Button href={appLinks.rejestracja} variant="secondaryDark" fullWidth className="lg:w-auto">
+                {cta.konto}
               </Button>
             </div>
           </div>

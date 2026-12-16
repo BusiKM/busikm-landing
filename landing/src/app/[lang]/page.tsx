@@ -30,7 +30,7 @@ export default async function Home({ params }: ParametryJezyka) {
   await jezykZParametrow(params);
   return (
     <>
-      <Header />
+      <Header nadHero />
       <main>
         <Hero />
         <FilmWlasciciela />

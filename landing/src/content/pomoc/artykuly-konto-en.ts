@@ -1,3 +1,4 @@
+import { LIMITY, VAT_PROCENT } from '@/content/cennik';
 import type { Artykul } from '@/content/pomoc/typy';
 
 /** Konto, zespół, uprawnienia, bezpieczeństwo i płatności – wersja angielska. */
@@ -155,115 +156,99 @@ export const artykulyKontoEn: Artykul[] = [
   {
     slug: 'plan-i-rezygnacja',
     kategoria: 'konto',
-    tytul: 'Plan, payment, BusiKM invoices and cancelling',
-    lead: 'You handle the plan, card, invoices and cancelling yourself, in settings - no need to write to us.',
+    tytul: 'Modules, payment and BusiKM invoices',
+    lead: 'You handle modules, the card and invoices yourself, in settings - no need to write to us.',
     role: ['wlasciciel'],
-    gdzie: 'Settings → Plan and payments (Ustawienia → Plan i płatności)',
+    gdzie: 'Settings → Modules (Ustawienia → Moduły)',
     rozdzialy: [
       {
-        tytul: 'Checking your plan',
+        tytul: 'The Free plan',
         bloki: [
           {
             typ: 'akapit',
             tresc:
-              'In Settings → Plan and payments (Ustawienia → Plan i płatności) you see the company’s plan, how long it’s valid for and its status: trial, active or expired. The price depends on the number of vehicles - drivers and office staff are unlimited.',
+              'Every company starts on the Free plan. It has no end date and needs no card. Orders, routes, the mileage log and costs have no limit, and you can invite as many drivers as you like.',
           },
           {
             typ: 'lista',
             punkty: [
-              'Start - up to 3 vehicles. Your whole company in one place: orders, routes, drivers, invoices and costs, the live fleet map and cost reports. Your accountant has access to the panel and mileage logs.',
-              'Business (Firma) - 10 vehicles included, +PLN 29 net/month for each extra one, up to 50. Everything in Start, plus files for your accountant’s software: the office pack, journal entries, VAT registers, JPK_V7M and the payroll list. Available for any fleet size. Larger fleet - write to us.',
+              `${LIMITY.pojazdy} vehicles and ${LIMITY.biuro} office users. Trailers and semi-trailers don’t count.`,
+              `Every month: ${LIMITY.faktury} invoices, ${LIMITY.zdjeciaKierowcowAi} driver photos and ${LIMITY.dokumentyAi} office documents read by AI, live arrival time for ${LIMITY.zleceniaNaZywo} orders, ${LIMITY.raportyWPliku} report files, ${LIMITY.paczki} office pack, per diem documents for ${LIMITY.dietyKierowcy} driver and tachograph files for ${LIMITY.tachografPojazdy} vehicle.`,
+              `To try: ${LIMITY.proformy} pro formas, ${LIMITY.noty} debit notes, ${LIMITY.przypomnienia} payment reminders, ${LIMITY.kosztyKsef} costs from KSeF, ${LIMITY.raportyZaOkres} reports for a longer period and the full pack with JPK_V7M for one month.`,
             ],
+          },
+          {
+            typ: 'akapit',
+            tresc:
+              'Monthly limits renew on the 1st of the month. When you reach a limit, BusiKM shows when it renews and which module removes it. Your work is saved, for example the next invoice as a draft.',
+          },
+        ],
+      },
+      {
+        tytul: 'Turning a module on',
+        bloki: [
+          {
+            typ: 'kroki',
+            kroki: [
+              { tytul: 'Go to Settings → Modules' },
+              {
+                tytul:
+                  'In the card Add what you need (Dołóż, czego potrzebujesz), choose Monthly (Miesięcznie) or Yearly (Rocznie)',
+                opis: 'A year costs the same as 10 months. You can turn on a single module or the Everything in one bundle (Wszystko w jednym).',
+              },
+              {
+                tytul: 'Click Turn on (Włącz) next to the module',
+                opis: 'Before you pay you see the net amount, VAT and the date of the next payment.',
+              },
+              {
+                tytul: 'Enter your card on the Stripe payment page',
+                opis: 'You enter card details with the payment provider, not in BusiKM. The module works right after the payment.',
+              },
+            ],
+          },
+          {
+            typ: 'akapit',
+            tresc:
+              'Another module joins the same payment. You then pay only for the days until the end of the period.',
           },
           {
             typ: 'uwaga',
             tresc:
-              'Only the company owner changes the plan, card and BusiKM invoices. Everyone else just sees which plan the company is on.',
+              'Only the company owner turns modules on and off. Everyone else just sees which ones are on.',
           },
         ],
       },
       {
-        tytul: 'Choosing a plan and paying',
+        tytul: 'Yearly payment, card and invoices',
+        bloki: [
+          {
+            typ: 'lista',
+            punkty: [
+              'Switch to yearly payment with Switch to yearly billing (Przejdź na rozliczenie roczne). You can go back to monthly once the paid year is over.',
+              'Change your card with Change card (Zmień kartę). The Stripe page opens.',
+              `You get an invoice by email for every payment, and you’ll find it on the same page. Prices on the pricing page are net, and the invoice adds ${VAT_PROCENT}% VAT.`,
+              'If a payment fails, we try again and your modules keep working in the meantime. If the next attempts fail too, the company goes back to the Free plan.',
+            ],
+          },
+        ],
+      },
+      {
+        tytul: 'Turning a module off and your data',
         bloki: [
           {
             typ: 'kroki',
             kroki: [
-              { tytul: 'Go to Settings → Plan and payments' },
+              { tytul: 'Go to Settings → Modules' },
               {
-                tytul: 'In the Change plan section (Zmień plan), click Choose plan (Wybierz plan)',
-                opis: 'Start or Business, billed monthly or yearly.',
-              },
-              {
-                tytul: 'Enter your card on the Stripe payment page',
-                opis: 'You enter card details with the payment provider, not in BusiKM. If your trial is still running, the card is saved and the first payment is taken only when the trial ends.',
+                tytul: 'In the card Your modules (Twoje moduły), click Turn off (Wyłącz)',
+                opis: 'The module works until the end of the period you’ve paid for, with no refund for the unused part. Until then you can undo it with Restore (Przywróć).',
               },
             ],
           },
           {
             typ: 'akapit',
             tresc:
-              'You get an invoice by email for every payment. Prices on the pricing page are net, and the invoice adds 23% VAT.',
-          },
-        ],
-      },
-      {
-        tytul: 'Changing your plan',
-        bloki: [
-          {
-            typ: 'kroki',
-            kroki: [
-              { tytul: 'Go to Settings → Plan and payments' },
-              {
-                tytul: 'In the Change plan card (Zmień plan), click Choose (Wybierz) next to the plan and billing period',
-                opis: 'Each option shows the price and the day the change takes effect.',
-              },
-              { tytul: 'Confirm with Change plan (Zmieniam plan)' },
-            ],
-          },
-          {
-            typ: 'akapit',
-            tresc:
-              'A higher plan starts straight away, and we charge the card for the rest of the paid period. A lower plan and a change of billing period start at the end of the paid period. Until then you keep your current plan, and you can call off the scheduled change with Cancel change (Odwołaj zmianę).',
-          },
-          {
-            typ: 'akapit',
-            tresc:
-              'During the trial every change starts straight away, with no extra charge. When moving to the Start plan with more vans than it covers, you choose which ones stay active.',
-          },
-        ],
-      },
-      {
-        tytul: 'Card and BusiKM invoices',
-        bloki: [
-          {
-            typ: 'kroki',
-            kroki: [
-              { tytul: 'Go to Settings → Plan and payments' },
-              {
-                tytul: 'In the Card and BusiKM invoices card (Karta i faktury za BusiKM), click Open payment panel (Otwórz panel płatności)',
-                opis: 'The Stripe panel opens. There you change your card, download BusiKM invoices as PDF or end your subscription.',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        tytul: 'Cancelling and your data',
-        bloki: [
-          {
-            typ: 'kroki',
-            kroki: [
-              { tytul: 'Go to Settings → Plan and payments and click Open payment panel' },
-              {
-                tytul: 'Cancel the subscription',
-                opis: 'Cancellation takes effect at the end of the period you’ve paid for, with no refund for the unused part. Until then you can undo it.',
-              },
-            ],
-          },
-          {
-            typ: 'akapit',
-            tresc:
-              'You work as normal until the paid period ends. After that the account stays read-only: you can browse your data and download invoices, mileage logs, reports and exports.',
+              'After that the free limits return. Everything you made stays: you can still open and download invoices, mileage logs, reports and exports.',
           },
           {
             typ: 'akapit',

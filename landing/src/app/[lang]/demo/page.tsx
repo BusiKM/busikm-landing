@@ -37,12 +37,12 @@ const TEKSTY: Tlumaczenia<{
     wejdz: 'Wejdź do demo',
     zasady: 'Bez rejestracji, tylko do odczytu, sesja na godzinę',
     konto: 'Wolisz własne konto?',
-    kontoLink: 'Zaloguj się albo załóż konto',
+    kontoLink: 'Załóż konto',
     kafelki: [
       ['Pulpit właściciela', '„Do zrobienia”, „Dziś” i wynik miesiąca'],
       ['Dyspozytornia', 'kolejka zleceń i mapa floty obok siebie'],
       ['Zlecenie z fakturą', 'jak jedno robi się drugim'],
-      ['Komplet dla księgowej', 'eksporty i paczka dla biura jednym przyciskiem (plan Firma)'],
+      ['Komplet dla księgowej', 'eksporty i paczka dla biura jednym przyciskiem'],
     ],
     mockupLabel: 'Demo, pulpit właściciela (desktop, tryb nocny)',
     mockupNota:
@@ -62,12 +62,12 @@ const TEKSTY: Tlumaczenia<{
     wejdz: 'Enter the demo',
     zasady: 'No sign-up, read-only, one-hour session',
     konto: 'Want your own account?',
-    kontoLink: 'Log in or create an account',
+    kontoLink: 'Create account',
     kafelki: [
       ['Owner’s dashboard', '“To do”, “Today” and the month’s result'],
       ['Dispatch', 'the order queue and fleet map side by side'],
       ['Order to invoice', 'how one turns into the other'],
-      ['Full pack for your accountant', 'exports and the package for the office in one click (Business plan)'],
+      ['Full pack for your accountant', 'exports and the package for the office in one click'],
     ],
     mockupLabel: 'Demo, owner’s dashboard (desktop, night mode)',
     mockupNota:
@@ -129,7 +129,7 @@ export default async function Page({ params }: ParametryJezyka) {
 
             <div data-reveal className="border-t border-line pt-6 text-[14px] text-muted">
               {t.konto}{' '}
-              <Link href={appLinks.login} className="font-medium text-blue">
+              <Link href={appLinks.rejestracja} className="font-medium text-blue">
                 {t.kontoLink}
               </Link>
             </div>

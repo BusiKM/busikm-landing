@@ -21,7 +21,7 @@ export const miesiacKsiegowej: Tlumaczenia<MomentDnia[]> = {
     {
       godzina: 'pierwszy\ndzień po',
       pora: '1.',
-      tresc: 'Wybierasz miesiąc i klikasz „Pobierz paczkę dla biura” (plan Firma). Przed zamknięciem dostajesz wersję roboczą.',
+      tresc: 'Wybierasz miesiąc i klikasz „Pobierz paczkę dla biura”. Przed zamknięciem dostajesz wersję roboczą.',
       plik: 'mockup-dzien-ks-paczka-desktop.png',
       alt: 'Rozliczenia, zakładka Eksporty: „Pobierz paczkę dla biura”, dekrety do Comarch Optima, Insert GT albo Symfonii, rejestry VAT, płace i diety w Excelu i CSV.',
     },
@@ -57,7 +57,7 @@ export const miesiacKsiegowej: Tlumaczenia<MomentDnia[]> = {
     {
       godzina: 'first day\nafter',
       pora: '1st',
-      tresc: 'You pick the month and click “Download the package for the office” (Business plan). Before closing, you get a draft version.',
+      tresc: 'You pick the month and click “Download the package for the office”. Before closing, you get a draft version.',
       plik: 'mockup-dzien-ks-paczka-desktop.png',
       alt: 'Settlements, Exports tab: “Download the office package”, postings for Comarch Optima, Insert GT or Symfonia, VAT registers, payroll and allowances in Excel and CSV.',
     },

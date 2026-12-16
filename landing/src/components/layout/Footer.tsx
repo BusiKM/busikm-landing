@@ -5,7 +5,7 @@ import { IkonaFacebook } from '@/components/ui/IkonaFacebook';
 import { firma } from '@/content/firma';
 import { VAT_PROCENT } from '@/content/cennik';
 import { KafelAplikacji } from '@/components/ui/KafelAplikacji';
-import { iosWSklepie, linkGooglePlay, odznakaGooglePlay, robotWHero } from '@/content/sklepy';
+import { iosWSklepie, linkGooglePlay, odznakaGooglePlay } from '@/content/sklepy';
 import { Logo } from '@/components/layout/Logo';
 import { nawigacja } from '@/content/navigation';
 import { PrzyciskCookie } from '@/components/analytics/PrzyciskCookie';
@@ -47,14 +47,13 @@ const TEKSTY: Tlumaczenia<{
   iphone: string;
   znaki: string;
   znakiApple: string;
-  robot: string;
 }> = {
   pl: {
     domu: 'BusiKM - strona główna',
     drobnyDruk: [
       `Ceny netto, doliczamy ${VAT_PROCENT}% VAT.`,
       'BusiKM nie zastępuje tachografu. Tachograf zapisuje, BusiKM pokazuje.',
-      'Serwery i bazy stoją w UE (Frankfurt), kopia zaszyfrowana u drugiego dostawcy.',
+      'Serwery i bazy stoją w UE (Amsterdam), kopia zaszyfrowana u drugiego dostawcy.',
     ],
     nipUe: 'NIP UE',
     odpowiedz: 'Odpisujemy tego samego dnia roboczego',
@@ -63,15 +62,13 @@ const TEKSTY: Tlumaczenia<{
     znaki: 'Android i Google Play są znakami towarowymi Google LLC.',
     znakiApple:
       'Apple, logo Apple, iPhone, App Store, Apple Maps i CarPlay są znakami towarowymi Apple Inc., zarejestrowanymi w USA i innych krajach.',
-    robot:
-      'Robot Android został odtworzony lub zmodyfikowany na podstawie projektu utworzonego i udostępnionego przez firmę Google. Jego wykorzystanie jest zgodne z warunkami opisanymi w licencji Creative Commons 3.0 - Uznanie autorstwa.',
   },
   en: {
     domu: 'BusiKM - home',
     drobnyDruk: [
       `Net prices, ${VAT_PROCENT}% VAT is added.`,
       'BusiKM does not replace the tachograph. The tachograph records, BusiKM shows.',
-      'Servers and databases are in the EU (Frankfurt), with an encrypted backup at a second provider.',
+      'Servers and databases are in the EU (Amsterdam), with an encrypted backup at a second provider.',
     ],
     nipUe: 'EU VAT ID',
     odpowiedz: 'We reply the same business day',
@@ -80,8 +77,6 @@ const TEKSTY: Tlumaczenia<{
     znaki: 'Android and Google Play are trademarks of Google LLC.',
     znakiApple:
       'Apple, the Apple logo, iPhone, App Store, Apple Maps and CarPlay are trademarks of Apple Inc., registered in the U.S. and other countries.',
-    robot:
-      'The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.',
   },
 };
 
@@ -194,10 +189,8 @@ export function Footer() {
           ))}
           {/* Nota o znakach Google w brzmieniu od zespołu marki Android
               (zgłoszenie a384508e8b7b, 19.11.2026). Na stronie są tylko
-              Android i Google Play, głowa robota przy krawędzi hero (stąd
-              nota o licencji CC BY 3.0, razem z przełącznikiem
-              `markaAndroid`), bez nazw Mapy Google, Waze i Android Auto, które
-              wymagałyby osobnej akceptacji. Nowa marka Google na stronie =
+              Android i Google Play, bez nazw Mapy Google, Waze i Android Auto,
+              które wymagałyby osobnej akceptacji. Nowa marka Google na stronie =
               nowe zgłoszenie i nota z generatora
               (partnermarketinghub.withgoogle.com/tools/legal-line-generator). */}
           {/* Nota Apple w brzmieniu z wytycznych (Credit Lines, wersja
@@ -207,7 +200,6 @@ export function Footer() {
           {iosWSklepie && <p>{t.znakiApple}</p>}
           <p>
             {t.znaki}
-            {robotWHero && ` ${t.robot}`}
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Monitor, User } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Monitor, User } from 'lucide-react';
 import Link from '@/i18n/Link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/layout/Logo';
@@ -15,11 +15,13 @@ import { useJezyk } from '@/i18n/klient';
 import { rozpoznaj } from '@/i18n/trasy';
 
 /**
- * Pasek nawigacji – wg artboardu „BusiKM Nawigacja" (pięć stanów).
+ * Pasek nawigacji (wariant zaakceptowany 16.12.2026).
  *
- * 72 px na desktopie, 64 px na telefonie. Tło białe z rozmyciem; po przewinięciu
- * 24 px dochodzi cień. Przy otwartym menu pasek staje się kryjący, aktywna
- * pozycja robi się niebieska, a strona pod spodem dostaje przyciemnienie.
+ * 64 px na desktopie, 48 px na telefonie. Przy górze strony leży wprost na
+ * jej tle, a na ciemnym albo niebieskim hero (`nadHero`) ma białe napisy.
+ * Po przewinięciu 24 px przejmuje kolor sekcji, nad którą stoi, więc nigdzie
+ * nie odcina się jako osobny pas. Biały jest tylko przy otwartym menu.
+ * „Załóż konto” to jedyny wypełniony przycisk w pasku.
  */
 
 /** Do tej wysokości pasek jest zawsze widoczny – jesteśmy jeszcze przy górze. */
@@ -32,6 +34,12 @@ const PRZY_GORZE = 80;
  * mniej niż jeden „klik" kółka i mniej niż przypadkowy ruch kciuka.
  */
 const PROG_KIERUNKU = 8;
+
+/**
+ * Na telefonie „Załóż konto” dochodzi do paska dopiero, gdy ten sam przycisk
+ * z hero zniknie z ekranu. Dwa takie same obok siebie tylko by się powtarzały.
+ */
+const POD_HERO = 480;
 
 /** Czas rozsuwania i zwijania panelu menu, ten sam co w `.menu-panel` w CSS. */
 const CZAS_PANELU = 420;
@@ -46,7 +54,7 @@ const TEKSTY: Tlumaczenia<{
   domu: string;
   glowna: string;
   zaloguj: string;
-  demo: string;
+  konto: string;
   zamknij: string;
   menu: string;
   wroc: string;
@@ -55,7 +63,7 @@ const TEKSTY: Tlumaczenia<{
     domu: 'BusiKM - strona główna',
     glowna: 'Główna',
     zaloguj: 'Zaloguj się',
-    demo: 'Zobacz demo',
+    konto: 'Załóż konto',
     zamknij: 'Zamknij menu',
     menu: 'Menu',
     wroc: 'Wróć do menu',
@@ -64,7 +72,7 @@ const TEKSTY: Tlumaczenia<{
     domu: 'BusiKM - home',
     glowna: 'Main',
     zaloguj: 'Log in',
-    demo: 'See the demo',
+    konto: 'Create account',
     zamknij: 'Close menu',
     menu: 'Menu',
     wroc: 'Back to menu',
@@ -75,7 +83,39 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Header() {
+type Tlo = { rgb: string; ciemne: boolean; niebieskie: boolean };
+
+/** Kolor strony (`--color-paper`), gdy żadna sekcja nie ma własnego tła. */
+const PAPIER: Tlo = { rgb: '250, 250, 250', ciemne: false, niebieskie: false };
+
+/**
+ * Tło sekcji stojącej pod środkiem paska: pierwszy element na całą szerokość
+ * strony z nieprzezroczystym tłem. Karty i makiety są węższe, więc ich kolor
+ * nie wpływa na pasek. Sekcja z samym gradientem potrzebuje też koloru tła.
+ */
+function tloPod(pasek: HTMLElement): Tlo {
+  const szerokosc = document.documentElement.clientWidth;
+  const pod = document
+    .elementsFromPoint(szerokosc / 2, pasek.offsetHeight / 2)
+    .filter((el) => !pasek.contains(el));
+  for (const el of pod) {
+    if (el.clientWidth < szerokosc - 2) continue;
+    const [r, g, b, a = 1] = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) ?? []).map(
+      Number,
+    );
+    if (b === undefined || a < 0.9) continue;
+    const ciemne = r * 0.3 + g * 0.59 + b * 0.11 < 140;
+    return { rgb: `${r}, ${g}, ${b}`, ciemne, niebieskie: ciemne && b > 150 };
+  }
+  return PAPIER;
+}
+
+type HeaderProps = {
+  /** Strona zaczyna się od ciemnego albo niebieskiego hero, pasek leży na nim bez tła. */
+  nadHero?: boolean;
+};
+
+export function Header({ nadHero = false }: HeaderProps) {
   const jezyk = useJezyk();
   const t = TEKSTY[jezyk];
   const { menuStart, navigation } = nawigacja(jezyk);
@@ -83,6 +123,8 @@ export function Header() {
   // podświetlenie porównuje je z nią, niezależnie od języka adresu.
   const pathname = rozpoznaj(usePathname() ?? '/').sciezkaPl || '/';
   const [scrolled, setScrolled] = useState(false);
+  const [podHero, setPodHero] = useState(false);
+  const [tlo, setTlo] = useState<Tlo>(PAPIER);
   const [openMega, setOpenMega] = useState<string | null>(null);
   /**
    * Dział, którego treść stoi w panelu menu na komputerze. Zostaje jeszcze
@@ -130,6 +172,13 @@ export function Header() {
       frame = 0;
       const y = window.scrollY;
       setScrolled(y > 24);
+      setPodHero(y > POD_HERO);
+      if (headerRef.current) {
+        const nowe = tloPod(headerRef.current);
+        // Ten sam kolor to ten sam obiekt, więc przewijanie w obrębie sekcji
+        // nie renderuje paska od nowa.
+        setTlo((stare) => (stare.rgb === nowe.rgb ? stare : nowe));
+      }
       const dolPaska = pasekRef.current?.getBoundingClientRect().bottom ?? 0;
       setNadPaskiem(Math.max(0, Math.round(dolPaska)));
 
@@ -270,7 +319,12 @@ export function Header() {
    * z `href` otwiera stronę. Dział z jedną grupą („Dla kogo”, „Pomoc”)
    * pomija poziom grup i od razu pokazuje strony.
    */
-  type PozycjaMenu = { klucz: string; label: string; href?: string; dalej?: string };
+  type PozycjaMenu = {
+    klucz: string;
+    label: string;
+    href?: string;
+    dalej?: string;
+  };
   const dzialMenu = navigation.find(
     (e): e is Extract<NavEntry, { kind: 'mega' }> =>
       e.kind === 'mega' && e.label === sciezkaMenu[0],
@@ -281,14 +335,25 @@ export function Header() {
       ? dzialMenu.groups[0]
       : dzialMenu.groups.find((g) => g.heading === sciezkaMenu[1]));
   const pozycjeMenu: PozycjaMenu[] = grupaMenu
-    ? grupaMenu.items.map((i) => ({ klucz: i.href, label: i.label, href: i.href }))
+    ? grupaMenu.items.map((i) => ({
+        klucz: i.href,
+        label: i.label,
+        href: i.href,
+      }))
     : dzialMenu
-      ? dzialMenu.groups.map((g) => ({ klucz: g.heading, label: g.heading, dalej: g.heading }))
-      : navigation.map((e) =>
-          e.kind === 'link'
-            ? { klucz: e.href, label: e.label, href: e.href }
-            : { klucz: e.label, label: e.label, dalej: e.label },
-        );
+      ? dzialMenu.groups.map((g) => ({
+          klucz: g.heading,
+          label: g.heading,
+          dalej: g.heading,
+        }))
+      : // Demo ma na telefonie własny duży przycisk na dole menu.
+        navigation
+          .filter((e) => e.href !== appLinks.demo)
+          .map((e) =>
+            e.kind === 'link'
+              ? { klucz: e.href, label: e.label, href: e.href }
+              : { klucz: e.label, label: e.label, dalej: e.label },
+          );
   /** Mały szary napis nad listą: gdzie jesteśmy. */
   const tytulMenu =
     grupaMenu && dzialMenu!.groups.length > 1 ? grupaMenu.heading : dzialMenu?.label;
@@ -296,6 +361,20 @@ export function Header() {
   const mega = navigation.find(
     (e): e is Extract<NavEntry, { kind: 'mega' }> => e.kind === 'mega' && e.label === pokazanyMega,
   );
+
+  /** Otwarte menu i pasek to jedna biała karta, niezależnie od sekcji pod spodem. */
+  const bialaKarta = Boolean(mega) || mobileOpen;
+  /** Białe napisy: pasek stoi na ciemnym albo niebieskim tle. */
+  const naCiemnym = !bialaKarta && (scrolled ? tlo.ciemne : nadHero);
+  /** Niebieski przycisk zniknąłby na niebieskim tle. */
+  const bialyPrzycisk = naCiemnym && (!scrolled || tlo.niebieskie);
+
+  const pozycja = (active: boolean, open = false) =>
+    `flex items-center gap-1 rounded-[10px] px-2 py-2 text-[15px] font-medium transition-colors xl:px-3 ${
+      naCiemnym
+        ? `hover:text-white ${active ? 'text-white' : 'text-white/80'}`
+        : `hover:text-ink ${active ? 'text-blue' : open ? 'text-ink' : 'text-ink/75'}`
+    }`;
 
   return (
     <>
@@ -320,27 +399,31 @@ export function Header() {
           `translate: 0 -100%`. Animowanie `transform` nie robiło tu
           niczego – pasek przeskakiwał w jednej klatce. Zmierzone.
         */
-        className={`sticky top-0 z-40 border-b ${mega ? 'border-transparent' : 'border-line'} transition-[translate,background-color,box-shadow] duration-300 ease-out ${
+        className={`sticky top-0 z-40 transition-[translate,background-color] duration-300 ease-out ${
           schowany ? '-translate-y-full' : 'translate-y-0'
         } ${
-          mega
-            ? 'bg-white'
-            : `bg-white/86 backdrop-blur-[20px] backdrop-saturate-[180%] ${scrolled ? 'shadow-card' : ''}`
-        } ${
-          // Otwarte menu na telefonie: pasek bez kreski i cienia, zlewa się
-          // z menu w jedną białą kartę, jak u Apple.
-          mobileOpen ? 'max-lg:border-transparent max-lg:bg-white max-lg:shadow-none' : ''
+          // Ujemny margines wciąga hero pod pasek, więc jego tło zaczyna się
+          // od samej góry ekranu.
+          nadHero ? '-mb-12 lg:-mb-16' : ''
+        } ${naCiemnym ? 'text-white' : 'text-ink'} ${
+          scrolled && !bialaKarta ? 'backdrop-blur-[20px]' : ''
         }`}
+        style={{
+          backgroundColor: bialaKarta
+            ? '#fff'
+            : scrolled
+              ? `rgba(${tlo.rgb}, 0.9)`
+              : `rgba(${tlo.rgb}, 0)`,
+        }}
       >
-        {/* 44 px na telefonie, 56 px na komputerze (od 27.11.2026, wcześniej
-            56 i 72): pasek jest przyklejony, więc każdy piksel jego wysokości
-            zabiera treści miejsce na każdym ekranie. Na telefonie niżej się
-            nie da: przycisk menu ma 44 px, czyli tyle, ile trzeba na palec.
-            Wysokości muszą zgadzać się z 2.75rem w `top` panelu menu na
-            telefonie, z 3.5rem w `top` rozmycia pod menu na komputerze
+        {/* 48 px na telefonie, 64 px na komputerze: pasek jest przyklejony,
+            więc każdy piksel jego wysokości zabiera treści miejsce.
+            Wysokości muszą zgadzać się z ujemnym marginesem wyżej, z 3rem
+            w `top` panelu menu na telefonie, z 4rem w `top` rozmycia pod menu
+            na komputerze, z odstępem u góry hero na stronach z `nadHero`
             i z `lg:top-24` spisów treści. */}
-        <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between px-5 lg:h-14 lg:px-12">
-          <div className="flex items-center gap-11 lg:gap-6 xl:gap-11">
+        <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between px-5 lg:grid lg:h-16 lg:grid-cols-[1fr_auto_1fr] lg:gap-4 lg:px-12">
+          <div className="flex items-center">
             {/* Przy otwartym menu na telefonie w pasku zostaje sam krzyżyk:
                 logo i przełącznik języka znikają, jak w menu Apple.
                 W podmenu po lewej, na wysokości krzyżyka, staje strzałka
@@ -358,98 +441,92 @@ export function Header() {
             <Link
               href="/"
               aria-label={t.domu}
-              className={`${mobileOpen ? 'max-lg:hidden' : ''} flex items-center gap-2.5 text-[19px] font-bold tracking-[-0.02em] text-ink lg:text-[20px]`}
+              className={`${mobileOpen ? 'max-lg:hidden' : ''} flex items-center gap-2.5 text-[19px] font-bold tracking-[-0.02em] transition-colors lg:text-[20px] ${
+                naCiemnym ? 'text-white hover:text-white' : 'text-ink hover:text-ink'
+              }`}
             >
-              <Logo decorative className="size-8 flex-none lg:size-9" />
+              {/* Na niebieskim hero niebieski kafel dostaje jasny obrys, jak ikony w tle. */}
+              <Logo
+                decorative
+                className={`size-8 flex-none rounded-[29%] lg:size-9 ${naCiemnym ? 'ring-1 ring-white/45' : ''}`}
+              />
               {/* Sam znak na telefonie. Napis powtarzał to, co ikona już mówi,
                   a przy 375 px każde takie powtórzenie kosztuje miejsce. */}
               <span className="hidden lg:inline">BusiKM</span>
             </Link>
-
-            <nav
-              aria-label={t.glowna}
-              className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-[30px]"
-            >
-              {navigation.map((entry) => {
-                const active = isActive(pathname, entry.href);
-
-                if (entry.kind === 'link') {
-                  return (
-                    <Link
-                      key={entry.href}
-                      href={entry.href}
-                      aria-current={active ? 'page' : undefined}
-                      onMouseEnter={zamknijMenu}
-                      className={`text-[15px] font-medium transition-colors hover:text-ink ${
-                        active ? 'text-blue' : 'text-ink/75'
-                      }`}
-                    >
-                      {entry.label}
-                    </Link>
-                  );
-                }
-
-                const open = openMega === entry.label;
-                /* Pozycja jest wyłącznie wyzwalaczem menu: najechanie i wejście
-                   klawiaturą rozwijają listę, kliknięcie nie robi nic i nigdzie
-                   nie prowadzi. Strony zbiorcze nie istnieją. */
-                return (
-                  <button
-                    key={entry.label}
-                    type="button"
-                    aria-expanded={open}
-                    aria-haspopup="true"
-                    onMouseEnter={() => najedzNaDzial(entry.label)}
-                    onMouseLeave={() => {
-                      if (!openMega) clearTimeout(zwlokaMenu.current);
-                    }}
-                    onFocus={() => setOpenMega(entry.label)}
-                    className={`cursor-pointer text-[15px] font-medium transition-colors hover:text-ink ${
-                      active ? 'text-blue' : open ? 'text-ink' : 'text-ink/75'
-                    }`}
-                  >
-                    {entry.label}
-                  </button>
-                );
-              })}
-            </nav>
           </div>
 
-          <div className="flex items-center gap-1.5 whitespace-nowrap lg:gap-4 xl:gap-7">
-            {/* Na telefonie przełącznik języka jest w menu, pod listą.
-                W pasku zostają same ikony, jak u Apple. */}
-            <div className="hidden lg:block">
-              <PrzelacznikJezyka />
-            </div>
+          <nav
+            aria-label={t.glowna}
+            className="hidden items-center whitespace-nowrap lg:flex xl:gap-1"
+          >
+            {navigation.map((entry) => {
+              const active = isActive(pathname, entry.href);
 
-            {/* Na telefonie same ikony, jak u Apple: cienki kontur w kolorze
-                tekstu, bez tła. Przy otwartym menu znikają z paska, bo w menu
-                są duże przyciski z opisem. */}
-            <a
-              href={appLinks.login}
-              aria-label={t.zaloguj}
-              className={`${mobileOpen ? 'hidden' : 'flex'} size-10 items-center justify-center rounded-btn text-ink transition-colors hover:text-ink lg:inline-flex lg:size-auto lg:gap-2 lg:text-[15px] lg:font-medium lg:text-ink/65`}
-            >
-              <User
-                className="size-[22px] stroke-[1.5] lg:size-[18px] lg:stroke-[1.8]"
-                aria-hidden
-              />
-              <span className="hidden lg:inline">{t.zaloguj}</span>
-            </a>
+              if (entry.kind === 'link') {
+                return (
+                  <Link
+                    key={entry.href}
+                    href={entry.href}
+                    aria-current={active ? 'page' : undefined}
+                    onMouseEnter={zamknijMenu}
+                    className={pozycja(active)}
+                  >
+                    {entry.label}
+                  </Link>
+                );
+              }
 
-            {/* Na desktopie demo na jasnoniebieskim tle (kolor pigułki
-                aktywnej pozycji menu): wyróżnia się wśród reszty paska, ale
-                nie krzyczy. Ikona ekranu mówi, że demo to podgląd panelu. */}
+              const open = openMega === entry.label;
+              /* Pozycja jest wyłącznie wyzwalaczem menu: najechanie i wejście
+                   klawiaturą rozwijają listę, kliknięcie nie robi nic i nigdzie
+                   nie prowadzi. Strony zbiorcze nie istnieją. */
+              return (
+                <button
+                  key={entry.label}
+                  type="button"
+                  aria-expanded={open}
+                  aria-haspopup="true"
+                  onMouseEnter={() => najedzNaDzial(entry.label)}
+                  onMouseLeave={() => {
+                    if (!openMega) clearTimeout(zwlokaMenu.current);
+                  }}
+                  onFocus={() => setOpenMega(entry.label)}
+                  className={`cursor-pointer ${pozycja(active, open)}`}
+                >
+                  {entry.label}
+                  <ChevronDown
+                    className={`size-3.5 opacity-60 transition-[rotate] duration-300 ${open ? 'rotate-180' : ''}`}
+                    strokeWidth={2.2}
+                    aria-hidden
+                  />
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
+            {/* Na telefonie język, logowanie i demo są w menu. W pasku zostaje
+                „Załóż konto”, i to dopiero poniżej hero. */}
+            <PrzelacznikJezyka
+              className={`hidden lg:flex ${
+                naCiemnym ? 'text-white/90 hover:text-white' : 'text-ink/75 hover:text-ink'
+              }`}
+            />
+            <Link href={appLinks.login} className={`hidden lg:flex ${pozycja(false)}`}>
+              {t.zaloguj}
+            </Link>
             <Link
-              href={appLinks.demo}
-              aria-label={t.demo}
-              className={`${mobileOpen ? 'hidden' : 'flex'} size-10 items-center justify-center rounded-btn text-ink transition-colors hover:text-ink lg:flex lg:h-10 lg:w-auto lg:gap-2 lg:bg-blue-soft lg:px-[18px] lg:text-[15px] lg:font-medium lg:text-blue lg:hover:bg-blue/15 lg:hover:text-blue`}
+              href={appLinks.rejestracja}
+              className={`h-9 items-center rounded-btn px-3.5 text-[14px] font-semibold transition-colors lg:ml-1.5 lg:flex lg:h-10 lg:px-4.5 lg:text-[15px] ${
+                mobileOpen || (nadHero && !podHero) ? 'hidden' : 'flex'
+              } ${
+                bialyPrzycisk
+                  ? 'bg-white text-blue hover:bg-blue-soft hover:text-blue'
+                  : 'bg-blue text-white hover:bg-blue-dark hover:text-white'
+              }`}
             >
-              <Monitor
-                className="size-[22px] stroke-[1.5] lg:size-[18px] lg:stroke-[1.8]"
-                aria-hidden
-              />
-              <span className="hidden lg:inline">{t.demo}</span>
+              {t.konto}
             </Link>
 
             <button
@@ -462,7 +539,7 @@ export function Header() {
               aria-expanded={mobileOpen}
               className="-mr-2.5 flex size-11 cursor-pointer items-center justify-center lg:hidden"
             >
-              <IkonaMenu otwarte={mobileOpen} className="bg-ink" />
+              <IkonaMenu otwarte={mobileOpen} className={naCiemnym ? 'bg-white' : 'bg-ink'} />
             </button>
           </div>
         </div>
@@ -509,7 +586,9 @@ export function Header() {
                         <li
                           key={item.href}
                           className="menu-wchodzi"
-                          style={{ animationDelay: `${g * 60 + (i + 1) * 25}ms` }}
+                          style={{
+                            animationDelay: `${g * 60 + (i + 1) * 25}ms`,
+                          }}
                         >
                           <Link
                             href={item.href}
@@ -539,7 +618,7 @@ export function Header() {
       <div
         aria-hidden
         onPointerDown={zamknijMenu}
-        style={{ top: `calc(3.5rem + ${nadPaskiem}px)` }}
+        style={{ top: `calc(4rem + ${nadPaskiem}px)` }}
         className={`menu-tlo fixed inset-0 z-30 hidden bg-ink/10 backdrop-blur-[20px] lg:block ${
           openMega ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
@@ -556,7 +635,7 @@ export function Header() {
       {mobileOpen && (
         <div
           onClick={zamknijPoKliknieciu}
-          style={{ top: `calc(2.75rem + ${nadPaskiem}px)` }}
+          style={{ top: `calc(3rem + ${nadPaskiem}px)` }}
           className="fixed inset-x-0 bottom-0 z-40 flex flex-col bg-white lg:hidden"
         >
           {/* `key` zmienia się z ekranem, więc lista montuje się od nowa
@@ -613,7 +692,10 @@ export function Header() {
           {/* Na dole, nad wezwaniami, przełącznik języka bez podpisu.
               Kolory demo te same, co w pasku: jasnoniebieskie tło, niebieski tekst. */}
           <div className="flex flex-none flex-col gap-2.5 border-t border-line bg-white px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-            <PrzelacznikJezyka className="mb-1 self-start" />
+            <PrzelacznikJezyka
+              pelnaNazwa
+              className="mb-1 -ml-2 self-start text-ink/75 hover:text-ink"
+            />
             <Link
               href={appLinks.demo}
               className="flex items-center gap-3 rounded-[14px] bg-blue-soft px-4 py-3 text-blue transition-colors hover:bg-blue/15 hover:text-blue"

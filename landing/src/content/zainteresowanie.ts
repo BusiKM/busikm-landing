@@ -1,5 +1,9 @@
 /**
- * Wybór z cennika przeniesiony na stronę zapisu.
+ * Wybór z dawnego cennika przeniesiony na stronę zapisu.
+ *
+ * Od 16.12.2026 nie ma planów Start i Firma, a cennik (`content/cennik.ts`)
+ * nic stąd nie czyta. Plik zostaje, bo zapisy z listy otwarcia w Firestore
+ * i Klaviyo mają `plan` i `okres`, a dawne linki z tymi parametrami dalej działają.
  *
  * Ktoś, kto klika „Zapisz się na start" przy planie Firma z rozliczeniem
  * rocznym, powiedział o sobie więcej niż samym adresem. Ta informacja
@@ -20,7 +24,6 @@
  */
 
 import type { Jezyk, Tlumaczenia } from '@/i18n/jezyki';
-import { appLinks } from '@/content/navigation';
 
 export const PLANY = ['start', 'firma'] as const;
 export const OKRESY = ['miesiecznie', 'rocznie'] as const;
@@ -60,16 +63,6 @@ export function nazwaPlanu(plan: PlanId, jezyk: Jezyk = 'pl'): string {
 
 export function nazwaOkresu(okres: OkresId, jezyk: Jezyk = 'pl'): string {
   return NAZWY_OKRESOW[jezyk][okres];
-}
-
-/**
- * Adres przycisku „Wypróbuj 14 dni” w cenniku i kalkulatorze: rejestracja
- * w panelu. Panel nie czyta planu z adresu (plan wybiera się po okresie
- * próbnym), więc wybór z cennika nie jedzie dalej. `odczytajWybor` zostaje
- * dla zapisów, które już są w Firestore i Klaviyo.
- */
-export function linkProbny(): string {
-  return appLinks.rejestracja;
 }
 
 /**

@@ -159,7 +159,7 @@ export default async function Page({ params }: ParametryJezyka) {
   const t = TEKSTY[biezacyJezyk()];
   return (
     <>
-      <Header />
+      <Header nadHero />
       <main>
         <Hero />
         <Liczniki />

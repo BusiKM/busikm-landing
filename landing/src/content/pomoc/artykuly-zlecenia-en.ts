@@ -103,7 +103,7 @@ export const artykulyZleceniaEn: Artykul[] = [
           },
           {
             typ: 'uwaga',
-            tresc: 'The live fleet map is in both plans, Start included.',
+            tresc: 'The live fleet map has no limit, on the Free plan too.',
           },
         ],
       },

@@ -11,6 +11,7 @@ import { biezacyJezyk, jezykZParametrow, type ParametryJezyka } from '@/i18n/ser
 import type { Tlumaczenia } from '@/i18n/jezyki';
 import { Hero } from '@/components/pages/faktury/Hero';
 import { JednoZrodlo } from '@/components/pages/faktury/JednoZrodlo';
+import { KsefZaDarmo } from '@/components/pages/faktury/KsefZaDarmo';
 import { KorektyIWaluty } from '@/components/pages/faktury/KorektyIWaluty';
 import { OknoWysylki } from '@/components/mockups/faktury/OknoWysylki';
 import { Wycinek } from '@/components/ui/Wycinek';
@@ -212,7 +213,9 @@ export default async function Page({ params }: ParametryJezyka) {
           }
         />
 
-        <Akordeon heading={t.naglowekPytan} items={t.pytania} />
+        <KsefZaDarmo />
+
+        <Akordeon tone="mist" heading={t.naglowekPytan} items={t.pytania} />
       </main>
       <FinalCta />
       <Footer />

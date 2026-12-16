@@ -44,31 +44,40 @@ const naglowki: Record<Stan, Tlumaczenia<string>> = {
   przerwa: { pl: 'Przerwa całkowita.', en: 'Full outage.' },
 };
 
-export const stan: Stan = 'czesciowa';
+export const stan: Stan = 'ok';
 
 export const naglowek = naglowki[stan];
 
 /** Zdanie pod nagłówkiem – dopisujemy je tylko wtedy, gdy coś nie działa. */
-export const nota: Tlumaczenia<string> | null = {
-  pl: 'Prace serwisowe: przenosimy BusiKM na nowe serwery. Logowanie, zakładanie kont i aplikacja kierowcy są chwilowo niedostępne. Demo działa bez przerwy.',
-  en: 'Maintenance: we’re moving BusiKM to new servers. Sign-in, new accounts and the driver app are temporarily unavailable. The demo is still running.',
-};
+export const nota: Tlumaczenia<string> | null = null;
 
 const dziala = { pl: 'działa', en: 'working' };
 
-const prace = { pl: 'prace serwisowe', en: 'maintenance' };
-
 export const czesci: CzescUslugi[] = [
-  { nazwa: { pl: 'Aplikacja webowa', en: 'Web app' }, slowo: prace, ton: 'przerwa' },
-  { nazwa: { pl: 'Aplikacja kierowcy', en: 'Driver app' }, slowo: prace, ton: 'przerwa' },
-  { nazwa: { pl: 'Wysyłka faktur', en: 'Invoice sending' }, slowo: prace, ton: 'przerwa' },
+  { nazwa: { pl: 'Aplikacja webowa', en: 'Web app' }, slowo: dziala, ton: 'ok' },
+  { nazwa: { pl: 'Aplikacja kierowcy', en: 'Driver app' }, slowo: dziala, ton: 'ok' },
+  { nazwa: { pl: 'Wysyłka faktur', en: 'Invoice sending' }, slowo: dziala, ton: 'ok' },
   {
     nazwa: { pl: 'Eksporty dla księgowej', en: 'Exports for your accountant' },
-    slowo: prace,
-    ton: 'przerwa',
+    slowo: dziala,
+    ton: 'ok',
   },
   { nazwa: { pl: 'Demo', en: 'Demo' }, slowo: dziala, ton: 'ok' },
 ];
 
 /** Ostatnie dwanaście miesięcy. Pusta lista to prawdziwa odpowiedź, nie brak danych. */
-export const zdarzenia: Zdarzenie[] = [];
+export const zdarzenia: Zdarzenie[] = [
+  {
+    id: '2026-12-przenosiny',
+    data: { pl: 'Grudzień 2026', en: 'December 2026' },
+    czas: { pl: 'Planowane prace', en: 'Planned maintenance' },
+    co: {
+      pl: 'Logowanie, zakładanie kont i aplikacja kierowcy były niedostępne. Demo działało bez przerwy.',
+      en: 'Sign-in, new accounts and the driver app were unavailable. The demo kept running.',
+    },
+    zrobione: {
+      pl: 'Przenieśliśmy BusiKM na nowe serwery w Amsterdamie.',
+      en: 'We moved BusiKM to new servers in Amsterdam.',
+    },
+  },
+];

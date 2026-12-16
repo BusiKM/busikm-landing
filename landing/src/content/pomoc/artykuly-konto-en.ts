@@ -173,7 +173,7 @@ export const artykulyKontoEn: Artykul[] = [
             typ: 'lista',
             punkty: [
               `${LIMITY.pojazdy} vehicles and ${LIMITY.biuro} office users. Trailers and semi-trailers don’t count.`,
-              `Every month: ${LIMITY.faktury} invoices, ${LIMITY.dokumentyAi} documents read by AI, live arrival time for ${LIMITY.zleceniaNaZywo} orders, ${LIMITY.raportyWPliku} report files, ${LIMITY.paczki} office pack, per diem documents for ${LIMITY.dietyKierowcy} driver and tachograph files for ${LIMITY.tachografPojazdy} vehicle.`,
+              `Every month: ${LIMITY.faktury} invoices, ${LIMITY.zdjeciaKierowcowAi} driver photos and ${LIMITY.dokumentyAi} office documents read by AI, live arrival time for ${LIMITY.zleceniaNaZywo} orders, ${LIMITY.raportyWPliku} report files, ${LIMITY.paczki} office pack, per diem documents for ${LIMITY.dietyKierowcy} driver and tachograph files for ${LIMITY.tachografPojazdy} vehicle.`,
               `To try: ${LIMITY.proformy} pro formas, ${LIMITY.noty} debit notes, ${LIMITY.przypomnienia} payment reminders, ${LIMITY.kosztyKsef} costs from KSeF, ${LIMITY.raportyZaOkres} reports for a longer period and the full pack with JPK_V7M for one month.`,
             ],
           },

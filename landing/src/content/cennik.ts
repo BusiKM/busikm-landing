@@ -42,6 +42,8 @@ export const LIMITY = {
   zleceniaNaZywo: 20,
   raportyWPliku: 3,
   dokumentyAi: 20,
+  // Osobna pula, żeby paragony kierowców nie zabrały limitu biuru
+  zdjeciaKierowcowAi: 60,
   // Próba, raz na firmę
   kosztyKsef: 10,
   proformy: 3,
@@ -50,10 +52,6 @@ export const LIMITY = {
   pelnaPaczkaMiesiace: 1,
   raportyZaOkres: 3,
 } as const;
-
-/** Odczyt AI po zakupie: w samym module i w pakiecie, miesięcznie. */
-export const AI_W_MODULE = 300;
-export const AI_W_PAKIECIE = 500;
 
 /** Ostatni dzień, w którym założone konto dostaje pakiet założycielski. */
 export const ZALOZYCIELSKI = {
@@ -192,7 +190,7 @@ const TEKSTY_MODULOW: Tlumaczenia<Record<ModulId, TekstModulu>> = {
       opis: 'Godzina przyjazdu dla każdego zlecenia',
     },
     raporty: { nazwa: 'Raporty i wynik firmy', opis: 'Dowolny okres i pliki bez limitu' },
-    ai: { nazwa: 'Odczyt dokumentów AI', opis: `${AI_W_MODULE} dokumentów miesięcznie` },
+    ai: { nazwa: 'Odczyt dokumentów AI', opis: 'Bez limitu, z biura i od kierowców' },
     flota: { nazwa: 'Flota bez limitu', opis: `Więcej niż ${L.pojazdy} pojazdy` },
     zespol: { nazwa: 'Zespół biura', opis: `Więcej niż ${L.biuro} osoby w biurze` },
   },
@@ -203,7 +201,7 @@ const TEKSTY_MODULOW: Tlumaczenia<Record<ModulId, TekstModulu>> = {
     tachograf: { nazwa: 'Tachograph and working time', opis: 'Files from every vehicle' },
     dyspozytornia: { nazwa: 'Live dispatch', opis: 'Arrival time for every order' },
     raporty: { nazwa: 'Reports and results', opis: 'Any period and unlimited files' },
-    ai: { nazwa: 'AI document reading', opis: `${AI_W_MODULE} documents a month` },
+    ai: { nazwa: 'AI document reading', opis: 'Unlimited, from the office and drivers' },
     flota: { nazwa: 'Unlimited fleet', opis: `More than ${L.pojazdy} vehicles` },
     zespol: { nazwa: 'Office team', opis: `More than ${L.biuro} people in the office` },
   },
@@ -313,11 +311,17 @@ export const porownanie: Tlumaczenia<readonly GrupaPorownania[]> = {
         },
         { nazwa: 'Koszty i paragony', darmowy: BEZ_LIMITU.pl, pakiet: BEZ_LIMITU.pl },
         {
-          nazwa: 'Dokumenty odczytane przez AI',
-          opis: 'np. zdjęcia paragonów',
-          darmowy: ile(L.dokumentyAi, 'miesięcznie'),
-          pakiet: ile(AI_W_PAKIECIE, 'miesięcznie'),
+          nazwa: 'Zdjęcia od kierowców odczytane przez AI',
+          opis: 'np. paragony za paliwo',
+          darmowy: ile(L.zdjeciaKierowcowAi, 'miesięcznie'),
+          pakiet: BEZ_LIMITU.pl,
           glowny: true,
+        },
+        {
+          nazwa: 'Dokumenty z biura odczytane przez AI',
+          opis: 'np. faktury kosztowe i polisy',
+          darmowy: ile(L.dokumentyAi, 'miesięcznie'),
+          pakiet: BEZ_LIMITU.pl,
         },
       ],
     },
@@ -418,11 +422,17 @@ export const porownanie: Tlumaczenia<readonly GrupaPorownania[]> = {
         },
         { nazwa: 'Costs and receipts', darmowy: BEZ_LIMITU.en, pakiet: BEZ_LIMITU.en },
         {
-          nazwa: 'Documents read by AI',
-          opis: 'e.g. receipt photos',
-          darmowy: ile(L.dokumentyAi, 'a month'),
-          pakiet: ile(AI_W_PAKIECIE, 'a month'),
+          nazwa: 'Driver photos read by AI',
+          opis: 'e.g. fuel receipts',
+          darmowy: ile(L.zdjeciaKierowcowAi, 'a month'),
+          pakiet: BEZ_LIMITU.en,
           glowny: true,
+        },
+        {
+          nazwa: 'Office documents read by AI',
+          opis: 'e.g. cost invoices and insurance policies',
+          darmowy: ile(L.dokumentyAi, 'a month'),
+          pakiet: BEZ_LIMITU.en,
         },
       ],
     },

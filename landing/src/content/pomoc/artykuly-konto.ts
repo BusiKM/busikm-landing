@@ -173,7 +173,7 @@ export const artykulyKonto: Artykul[] = [
             typ: 'lista',
             punkty: [
               `${LIMITY.pojazdy} pojazdy i ${LIMITY.biuro} osoby w biurze. Przyczepy i naczepy się nie liczą.`,
-              `Co miesiąc: ${LIMITY.faktury} faktur, ${LIMITY.dokumentyAi} dokumentów odczytanych przez AI, godzina przyjazdu na żywo dla ${LIMITY.zleceniaNaZywo} zleceń, ${LIMITY.raportyWPliku} raporty w pliku, ${LIMITY.paczki} paczka dla biura, dokumenty diet ${LIMITY.dietyKierowcy} kierowcy i pliki z tachografu ${LIMITY.tachografPojazdy} pojazdu.`,
+              `Co miesiąc: ${LIMITY.faktury} faktur, ${LIMITY.zdjeciaKierowcowAi} zdjęć od kierowców i ${LIMITY.dokumentyAi} dokumentów z biura odczytanych przez AI, godzina przyjazdu na żywo dla ${LIMITY.zleceniaNaZywo} zleceń, ${LIMITY.raportyWPliku} raporty w pliku, ${LIMITY.paczki} paczka dla biura, dokumenty diet ${LIMITY.dietyKierowcy} kierowcy i pliki z tachografu ${LIMITY.tachografPojazdy} pojazdu.`,
               `Na próbę: ${LIMITY.proformy} proformy, ${LIMITY.noty} noty, ${LIMITY.przypomnienia} przypomnienia o płatności, ${LIMITY.kosztyKsef} kosztów z KSeF, ${LIMITY.raportyZaOkres} raporty za dłuższy okres i pełna paczka z JPK_V7M za jeden miesiąc.`,
             ],
           },

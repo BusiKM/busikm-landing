@@ -2,8 +2,6 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
-  AI_W_MODULE,
-  AI_W_PAKIECIE,
   CENA_PAKIETU,
   LIMITY,
   SUMA_MODULOW,
@@ -39,6 +37,7 @@ describe('ceny i limity zgodne z katalogiem w backendzie (apps/billing/modules.p
       zleceniaNaZywo: 20,
       raportyWPliku: 3,
       dokumentyAi: 20,
+      zdjeciaKierowcowAi: 60,
       kosztyKsef: 10,
       proformy: 3,
       noty: 3,
@@ -46,8 +45,6 @@ describe('ceny i limity zgodne z katalogiem w backendzie (apps/billing/modules.p
       pelnaPaczkaMiesiace: 1,
       raportyZaOkres: 3,
     });
-    assert.equal(AI_W_MODULE, 300);
-    assert.equal(AI_W_PAKIECIE, 500);
   });
   it('obie wersje językowe mają te same moduły, ceny i liczbę wierszy', () => {
     const klucz = (m: { id: string; cena: number }) => `${m.id}:${m.cena}`;
@@ -76,7 +73,8 @@ describe('ceny i limity zgodne z katalogiem w backendzie (apps/billing/modules.p
       'Proformy, noty i przypomnienia o płatności': 'Po 3 na próbę',
       'Faktury kosztowe z KSeF': '10 na próbę',
       'Koszty i paragony': 'Bez limitu',
-      'Dokumenty odczytane przez AI': '20 miesięcznie',
+      'Zdjęcia od kierowców odczytane przez AI': '60 miesięcznie',
+      'Dokumenty z biura odczytane przez AI': '20 miesięcznie',
       'Paczka dla księgowej': '1 miesięcznie',
       'JPK_V7M i pliki do programów księgowych': '1 miesiąc na próbę',
       'Dokumenty diet': '1 kierowca miesięcznie',

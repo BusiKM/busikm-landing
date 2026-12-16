@@ -171,9 +171,10 @@ dolicza 23% VAT. Rok kosztuje tyle co 10 miesięcy.
   liczą się do limitu pojazdów.
 - Bez limitu: zlecenia i CMR z podpisem, trasy GPS, mapa floty, ewidencja
   przebiegu w PDF, koszty i paragony, aplikacja BusiKM Kierowca.
-- Co miesiąc: 10 faktur z wysyłką do KSeF (korekty się nie liczą), 20 dokumentów
-  odczytanych przez AI, godzina przyjazdu na żywo dla 20 zleceń, 3 raporty
-  w pliku, 1 paczka dla księgowej w Excelu i PDF, dokumenty diet 1 kierowcy,
+- Co miesiąc: 10 faktur z wysyłką do KSeF (korekty się nie liczą), 60 zdjęć
+  od kierowców i 20 dokumentów z biura odczytanych przez AI, godzina przyjazdu
+  na żywo dla 20 zleceń, 3 raporty w pliku, 1 paczka dla księgowej w Excelu
+  i PDF, dokumenty diet 1 kierowcy,
   pliki z tachografu 1 pojazdu.
 - Na próbę, raz na firmę: po 3 proformy, noty i przypomnienia o płatności,
   10 faktur kosztowych z KSeF, 3 raporty za dłuższy okres, JPK_V7M i pliki do
@@ -187,13 +188,13 @@ dolicza 23% VAT. Rok kosztuje tyle co 10 miesięcy.
 - Tachograf i czas pracy: 39 zł. Pliki ze wszystkich pojazdów.
 - Dyspozytornia na żywo: 49 zł. Godzina przyjazdu dla każdego zlecenia.
 - Raporty i wynik firmy: 29 zł. Dowolny okres i pliki bez limitu.
-- Odczyt dokumentów AI: 19 zł. 300 dokumentów miesięcznie.
+- Odczyt dokumentów AI: 19 zł. Dokumenty z biura i zdjęcia od kierowców bez limitu.
 - Flota bez limitu: 49 zł. Więcej niż 3 pojazdy.
 - Zespół biura: 19 zł. Więcej niż 2 osoby w biurze.
 
 **Wszystko w jednym: 149 zł netto miesięcznie** (183,27 zł brutto; rocznie
-1 490 zł netto, 1 832,70 zł brutto). Wszystkie moduły i 500 dokumentów AI
-miesięcznie. Te same moduły osobno kosztują 321 zł netto miesięcznie.
+1 490 zł netto, 1 832,70 zł brutto). Wszystkie moduły bez limitów.
+Te same moduły osobno kosztują 321 zł netto miesięcznie.
 
 Pakiet założycielski: konto założone do 31 marca 2027 płaci połowę ceny za
 moduły i pakiet przez 12 miesięcy od pierwszego zakupu.
@@ -326,15 +327,16 @@ Pricing (net prices, 23% VAT is added): the Free plan costs nothing, has no time
 limit and needs no card. It covers 3 vehicles, 2 office users and unlimited
 drivers, with unlimited orders, CMRs, routes, fleet map, mileage log and costs.
 Each month it includes 10 invoices sent to KSeF (corrections don't count),
-20 documents read by AI, live arrival time for 20 orders, 3 report files,
+60 driver photos and 20 office documents read by AI, live arrival time for
+20 orders, 3 report files,
 1 accountant's pack, per diem documents for 1 driver and tachograph files for
 1 vehicle. Modules remove these limits at a fixed price per month, however big
 the fleet: unlimited invoices PLN 29, accountant's pack PLN 49, per diems and
 business trips PLN 39, tachograph and working time PLN 39, live dispatch PLN 49,
-reports and results PLN 29, AI document reading PLN 19 (300 documents),
+reports and results PLN 29, AI document reading PLN 19,
 unlimited fleet PLN 49, office team PLN 19. Everything in one costs PLN 149 net
-per month (PLN 183.27 gross) instead of PLN 321 bought separately, with 500 AI
-documents a month. A year costs the same as 10 months. Accounts created by
+per month (PLN 183.27 gross) instead of PLN 321 bought separately.
+A year costs the same as 10 months. Accounts created by
 31 March 2027 pay half price for 12 months from the first purchase.
 There is no fixed-term contract. Companies sign up in the web panel
 (https://app.busikm.pl/register/). The driver app is on Google Play

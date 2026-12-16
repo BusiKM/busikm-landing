@@ -4,12 +4,13 @@
 
 ## 1. Nawigacja
 
-Pasek zostaje wizualnie taki, jaki jest dziś (72 px, białe tło z rozmyciem, cień po
-przewinięciu 24 px, pigułka pod aktywną pozycją). **Zmienia się zawartość:** zamiast
-suchych etykiet — dwa rozwijane menu, w których każda pozycja niesie korzyść, nie nazwę modułu.
+Wygląd paska zmieniony 16.12.2026 (decyzja właściciela): 64 px na komputerze, 48 px na
+telefonie, bez osobnego tła i bez kreski. Menu na środku, po prawej język, logowanie
+i jedyny wypełniony przycisk w pasku, **Załóż konto**. W dwóch rozwijanych menu każda
+pozycja niesie korzyść, nie nazwę modułu.
 
 ```
-BusiKM     Co robi ▾    Dla kogo ▾    Cennik    Pomoc ▾        Zaloguj się   [ Zobacz demo ]
+BusiKM        Co robi ⌄   Dla kogo ⌄   Cennik   Demo   Rolki   Pomoc ⌄        EN   Zaloguj się   [ Załóż konto ]
 ```
 
 ### Menu „Co robi” — trzy kolumny plus kafel
@@ -60,35 +61,29 @@ Stopka tego menu, drobnym szarym:
 Centrum pomocy `/pomoc` · Pierwsze kroki `/pomoc/pierwsze-kroki` ·
 Kontakt `/kontakt` · Status usługi `/status`
 
-### Dwa stany paska przy przewijaniu
-
-Pasek reaguje na **kierunek** przewijania, nie na samą pozycję.
+### Pasek przy przewijaniu
 
 | Kiedy | Jak wygląda |
 |---|---|
-| W hero (poniżej 640 px) | Pełny pasek: logo, cztery pozycje menu, „Zaloguj się", „Zobacz demo" |
-| Przewijanie **w dół** poniżej hero | Listwa z akcją: tło `ink`, logo po lewej, **niebieskie „Zobacz demo" na środku**, „Zaloguj się" po prawej |
-| Przewijanie **w górę** | Pełny pasek wraca |
+| Na górze strony | Bez tła. Na niebieskim albo czarnym hero białe napisy i biały przycisk |
+| Po przewinięciu 24 px | Kolor sekcji, nad którą stoi: jasny na jasnej, czarny na czarnej, niebieski na niebieskiej |
+| Przewijanie **w dół** | Pasek się chowa, przewijanie **w górę** go przywraca |
+| Otwarte menu | Biała karta razem z paskiem |
 
-**Dlaczego menu znika.** W chwili przełączenia czytelnik jest już w treści — przyciski
-z hero zjechały mu z ekranu. Zadanie paska zmienia się z „pomóż się rozejrzeć" na
-„nie zgub drogi wejścia". Menu jest wtedy zbędne, a wróci jednym ruchem w górę.
+**Dlaczego nie biały pas.** Na podstronach z czarnymi i szarymi sekcjami odcinał się jak
+doklejony z innej strony.
 
-**Dlaczego wolno tu użyć niebieskiego.** Zasada „jeden niebieski przycisk na ekranie"
-obowiązuje dalej — po prostu poniżej hero nie ma już drugiego niebieskiego przycisku,
-z którym CTA mogłoby konkurować.
-
-Trzy rzeczy, bez których ten mechanizm irytuje:
-- przełączenie dopiero **poniżej 640 px** — w hero pasek nigdy się nie zmienia,
-- **próg 8 px** na zmianę kierunku, żeby pasek nie drgał przy drobnych ruchach kółka,
-- wejście klawiaturą i otwarte menu **zawsze przywracają pełny pasek** — inaczej
-  nawigacja byłaby nieosiągalna z klawiatury.
+**Skąd pasek zna kolor.** `tloPod()` w `Header.tsx` bierze tło pierwszego elementu na całą
+szerokość strony, który stoi pod paskiem. Sekcja z samym gradientem musi mieć też zwykły
+kolor tła (np. `bg-blue`), inaczej pasek jej nie rozpozna. Strona, która zaczyna się od
+ciemnego albo niebieskiego hero, podaje `<Header nadHero />`.
 
 ### Nawigacja na telefonie
 
-Zamknięta: logo · przycisk **Demo** · hamburger.
+Zamknięta: logo i hamburger. Na stronach z ciemnym albo niebieskim hero **Załóż konto** dochodzi
+do paska dopiero, gdy ten sam przycisk z hero zjedzie z ekranu, na pozostałych jest od razu.
 Otwarta: nakładka na całą stronę, pozycje jako składane sekcje (Co robi, Dla kogo)
-plus Cennik i Pomoc. Na dole dwa przyciski: **Zobacz demo** (niebieski) i **Zaloguj się** (obrysowany).
+plus Cennik, Rolki i Pomoc. Na dole język i dwa przyciski: **Zobacz demo** i **Zaloguj się**.
 Zdania-korzyści zostają także na telefonie — to one sprzedają, nie etykiety.
 
 ---
@@ -146,10 +141,10 @@ bez powodu.
 
 | Rodzaj | Napis | Dokąd | Gdzie występuje |
 |---|---|---|---|
-| Główny (niebieski, w hero biały) | **Załóż konto** | rejestracja w aplikacji | Hero, cennik, finał, każda podstrona na dole |
+| Główny (niebieski, w hero biały) | **Załóż konto** | rejestracja w aplikacji | Pasek nawigacji, hero, cennik, finał, każda podstrona na dole |
 | Drugi (obrysowany) | **Zobacz demo** | demo w aplikacji | Pasek nawigacji, hero, sekcja demo, podstrony |
 | Trzeci (tekst ze strzałką) | **Zobacz, jak to działa →** | podstrona funkcji | Pod każdą sekcją na stronie głównej |
-| Tekstowy z ikoną sylwetki | **Zaloguj się** | logowanie w aplikacji | Tylko pasek nawigacji |
+| Tekstowy | **Zaloguj się** | logowanie w aplikacji | Tylko pasek nawigacji |
 
 **Zasada:** na jednym ekranie nigdy więcej niż jeden niebieski przycisk.
 

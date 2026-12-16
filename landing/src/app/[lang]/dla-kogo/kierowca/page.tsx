@@ -83,7 +83,7 @@ export default async function Page({ params }: ParametryJezyka) {
   const t = TEKSTY[jezyk];
   return (
     <>
-      <Header />
+      <Header nadHero />
       <main>
         <Hero />
         <ScenaDnia naglowek={t.osNaglowek} momenty={dzienKierowcy[jezyk]} urzadzenie="telefon" />

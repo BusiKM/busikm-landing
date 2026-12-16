@@ -38,9 +38,9 @@ export type TrescMaterialu = {
 export function StronaMaterialu({ material, tresc }: { material: Material; tresc: TrescMaterialu }) {
   return (
     <>
-      <Header />
+      <Header nadHero />
       <main className="bg-paper pb-20 [font-feature-settings:'calt'_0] lg:pb-28">
-        <section className="bg-[radial-gradient(120%_80%_at_30%_20%,#3a7eff_0%,#0b5fff_45%,#0a4fe0_100%)] px-5 pt-8 pb-7 text-white lg:px-12 lg:pt-16 lg:pb-16">
+        <section className="bg-blue bg-[radial-gradient(120%_80%_at_30%_20%,#3a7eff_0%,#0b5fff_45%,#0a4fe0_100%)] px-5 pt-20 pb-7 text-white lg:px-12 lg:pt-32 lg:pb-16">
           <div className="mx-auto flex max-w-[760px] flex-col">
             <div className="inline-flex items-center gap-2.5 font-mono text-[11.5px] tracking-[0.14em] text-white/78 uppercase">
               <span className="flex size-7.5 items-center justify-center rounded-[9px] bg-white font-sans text-[17px] font-extrabold tracking-normal text-blue shadow-[0_6px_16px_rgba(0,0,0,0.18)]">

@@ -54,7 +54,7 @@ const TEKSTY: Tlumaczenia<{
 export function Hero() {
   const t = TEKSTY[biezacyJezyk()];
   return (
-    <section className="relative overflow-hidden bg-ink px-6 pt-24 text-paper lg:px-12 lg:pt-40">
+    <section className="relative overflow-hidden bg-ink px-6 pt-36 text-paper lg:px-12 lg:pt-56">
       <Container className="relative flex flex-col gap-6 lg:gap-8">
         <Eyebrow as="h1" dark>{t.nadtytul}</Eyebrow>
         <p

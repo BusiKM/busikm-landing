@@ -64,7 +64,7 @@ export type NavEntry =
 type Teksty = {
   coRobi: NavGroup[];
   dlaKogo: NavGroup[];
-  menu: { coRobi: string; dlaKogo: string; cennik: string; rolki: string; pomoc: string };
+  menu: { coRobi: string; dlaKogo: string; cennik: string; demo: string; rolki: string; pomoc: string };
   promo: { label: string; benefit: string };
   pomoc: NavLeaf[];
   rolesNote: string;
@@ -181,6 +181,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
       coRobi: 'Co robi',
       dlaKogo: 'Dla kogo',
       cennik: 'Cennik',
+      demo: 'Demo',
       rolki: 'Rolki',
       pomoc: 'Pomoc',
     },
@@ -342,6 +343,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
       coRobi: 'Features',
       dlaKogo: 'Who it’s for',
       cennik: 'Pricing',
+      demo: 'Demo',
       rolki: 'Reels',
       pomoc: 'Help',
     },
@@ -442,6 +444,7 @@ export function nawigacja(jezyk: Jezyk) {
     },
     { kind: 'mega', label: t.menu.dlaKogo, href: '/dla-kogo', groups: t.dlaKogo, cards: true },
     { kind: 'link', href: '/cennik', label: t.menu.cennik },
+    { kind: 'link', href: appLinks.demo, label: t.menu.demo },
     // Rolki mówią po polsku – po angielsku prowadzi do nich tylko stopka.
     ...(jezyk === 'pl' ? [{ kind: 'link' as const, href: '/rolki', label: t.menu.rolki }] : []),
     {

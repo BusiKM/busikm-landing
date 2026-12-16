@@ -109,7 +109,9 @@ export function Hero() {
       </div>
 
       <div data-reveal className="flex flex-col items-center gap-3">
-        <p className="text-center text-[14px] font-medium text-balance text-white lg:text-[15px]">{t.kierowca}</p>
+        <p className="text-center text-[14px] font-medium text-balance text-white lg:text-[15px]">
+          {t.kierowca}
+        </p>
         <OdznakiSklepow miejsce="hero" rozmiar="sekcja" priorytet />
       </div>
     </>
@@ -122,14 +124,16 @@ export function Hero() {
 
   return (
     <section id="hero" className="relative overflow-hidden bg-paper">
-      <div className="relative bg-blue px-6 pt-20 lg:px-12 lg:pt-28">
+      <div className="relative bg-blue px-6 pt-32 lg:px-12 lg:pt-44">
         <div aria-hidden className={`absolute inset-0 ${winieta}`} />
         {/* Jaśniejszy środek u góry, jak scena pod reflektorem. */}
         <div
           aria-hidden
           className="absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(ellipse_45%_60%_at_50%_18%,rgba(185,206,255,0.35),transparent_70%)]"
         />
-        <IkonyStartu />
+        <div aria-hidden className="absolute inset-x-0 top-12 bottom-0 lg:top-16">
+          <IkonyStartu />
+        </div>
         <Container className="relative flex flex-col gap-6 lg:items-center lg:gap-8 lg:text-center">
           {tresc}
         </Container>

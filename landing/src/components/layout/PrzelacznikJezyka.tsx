@@ -1,5 +1,6 @@
 'use client';
 
+import { Globe } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { CIASTKO_JEZYKA, type Jezyk } from '@/i18n/jezyki';
 import { odpowiednik, rozpoznaj } from '@/i18n/trasy';
@@ -13,11 +14,8 @@ function zapamietaj(jezyk: Jezyk) {
   document.cookie = `${CIASTKO_JEZYKA}=${jezyk}; path=/; max-age=${ROK}; samesite=lax`;
 }
 
-/** Kolejność jak na przycisku z briefu: EN, potem PL. */
-const KOLEJNOSC: Jezyk[] = ['en', 'pl'];
-
 /**
- * Przełącznik EN / PL.
+ * Przełącznik języka: globus i język, na który można przejść.
  *
  * Prowadzi na **tę samą stronę** w drugim języku, a nie na stronę główną –
  * kto czyta cennik, chce czytać cennik. Wybór trafia do ciasteczka, które
@@ -31,34 +29,28 @@ const KOLEJNOSC: Jezyk[] = ['en', 'pl'];
  * Ciasteczko jest niezbędne do działania wybranej funkcji – zapamiętuje
  * wybór, którego czytelnik sam dokonał – więc nie wymaga zgody z banera.
  */
-export function PrzelacznikJezyka({ className = '' }: { className?: string }) {
+export function PrzelacznikJezyka({
+  className = '',
+  pelnaNazwa = false,
+}: {
+  className?: string;
+  /** „English” zamiast „EN”, gdy jest miejsce (menu na telefonie). */
+  pelnaNazwa?: boolean;
+}) {
   const { jezyk: biezacy, sciezkaPl } = rozpoznaj(usePathname() ?? '/');
+  const drugi: Jezyk = biezacy === 'pl' ? 'en' : 'pl';
 
   return (
-    <div
-      role="group"
-      aria-label={biezacy === 'pl' ? 'Język strony' : 'Site language'}
-      className={`flex items-center rounded-full border border-line p-0.5 font-mono text-[12px] font-medium tracking-[0.06em] ${className}`}
+    <a
+      href={odpowiednik(sciezkaPl, drugi)}
+      hrefLang={drugi}
+      lang={drugi}
+      aria-label={NAZWY[drugi]}
+      onClick={() => zapamietaj(drugi)}
+      className={`flex min-h-10 items-center gap-1.5 px-2 text-[14px] font-medium transition-colors ${className}`}
     >
-      {KOLEJNOSC.map((jezyk) => {
-        const aktywny = jezyk === biezacy;
-        return (
-          <a
-            key={jezyk}
-            href={odpowiednik(sciezkaPl, jezyk)}
-            hrefLang={jezyk}
-            lang={jezyk}
-            aria-label={NAZWY[jezyk]}
-            aria-current={aktywny ? 'true' : undefined}
-            onClick={() => zapamietaj(jezyk)}
-            className={`flex h-7 min-w-9 items-center justify-center rounded-full px-2 uppercase transition-colors ${
-              aktywny ? 'bg-ink text-paper hover:text-paper' : 'text-muted hover:text-ink'
-            }`}
-          >
-            {jezyk}
-          </a>
-        );
-      })}
-    </div>
+      <Globe className="size-[17px]" strokeWidth={1.7} aria-hidden />
+      {pelnaNazwa ? NAZWY[drugi] : drugi.toUpperCase()}
+    </a>
   );
 }

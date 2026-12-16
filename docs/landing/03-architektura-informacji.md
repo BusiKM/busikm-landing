@@ -10,7 +10,7 @@ i jedyny wypełniony przycisk w pasku, **Załóż konto**. W dwóch rozwijanych 
 pozycja niesie korzyść, nie nazwę modułu.
 
 ```
-BusiKM        Co robi ⌄   Dla kogo ⌄   Cennik   Demo   Rolki   Pomoc ⌄        EN   Zaloguj się   [ Załóż konto ]
+BusiKM        Co robi ⌄   Dla kogo ⌄   Cennik   Demo   Pomoc ⌄        EN   Zaloguj się   [ Załóż konto ]
 ```
 
 ### Menu „Co robi” — trzy kolumny plus kafel
@@ -83,7 +83,7 @@ ciemnego albo niebieskiego hero, podaje `<Header nadHero />`.
 Zamknięta: logo i hamburger. Na stronach z ciemnym albo niebieskim hero **Załóż konto** dochodzi
 do paska dopiero, gdy ten sam przycisk z hero zjedzie z ekranu, na pozostałych jest od razu.
 Otwarta: nakładka na całą stronę, pozycje jako składane sekcje (Co robi, Dla kogo)
-plus Cennik, Rolki i Pomoc. Na dole język i dwa przyciski: **Zobacz demo** i **Zaloguj się**.
+plus Cennik i Pomoc. Na dole język i dwa przyciski: **Zobacz demo** i **Zaloguj się**.
 Zdania-korzyści zostają także na telefonie — to one sprzedają, nie etykiety.
 
 ---

@@ -4,7 +4,6 @@ import { lokalizuj } from '@/i18n/trasy';
 import { firma } from '@/content/firma';
 import { pages } from '@/content/pages';
 import { CENA_PAKIETU, NAZWY_PLANOW, moduly } from '@/content/cennik';
-import type { Rolka } from '@/content/rolki';
 import type { Artykul } from '@/content/pomoc/typy';
 import { iosWSklepie, linkAppStore, linkGooglePlay } from '@/content/sklepy';
 
@@ -226,33 +225,6 @@ export function okruszki(sciezka: string, jezyk: Jezyk) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: elementy,
-  };
-}
-
-/**
- * Rolki jako lista filmów – dzięki temu Google może pokazać je w wynikach wideo.
- * Odtwarzacz otwiera się z adresu, więc każda rolka ma własny `url`.
- */
-export function listaRolek(rolki: Rolka[], jezyk: Jezyk) {
-  const strona = `${serwis.url}${lokalizuj('/rolki', jezyk)}`;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    itemListElement: rolki.map((r, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'VideoObject',
-        name: r.tytul,
-        description: r.opis,
-        thumbnailUrl: r.okladka,
-        contentUrl: r.film,
-        url: `${strona}?rolka=${r.slug}`,
-        uploadDate: r.data,
-        duration: `PT${r.sekundy}S`,
-        inLanguage: KODY.pl.lang,
-      },
-    })),
   };
 }
 

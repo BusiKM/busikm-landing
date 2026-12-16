@@ -1,3 +1,4 @@
+import { CENA_PAKIETU, LIMITY, VAT_PROCENT, cenaModulu } from '@/content/cennik';
 import type { Tlumaczenia } from '@/i18n/jezyki';
 import { iosWSklepie } from '@/content/sklepy';
 
@@ -193,11 +194,11 @@ const strony = {
   'co-robi/dane-dla-ksiegowej': {
     eyebrow: 'Dane dla księgowej',
     heading: 'Komplet dokumentów.\nJednym przyciskiem.',
-    lead: 'Wybiera miesiąc, klika raz i ma wszystko - w formacie programu, którego już używa.',
+    lead: 'Wybiera miesiąc, klika raz i ma rejestry, dekrety i JPK_V7M w jednym pliku.',
     title: 'Dane dla księgowej',
     seoTitle: 'Dokumenty dla księgowej z firmy transportowej | BusiKM',
     description:
-      'W planie Firma paczka dla biura jednym przyciskiem: dekrety FK, rejestry VAT, JPK_V7M, płace i delegacje dla Insert GT, Optimy albo Symfonii.',
+      'Paczka dla biura jednym przyciskiem: rejestry VAT w Excelu za darmo raz w miesiącu, w module także JPK_V7M i dekrety do Insert GT, Optimy albo Symfonii.',
     outline: [
       'Wybiera miesiąc i klika raz',
       'W formacie jej programu',
@@ -240,7 +241,7 @@ const strony = {
   'co-robi/diety-i-delegacje': {
     eyebrow: 'Diety kierowcy za granicą, noclegi i delegacje',
     heading: 'Dni za granicą liczą się z trasy.\nDiety też.',
-    lead: 'BusiKM wie, ile godzin kierowca spędził w każdym kraju, i liczy z tego diety i noclegi. W planie Firma księgowa dostaje listę płac i delegacje w pliku.',
+    lead: 'BusiKM wie, ile godzin kierowca spędził w każdym kraju, i liczy z tego diety i noclegi. Listę płac i delegacje pobierasz w pliku dla księgowej.',
     title: 'Diety i delegacje',
     seoTitle: 'Diety kierowcy za granicą i ryczałt za nocleg',
     description:
@@ -250,11 +251,11 @@ const strony = {
   'program-tms-dla-busow': {
     eyebrow: 'Program TMS dla busów 2,5-3,5 t',
     heading: 'Cała firma z busami\nw jednym programie.',
-    lead: 'Zlecenia, trasy, czas pracy, faktury KSeF, koszty i diety, a w planie Firma paczka dla księgowej. Zrobione pod busy, nie przycięte z systemu dla tirów.',
+    lead: 'Zlecenia, trasy, czas pracy, faktury KSeF, koszty, diety i paczka dla księgowej. Zrobione pod busy, nie przycięte z systemu dla tirów.',
     title: 'Program TMS dla busów',
     seoTitle: 'Program TMS dla busów 2,5-3,5 t',
     description:
-      'Program dla firmy transportowej z busami 2,5-3,5 t: zlecenia, GPS z telefonu, czas pracy, faktury KSeF, diety i ewidencja przebiegu. Od 149 zł netto.',
+      `Program dla firmy transportowej z busami 2,5-3,5 t: zlecenia, GPS z telefonu, czas pracy, faktury KSeF i ewidencja przebiegu. Do ${LIMITY.pojazdy} busów za darmo.`,
   },
 
   'dla-kogo': {
@@ -289,11 +290,11 @@ const strony = {
   'dla-kogo/ksiegowa': {
     eyebrow: 'Księgowa w przeglądarce',
     heading: 'Koniec miesiąca\nw jednym kliknięciu.',
-    lead: 'Komplet dokumentów w formacie Twojego programu (plan Firma). Zamykasz miesiąc i nikt nie zmienia danych wstecz.',
+    lead: 'Rejestry, dekrety i JPK_V7M w jednym pliku. Zamykasz miesiąc i nikt nie zmienia danych wstecz.',
     title: 'BusiKM dla księgowej',
     seoTitle: 'BusiKM dla księgowej firmy transportowej',
     description:
-      'Dostęp do panelu i ewidencji przebiegu w każdym planie, a w planie Firma komplet plików za miesiąc w formacie do wczytania. Bez dopytywania o paragony.',
+      'Własny dostęp do panelu i ewidencji przebiegu, rejestry w Excelu za darmo raz w miesiącu, a w module pliki do Twojego programu. Bez dopytywania o paragony.',
   },
 
   'dla-kogo/kierowca': {
@@ -308,14 +309,14 @@ const strony = {
 
   cennik: {
     eyebrow: 'Cennik',
-    heading: 'Płacisz za pojazdy.\nNie za ludzi.',
-    lead: 'Kierowcy i pracownicy biura bez limitu. Przyczepy i naczepy nie liczą się do abonamentu.',
+    heading: 'Ile za darmo,\nile w pakiecie.',
+    lead: 'Cena jest stała, bez względu na liczbę busów, kierowców i osób w biurze.',
     title: 'Cennik',
-    seoTitle: 'Cennik programu TMS dla busów od 149 zł netto',
+    seoTitle: 'Cennik programu TMS dla busów: zacznij za darmo',
     description:
-      'Start 149 zł netto prowadzi całą firmę, Firma 299 zł netto dokłada flotę do 50 aut i pliki dla księgowej. Do cen doliczamy 23% VAT, kierowcy i biuro bez limitu.',
+      `Darmowy plan do ${LIMITY.pojazdy} busów bez limitu czasu i bez karty. Moduły od ${cenaModulu('ai')} zł netto miesięcznie, wszystko razem za ${CENA_PAKIETU} zł netto. Do cen doliczamy ${VAT_PROCENT}% VAT.`,
     opisOg:
-      'Start 149 zł netto: cała firma w jednym miejscu. Firma 299 zł netto: większa flota i księgowość bez przepisywania. Kierowcy i biuro bez limitu.',
+      `Do ${LIMITY.pojazdy} busów za darmo, bez limitu czasu i bez karty. Moduły od ${cenaModulu('ai')} zł netto, wszystko razem za ${CENA_PAKIETU} zł netto miesięcznie.`,
   },
 
   demo: {
@@ -546,11 +547,11 @@ const stronyEn: Record<keyof typeof strony, PageSpec> = {
   'co-robi/dane-dla-ksiegowej': {
     eyebrow: 'Data for your accountant',
     heading: 'Every document.\nOne button.',
-    lead: 'Your accountant picks the month, clicks once and has everything - in the format of the software they already use.',
+    lead: 'Your accountant picks the month, clicks once and has the registers, journal entries and JPK_V7M in one file.',
     title: 'Data for your accountant',
     seoTitle: 'Accounting export for transport companies | BusiKM',
     description:
-      'In the Business plan, the office pack in one click: journal entries, VAT registers, JPK_V7M, payroll and business trips for Insert GT, Optima or Symfonia.',
+      'The office pack in one click: VAT registers in Excel free once a month, and with the module JPK_V7M and journal entries for Insert GT, Optima or Symfonia.',
     outline: [
       'Pick the month and click once',
       'In the format of their software',
@@ -593,7 +594,7 @@ const stronyEn: Record<keyof typeof strony, PageSpec> = {
   'co-robi/diety-i-delegacje': {
     eyebrow: 'Driver per diems abroad, overnight allowances and business trips',
     heading: 'Days abroad count from the route.\nSo do per diems.',
-    lead: 'BusiKM knows how many hours the driver spent in each country and works out per diems and overnight allowances from that. In the Business plan, your accountant gets the payroll and business trips as files.',
+    lead: 'BusiKM knows how many hours the driver spent in each country and works out per diems and overnight allowances from that. The payroll and business trips download as files for your accountant.',
     title: 'Per diems and business trips',
     seoTitle: 'Driver per diems abroad and overnight allowance',
     description:
@@ -603,11 +604,11 @@ const stronyEn: Record<keyof typeof strony, PageSpec> = {
   'program-tms-dla-busow': {
     eyebrow: 'TMS software for 2.5-3.5 t vans',
     heading: 'Your whole van company\nin one app.',
-    lead: 'Orders, routes, working time, KSeF invoices, costs and per diems, plus the accountant’s pack in the Business plan. Built for vans, not cut down from a lorry system.',
+    lead: 'Orders, routes, working time, KSeF invoices, costs, per diems and the accountant’s pack. Built for vans, not cut down from a lorry system.',
     title: 'Van TMS',
     seoTitle: 'TMS software for 2.5-3.5 t vans',
     description:
-      'Software for transport companies running 2.5-3.5 t vans: orders, GPS from the phone, working time, KSeF invoices, per diems and mileage log. From PLN 149 net.',
+      `Software for transport companies running 2.5-3.5 t vans: orders, GPS from the phone, working time, KSeF invoices and mileage log. Free up to ${LIMITY.pojazdy} vans.`,
   },
 
   'dla-kogo': {
@@ -643,11 +644,11 @@ const stronyEn: Record<keyof typeof strony, PageSpec> = {
   'dla-kogo/ksiegowa': {
     eyebrow: 'Accountant in the browser',
     heading: 'Month-end\nin one click.',
-    lead: 'Every document in your accounting software’s format (Business plan). You close the month and nobody changes the data after the fact.',
+    lead: 'Registers, journal entries and JPK_V7M in one file. You close the month and nobody changes the data after the fact.',
     title: 'BusiKM for accountants',
     seoTitle: 'BusiKM for accountants of transport companies',
     description:
-      'Access to the panel and mileage logs in every plan, and in the Business plan the month’s files ready to import. No chasing missing receipts.',
+      'Your own access to the panel and mileage logs, registers in Excel free once a month, and files for your software with the module. No chasing receipts.',
   },
 
   'dla-kogo/kierowca': {
@@ -662,14 +663,14 @@ const stronyEn: Record<keyof typeof strony, PageSpec> = {
 
   cennik: {
     eyebrow: 'Pricing',
-    heading: 'You pay for vehicles.\nNot for people.',
-    lead: 'Unlimited drivers and office staff. Trailers and semi-trailers don’t count towards the subscription.',
+    heading: 'What’s free,\nwhat’s in the bundle.',
+    lead: 'The price is fixed, however many vans, drivers and office people you have.',
     title: 'Pricing',
-    seoTitle: 'Van TMS pricing from PLN 149 net a month',
+    seoTitle: 'Van TMS pricing: start for free | BusiKM',
     description:
-      'Start PLN 149 net runs the whole company, Business PLN 299 net adds up to 50 vehicles and files for your accountant. Plus 23% VAT, unlimited drivers.',
+      `A Free plan for up to ${LIMITY.pojazdy} vans, no time limit, no card. Modules from PLN ${cenaModulu('ai')} net a month, everything for PLN ${CENA_PAKIETU} net. ${VAT_PROCENT}% VAT is added.`,
     opisOg:
-      'Start PLN 149 net: your whole company in one place. Business PLN 299 net: a bigger fleet and accounting without retyping. Unlimited drivers and office staff.',
+      `Free for up to ${LIMITY.pojazdy} vans, no time limit, no card. Modules from PLN ${cenaModulu('ai')} net, everything for PLN ${CENA_PAKIETU} net a month.`,
   },
 
   demo: {

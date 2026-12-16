@@ -7,81 +7,78 @@ import { metadataPodstrony } from '@/lib/metadata';
 import { jezykZParametrow, type ParametryJezyka } from '@/i18n/serwer';
 import type { Tlumaczenia } from '@/i18n/jezyki';
 import { Kalkulator } from '@/components/pages/cennik/Kalkulator';
-import { Tabela } from '@/components/pages/cennik/Tabela';
+import { VAT_PROCENT } from '@/content/cennik';
 
 export const generateMetadata = metadataPodstrony('cennik');
 
 type Pytania = readonly (readonly [string, string])[];
 
-const TEKSTY: Tlumaczenia<{ nadtytul: string; naglowekPytan: string; pytania: Pytania }> = {
+const TEKSTY: Tlumaczenia<{ naglowekPytan: string; pytania: Pytania }> = {
   pl: {
-    nadtytul: 'Cennik',
     naglowekPytan: 'Pytania o płatności',
     pytania: [
       [
+        'Czy darmowy plan kiedyś się kończy?',
+        'Nie. Możesz na nim zostać na stałe. Limity miesięczne odnawiają się 1. dnia miesiąca, a Twoje dane zostają.',
+      ],
+      [
+        'Czy do założenia konta potrzebna jest karta?',
+        'Nie. Kartę podajesz dopiero wtedy, gdy kupujesz moduł.',
+      ],
+      [
+        'Co się stanie, gdy przekroczę limit?',
+        'Pokażemy, kiedy limit się odnowi i który moduł go znosi. Praca zostaje zapisana, np. jedenasta faktura jako szkic. Nic nie znika i nic nie kupuje się samo.',
+      ],
+      [
+        'Czy mogę płacić rocznie?',
+        'Tak, rok kosztuje tyle co 10 miesięcy. Na płatność roczną przejdziesz w każdej chwili. Z rocznej na miesięczną wrócisz po opłaconym roku.',
+      ],
+      [
+        'Jak wyłączam moduł?',
+        'Sam, w Ustawienia → Moduły. Działa do końca opłaconego okresu, potem wracają darmowe limity. Wszystko, co powstało, dalej otworzysz i pobierzesz.',
+      ],
+      [
         'Jak dostanę fakturę?',
-        'Automatycznie, na maila, po każdej opłacie. Z NIP-em, który podałeś przy zakładaniu konta. Ceny w cenniku są netto, na fakturze doliczamy 23% VAT.',
-      ],
-      [
-        'Czy do okresu próbnego potrzebna jest karta?',
-        'Nie. 14 dni próby zaczyna się po potwierdzeniu adresu e-mail, bez karty. Kartę podajesz dopiero wtedy, gdy wybierzesz plan.',
-      ],
-      [
-        'Co po 14 dniach?',
-        'Jeśli w trakcie próby wybrałeś plan i podałeś kartę, pierwsza opłata schodzi dopiero po okresie próbnym. Jeśli nie, konto przechodzi w tryb tylko do odczytu - nic nie ginie.',
-      ],
-      [
-        'Mogę zmienić plan w trakcie?',
-        'Tak, w obie strony. Wyższy plan działa od razu, a dopłatę za resztę opłaconego okresu pobieramy z karty. Niższy plan wchodzi z końcem opłaconego okresu. W okresie próbnym każda zmiana działa od razu i bez dopłaty.',
-      ],
-      [
-        'Jak rezygnuję?',
-        'Sam, w Ustawienia → Plan i płatności → Otwórz panel płatności. Bez telefonu i bez pisma. Dostęp zostaje do końca opłaconego okresu.',
-      ],
-      [
-        'Co z moimi danymi po rezygnacji?',
-        'Konto zostaje do odczytu. Pobierasz faktury, ewidencje przebiegu, zestawienia i eksporty - w plikach, które otworzysz bez nas.',
+        `Automatycznie, na maila, po każdej opłacie. Ceny na stronie są netto, na fakturze doliczamy ${VAT_PROCENT}% VAT.`,
       ],
     ],
   },
   en: {
-    nadtytul: 'Pricing',
     naglowekPytan: 'Questions about payment',
     pytania: [
       [
+        'Does the Free plan ever end?',
+        'No. You can stay on it for good. Monthly limits renew on the 1st of the month, and your data stays.',
+      ],
+      [
+        'Do I need a card to create an account?',
+        'No. You add a card only when you buy a module.',
+      ],
+      [
+        'What happens when I go over a limit?',
+        'We show you when the limit renews and which module removes it. Your work is saved, for example the eleventh invoice as a draft. Nothing disappears and nothing is bought by itself.',
+      ],
+      [
+        'Can I pay yearly?',
+        'Yes, a year costs the same as 10 months. You can switch to yearly payment at any time. You can go back to monthly once the paid year is over.',
+      ],
+      [
+        'How do I turn a module off?',
+        'Yourself, in Settings → Modules. It works until the end of the period you’ve paid for, then the free limits return. You can still open and download everything you made.',
+      ],
+      [
         'How do I get an invoice?',
-        'Automatically, by email, after every payment. With the tax ID (NIP) you gave when you set up your account. Prices on this page are net, and the invoice adds 23% VAT.',
-      ],
-      [
-        'Do I need a card for the trial?',
-        'No. The 14-day trial starts once you confirm your email address, with no card. You add a card only when you pick a plan.',
-      ],
-      [
-        'What happens after 14 days?',
-        'If you picked a plan and added a card during the trial, the first payment is taken only once the trial ends. If you didn’t, your account switches to read-only - nothing is lost.',
-      ],
-      [
-        'Can I change plans along the way?',
-        'Yes, in both directions. A higher plan works straight away, and we charge your card for the rest of the period you’ve paid for. A lower plan starts at the end of the paid period. During the trial, every change works straight away and costs nothing extra.',
-      ],
-      [
-        'How do I cancel?',
-        'Yourself, in Settings → Plan and payments → Open payment panel. No phone call, no letter. You keep access until the end of the period you’ve paid for.',
-      ],
-      [
-        'What happens to my data after I cancel?',
-        'Your account stays read-only. You can download invoices, mileage logs, reports and exports - in files you can open without us.',
+        `Automatically, by email, after every payment. Prices on this page are net, and the invoice adds ${VAT_PROCENT}% VAT.`,
       ],
     ],
   },
 };
 
 /**
- * Cennik – wg projektu „BusiKM Cennik" z Claude Design (design/15-cennik).
- * Treść: docs/landing/05, rozdział C3.
+ * Cennik. Treść: docs/landing/05, rozdział C3.
  *
- * O tej stronie decyduje kalkulator, nie karty planów: człowiek ma w pięć
- * sekund zobaczyć, ile zapłaci przy swojej liczbie pojazdów.
+ * Kolejność odpowiada pytaniom czytelnika: co mam za darmo, co mogę dokupić,
+ * ile to będzie u mnie, jak się płaci.
  */
 export default async function Page({ params }: ParametryJezyka) {
   const t = TEKSTY[await jezykZParametrow(params)];
@@ -89,9 +86,8 @@ export default async function Page({ params }: ParametryJezyka) {
     <>
       <Header />
       <main>
-        <Cennik nadtytul={t.nadtytul} jakoH1 />
+        <Cennik pelny />
         <Kalkulator />
-        <Tabela />
         <Akordeon heading={t.naglowekPytan} items={t.pytania} tone="mist" />
       </main>
       <FinalCta />

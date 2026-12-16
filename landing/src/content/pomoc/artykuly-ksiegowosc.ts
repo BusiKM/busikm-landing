@@ -1,3 +1,4 @@
+import { LIMITY } from '@/content/cennik';
 import type { Artykul } from '@/content/pomoc/typy';
 
 /**
@@ -146,7 +147,7 @@ export const artykulyKsiegowosc: Artykul[] = [
     gdzie: 'Rozliczenia → Eksporty',
     czas: 'Dwie minuty',
     zanim: [
-      'Plan Firma - eksporty do programu księgowego są tylko w nim',
+      'Moduł Paczka dla księgowej - dekrety i JPK_V7M. Bez niego masz jedną paczkę z rejestrami miesięcznie',
       'Program księgowy ustawiony w Ustawienia → Program księgowy',
       'Zamknięty miesiąc - jeśli pliki mają być ostateczne',
     ],
@@ -162,7 +163,7 @@ export const artykulyKsiegowosc: Artykul[] = [
           {
             typ: 'uwaga',
             tresc:
-              'Paczka dla biura, dekrety do programu FK, rejestry VAT w Excelu, JPK_V7M i lista płac są w planie Firma. W planie Start księgowa ma dostęp do panelu i ewidencji przebiegu, a pliki do swojego programu przygotowuje sama. Plan Firma wybierzesz przy dowolnej liczbie busów.',
+              `W darmowym planie pobierzesz ${LIMITY.paczki} paczkę miesięcznie z rejestrami w Excelu i PDF, a pełną paczkę z dekretami i JPK_V7M sprawdzisz na próbę za jeden miesiąc. Moduł Paczka dla księgowej znosi te limity. Lista płac i delegacje wszystkich kierowców są w module Diety i delegacje, bez niego pobierzesz dokumenty ${LIMITY.dietyKierowcy} kierowcy miesięcznie.`,
           },
         ],
       },
@@ -175,11 +176,11 @@ export const artykulyKsiegowosc: Artykul[] = [
               { tytul: 'Wejdź w Rozliczenia → Eksporty' },
               {
                 tytul: 'Kliknij Pobierz paczkę dla biura',
-                opis: 'Dostajesz jeden plik ZIP: dekrety FK w formacie programu z ustawień, rejestry, listę płac i delegacje.',
+                opis: 'Dostajesz jeden plik ZIP z rejestrami, a w pełnej wersji także z dekretami FK w formacie programu z ustawień. Listę płac, delegacje i ewidencje przebiegu pobierasz osobno, niżej na tej samej stronie.',
               },
               {
                 tytul: 'Sprawdź, czy wersja jest ostateczna',
-                opis: 'Przed zamknięciem miesiąca paczka jest robocza. Po zamknięciu jest ostateczna i ma też JPK_V7M - o ile firma jest czynnym podatnikiem VAT.',
+                opis: 'Przed zamknięciem miesiąca paczka jest robocza. Po zamknięciu jest ostateczna, a w pełnej wersji ma też JPK_V7M - o ile firma jest czynnym podatnikiem VAT.',
               },
             ],
           },

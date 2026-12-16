@@ -1,5 +1,6 @@
 import { Section } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
+import { LIMITY } from '@/content/cennik';
 import { appLinks } from '@/content/navigation';
 import type { Tlumaczenia } from '@/i18n/jezyki';
 import { biezacyJezyk } from '@/i18n/serwer';
@@ -7,19 +8,19 @@ import { biezacyJezyk } from '@/i18n/serwer';
 const TEKSTY: Tlumaczenia<{
   naglowek: string;
   lead: string;
-  zapis: string;
+  konto: string;
   demo: string;
 }> = {
   pl: {
     naglowek: 'Zacznij od jednej trasy.',
-    lead: '14 dni bez opłat. Bez umowy. Bez dzwonienia do handlowca.',
-    zapis: 'Zaloguj się',
+    lead: `Za darmo do ${LIMITY.pojazdy} busów. Bez umowy. Bez dzwonienia do handlowca.`,
+    konto: 'Załóż konto',
     demo: 'Zobacz demo',
   },
   en: {
     naglowek: 'Start with one route.',
-    lead: '14 days free. No contract. No calls with a salesperson.',
-    zapis: 'Log in',
+    lead: `Free for up to ${LIMITY.pojazdy} vans. No contract. No calls with a salesperson.`,
+    konto: 'Create account',
     demo: 'See the demo',
   },
 };
@@ -47,13 +48,13 @@ export function FinalCta({ nota }: { nota?: string } = {}) {
           {t.lead}
         </p>
         <div data-reveal className="mt-2 flex w-full flex-col gap-2.5 lg:w-auto lg:flex-row lg:gap-3">
-          {/* Demo jako główne wejście dla nowych klientów, obok logowanie
-              w panelu, skąd jest przejście do rejestracji. */}
-          <Button href={appLinks.demo} fullWidth className="lg:w-auto">
-            {t.demo}
+          {/* Ta sama para co w hero: darmowe konto jako główny przycisk,
+              demo dla kogoś, kto chce najpierw zobaczyć. */}
+          <Button href={appLinks.rejestracja} fullWidth className="lg:w-auto">
+            {t.konto}
           </Button>
-          <Button href={appLinks.login} variant="secondaryDark" fullWidth className="lg:w-auto">
-            {t.zapis}
+          <Button href={appLinks.demo} variant="secondaryDark" fullWidth className="lg:w-auto">
+            {t.demo}
           </Button>
         </div>
 

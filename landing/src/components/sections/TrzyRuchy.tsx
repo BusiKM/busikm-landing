@@ -43,7 +43,7 @@ const TEKSTY: Tlumaczenia<{
       {
         n: '03',
         tytul: 'Miesiąc się zamyka',
-        opis: 'Faktury dla klientów, koszty i przebieg. W planie Firma także komplet dla księgowej jednym przyciskiem.',
+        opis: 'Faktury dla klientów, koszty i przebieg są gotowe. Księgowa pobiera paczkę za miesiąc jednym przyciskiem.',
         koniec: 'tłumaczeniem księgowej, czego brakuje',
         plik: 'mockup-ksiegowa-eksport-desktop.png',
         alt: 'Rozliczenia za październik w panelu BusiKM: dekrety, rejestry VAT, lista płac, delegacje i ewidencja przebiegu, przycisk „Pobierz paczkę dla biura”.',
@@ -73,7 +73,7 @@ const TEKSTY: Tlumaczenia<{
       {
         n: '03',
         tytul: 'The month closes',
-        opis: 'Client invoices, costs and mileage. In the Business plan, the full set for your accountant in one click too.',
+        opis: 'Client invoices, costs and mileage are ready. Your accountant downloads the month’s pack in one click.',
         koniec: 'telling your accountant what’s missing',
         plik: 'mockup-ksiegowa-eksport-desktop.png',
         alt: 'October settlements in the BusiKM panel: postings, VAT registers, payroll, business trips and mileage log, a “Download the office package” button.',

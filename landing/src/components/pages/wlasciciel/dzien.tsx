@@ -30,7 +30,7 @@ export const dzienWlasciciela: Tlumaczenia<MomentDnia[]> = {
     {
       godzina: 'koniec',
       pora: 'miesiąca',
-      tresc: 'W planie Firma jeden przycisk i księgowa ma komplet. Nie dzwoni z pytaniami.',
+      tresc: 'Jeden przycisk i księgowa ma paczkę za miesiąc. Nie dzwoni z pytaniami.',
       plik: 'mockup-dzien-wl-paczka-desktop.png',
       alt: 'Rozliczenia, zakładka Eksporty: przycisk „Pobierz paczkę dla biura”, dekrety do programu księgowego, rejestry VAT, płace i diety, delegacje i ewidencja przebiegu.',
     },
@@ -62,7 +62,7 @@ export const dzienWlasciciela: Tlumaczenia<MomentDnia[]> = {
     {
       godzina: 'end',
       pora: 'of the month',
-      tresc: 'In the Business plan, one button and your accountant has everything. No calls with questions.',
+      tresc: 'One button and your accountant has the month’s pack. No calls with questions.',
       plik: 'mockup-dzien-wl-paczka-desktop.png',
       alt: 'Settlements, Exports tab: a “Download the office package” button, postings for accounting software, VAT registers, payroll and allowances, business trips and the mileage log.',
     },

@@ -89,7 +89,7 @@ const kroki: Tlumaczenia<Krok[]> = {
       tresc:
         'You start with your tax ID (NIP) - we fetch the company name and address from the register. Then your name, email and password.',
       czas: '2 minutes',
-      akcja: { label: 'Create an account', href: appLinks.rejestracja },
+      akcja: { label: 'Create account', href: appLinks.rejestracja },
     },
     {
       tytul: 'Add your first vehicle',

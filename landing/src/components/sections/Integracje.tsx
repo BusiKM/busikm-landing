@@ -27,7 +27,7 @@ const TEKSTY: Tlumaczenia<{
     naglowek: 'Działa z tym, czego już używasz.',
     grupy: [
       { nazwa: 'Faktury i podatki', pozycje: ['KSeF', 'JPK_V7M', 'JPK_FA', 'VAT-REF', 'Kurs NBP'] },
-      { nazwa: 'Programy księgowe (plan Firma)', pozycje: ['Comarch Optima', 'Insert GT', 'Symfonia', 'CSV i Excel'] },
+      { nazwa: 'Programy księgowe', pozycje: ['Comarch Optima', 'Insert GT', 'Symfonia', 'CSV i Excel'] },
       {
         nazwa: 'Nawigacja w kabinie',
         pozycje: iosWSklepie
@@ -42,7 +42,7 @@ const TEKSTY: Tlumaczenia<{
     naglowek: 'Works with what you already use.',
     grupy: [
       { nazwa: 'Invoices and tax', pozycje: ['KSeF', 'JPK_V7M', 'JPK_FA', 'VAT-REF', 'NBP exchange rate'] },
-      { nazwa: 'Accounting software (Business plan)', pozycje: ['Comarch Optima', 'Insert GT', 'Symfonia', 'CSV and Excel'] },
+      { nazwa: 'Accounting software', pozycje: ['Comarch Optima', 'Insert GT', 'Symfonia', 'CSV and Excel'] },
       {
         nazwa: 'Navigation in the cab',
         pozycje: iosWSklepie

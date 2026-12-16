@@ -1,3 +1,4 @@
+import { LIMITY } from '@/content/cennik';
 import type { Artykul } from '@/content/pomoc/typy';
 
 /**
@@ -144,7 +145,7 @@ export const artykulyKsiegowoscEn: Artykul[] = [
     gdzie: 'Settlements → Exports (Rozliczenia → Eksporty)',
     czas: 'Two minutes',
     zanim: [
-      'The Business plan - exports for accounting software are only in it',
+      'The Accountant’s pack module - journal entries and JPK_V7M. Without it you get one pack with registers a month',
       'Accounting software set in Settings → Accounting software (Program księgowy)',
       'A closed month - if the files are to be final',
     ],
@@ -160,7 +161,7 @@ export const artykulyKsiegowoscEn: Artykul[] = [
           {
             typ: 'uwaga',
             tresc:
-              'The office pack, journal entries for accounting software, VAT registers in Excel, JPK_V7M and the payroll list are in the Business plan. In the Start plan your accountant has access to the panel and mileage logs, and prepares the files for their software themselves. You can choose the Business plan for any fleet size.',
+              `On the Free plan you download ${LIMITY.paczki} pack a month with the registers in Excel and PDF, and you can try the full pack with journal entries and JPK_V7M for one month. The Accountant’s pack module removes these limits. The payroll list and business trips of all drivers are in the Per diems and business trips module, without it you download documents for ${LIMITY.dietyKierowcy} driver a month.`,
           },
         ],
       },
@@ -173,11 +174,11 @@ export const artykulyKsiegowoscEn: Artykul[] = [
               { tytul: 'Go to Settlements → Exports' },
               {
                 tytul: 'Click Download the office pack (Pobierz paczkę dla biura)',
-                opis: 'You get one ZIP file: FK accounting entries in the format of the program set in settings, registers, payroll and business trips.',
+                opis: 'You get one ZIP file with the registers, and in the full version also FK accounting entries in the format of the program set in settings. Payroll, business trips and mileage logs download separately, lower on the same page.',
               },
               {
                 tytul: 'Check whether the version is final',
-                opis: 'Before the month is closed, the pack is a working version. After closing it’s final and also includes JPK_V7M - provided the company is an active VAT payer.',
+                opis: 'Before the month is closed, the pack is a working version. After closing it’s final, and the full version also includes JPK_V7M - provided the company is an active VAT payer.',
               },
             ],
           },

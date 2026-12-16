@@ -29,6 +29,8 @@ export type TrescMaterialu = {
   listaNaglowek: string;
   punkty: readonly string[];
   ramka: { tytul: string; tekst: string };
+  /** Blok przed ciemną ramką z demo, np. co z tego tematu jest w BusiKM za darmo. */
+  dodatek?: React.ReactNode;
   /** Dodatkowe drobne zdanie pod ramką (np. źródło), przed stanem przepisów. */
   zrodlo?: string;
 };
@@ -36,9 +38,9 @@ export type TrescMaterialu = {
 export function StronaMaterialu({ material, tresc }: { material: Material; tresc: TrescMaterialu }) {
   return (
     <>
-      <Header />
+      <Header nadHero />
       <main className="bg-paper pb-20 [font-feature-settings:'calt'_0] lg:pb-28">
-        <section className="bg-[radial-gradient(120%_80%_at_30%_20%,#3a7eff_0%,#0b5fff_45%,#0a4fe0_100%)] px-5 pt-8 pb-7 text-white lg:px-12 lg:pt-16 lg:pb-16">
+        <section className="bg-blue bg-[radial-gradient(120%_80%_at_30%_20%,#3a7eff_0%,#0b5fff_45%,#0a4fe0_100%)] px-5 pt-20 pb-7 text-white lg:px-12 lg:pt-32 lg:pb-16">
           <div className="mx-auto flex max-w-[760px] flex-col">
             <div className="inline-flex items-center gap-2.5 font-mono text-[11.5px] tracking-[0.14em] text-white/78 uppercase">
               <span className="flex size-7.5 items-center justify-center rounded-[9px] bg-white font-sans text-[17px] font-extrabold tracking-normal text-blue shadow-[0_6px_16px_rgba(0,0,0,0.18)]">
@@ -100,8 +102,10 @@ export function StronaMaterialu({ material, tresc }: { material: Material; tresc
             className="mt-7 inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-btn bg-blue-soft px-5 text-[15px] font-semibold text-blue transition-colors hover:bg-blue/15 lg:self-start"
           >
             <Mail className="size-4.5" aria-hidden />
-            Dostawaj maile o zmianach przepisów
+            Zmiany przepisów mailem
           </PrzyciskArkusza>
+
+          {tresc.dodatek}
 
           <div className="mt-7 rounded-card bg-ink px-5 py-5.5 text-paper lg:mt-10 lg:p-8">
             <h2 className="text-[21px] leading-tight font-bold tracking-[-0.015em] text-balance lg:text-[26px]">
@@ -111,7 +115,7 @@ export function StronaMaterialu({ material, tresc }: { material: Material; tresc
               Przykładowa firma z flotą, bez zakładania konta.
             </p>
             <Button href={appLinks.demo} fullWidth className="mt-4.5 lg:w-auto">
-              Zobacz demo bez konta
+              Zobacz demo
             </Button>
           </div>
         </div>

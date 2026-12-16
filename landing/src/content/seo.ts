@@ -7,6 +7,7 @@
  * do `sitemap.xml`.
  */
 
+import { LIMITY } from '@/content/cennik';
 import { artykuly } from '@/content/pomoc';
 import type { Tlumaczenia } from '@/i18n/jezyki';
 
@@ -38,24 +39,22 @@ export const serwis = {
  *
  * `opisOg` to krótsza wersja do podglądu w mediach społecznościowych. Wersja
  * dla Google ma 150 znaków i gubi na telefonie końcówkę o demo – czyli
- * jedyne wezwanie do działania w całym podglądzie. Dopóki rejestracja jest
- * zamknięta, 14 dni bez opłat pada wyłącznie jako przyszłość („od otwarcia
- * kont"), nie jako oferta na dziś.
+ * jedyne wezwanie do działania w całym podglądzie.
  */
 export const opisSerwisu: Tlumaczenia<{ tytul: string; opis: string; opisOg: string }> = {
   pl: {
     tytul: 'Program dla firmy transportowej z busami do 3,5 t | BusiKM',
     opis:
-      'Program TMS dla busów 2,5-3,5 t: zlecenia, faktury KSeF, ewidencja przebiegu, czas pracy kierowcy i diety w jednym miejscu. Od 149 zł netto miesięcznie.',
+      `Program TMS dla busów 2,5-3,5 t: zlecenia, faktury KSeF, ewidencja przebiegu, czas pracy kierowcy i diety w jednym miejscu. Do ${LIMITY.pojazdy} busów za darmo.`,
     opisOg:
-      'Zlecenia, faktury KSeF, ewidencja przebiegu i czas pracy kierowców w jednym programie. Dla busów 2,5-3,5 t. Demo bez konta, 14 dni bez opłat.',
+      `Zlecenia, faktury KSeF, ewidencja przebiegu i czas pracy kierowców w jednym programie. Dla busów 2,5-3,5 t. Do ${LIMITY.pojazdy} busów za darmo.`,
   },
   en: {
     tytul: 'Software for transport companies running vans | BusiKM',
     opis:
-      'A TMS for 2.5-3.5 t vans: orders, KSeF invoices, mileage log, driver working time and per diems in one place. From PLN 149 net a month.',
+      `A TMS for 2.5-3.5 t vans: orders, KSeF invoices, mileage log, driver working time and per diems in one place. Free for up to ${LIMITY.pojazdy} vans.`,
     opisOg:
-      'Orders, KSeF invoices, mileage log and driver working time in one app. For 2.5-3.5 t vans. Demo with no account, 14 days free.',
+      `Orders, KSeF invoices, mileage log and driver working time in one app. For 2.5-3.5 t vans. Free for up to ${LIMITY.pojazdy} vans.`,
   },
 };
 
@@ -73,6 +72,12 @@ const ZMIENIONO = '2026-09-03';
 
 /** Dzień, w którym weszły podstrony pod frazy (TMS, ewidencja, diety) i poradniki. */
 const NOWE = '2026-11-15';
+
+/** Dzień wejścia darmowego planu i modułów: zmienione teksty o cenie na wielu stronach. */
+const MODULY = '2026-12-16';
+
+/** Artykuły pomocy przepisane pod moduły. */
+const ARTYKULY_MODULY = ['plan-i-rezygnacja', 'zakladamy-konto', 'eksport-dla-ksiegowej'];
 
 /** Poradniki o przepisach w centrum pomocy – dostają datę wejścia, nie ogólną. */
 const PORADNIKI = ['ksef-dla-przewoznika-2027', 'tachograf-w-busie-od-lipca-2026'];
@@ -93,30 +98,28 @@ export type Trasa = {
  * – od najważniejszej.
  */
 export const trasy: Trasa[] = [
-  // Hero ze sklepami i galeria „Co wyróżnia BusiKM.” (koniec listopada 2026).
-  { sciezka: '', priorytet: 1, czestotliwosc: 'weekly', zmieniono: '2026-11-30' },
+  { sciezka: '', priorytet: 1, czestotliwosc: 'weekly', zmieniono: MODULY },
 
-  // Pytania o kartę przy okresie próbnym i o zmianę planu.
-  { sciezka: '/cennik', priorytet: 0.9, czestotliwosc: 'monthly', zmieniono: '2026-11-30' },
-  { sciezka: '/program-tms-dla-busow', priorytet: 0.9, czestotliwosc: 'monthly', zmieniono: NOWE },
+  { sciezka: '/cennik', priorytet: 0.9, czestotliwosc: 'monthly', zmieniono: MODULY },
+  { sciezka: '/program-tms-dla-busow', priorytet: 0.9, czestotliwosc: 'monthly', zmieniono: MODULY },
   { sciezka: '/demo', priorytet: 0.8, czestotliwosc: 'monthly' },
 
   { sciezka: '/co-robi/aplikacja-kierowcy', priorytet: 0.8, czestotliwosc: 'monthly' },
   { sciezka: '/co-robi/dyspozytornia', priorytet: 0.8, czestotliwosc: 'monthly' },
   { sciezka: '/co-robi/trasy-i-mapa', priorytet: 0.8, czestotliwosc: 'monthly' },
   { sciezka: '/co-robi/czas-pracy', priorytet: 0.8, czestotliwosc: 'monthly' },
-  { sciezka: '/co-robi/zlecenia-i-faktury', priorytet: 0.8, czestotliwosc: 'monthly' },
+  { sciezka: '/co-robi/zlecenia-i-faktury', priorytet: 0.8, czestotliwosc: 'monthly', zmieniono: MODULY },
   { sciezka: '/co-robi/koszty-i-paragony', priorytet: 0.8, czestotliwosc: 'monthly' },
   { sciezka: '/co-robi/rentownosc', priorytet: 0.8, czestotliwosc: 'monthly' },
-  { sciezka: '/co-robi/dane-dla-ksiegowej', priorytet: 0.8, czestotliwosc: 'monthly' },
+  { sciezka: '/co-robi/dane-dla-ksiegowej', priorytet: 0.8, czestotliwosc: 'monthly', zmieniono: MODULY },
   { sciezka: '/co-robi/dokumenty-i-terminy', priorytet: 0.8, czestotliwosc: 'monthly' },
-  { sciezka: '/co-robi/ewidencja-przebiegu', priorytet: 0.8, czestotliwosc: 'monthly', zmieniono: NOWE },
-  { sciezka: '/co-robi/diety-i-delegacje', priorytet: 0.8, czestotliwosc: 'monthly', zmieniono: NOWE },
+  { sciezka: '/co-robi/ewidencja-przebiegu', priorytet: 0.8, czestotliwosc: 'monthly', zmieniono: MODULY },
+  { sciezka: '/co-robi/diety-i-delegacje', priorytet: 0.8, czestotliwosc: 'monthly', zmieniono: MODULY },
 
   { sciezka: '/dla-kogo', priorytet: 0.7, czestotliwosc: 'monthly', zmieniono: NOWE },
   { sciezka: '/dla-kogo/wlasciciel', priorytet: 0.7, czestotliwosc: 'monthly' },
   { sciezka: '/dla-kogo/dyspozytor', priorytet: 0.7, czestotliwosc: 'monthly' },
-  { sciezka: '/dla-kogo/ksiegowa', priorytet: 0.7, czestotliwosc: 'monthly' },
+  { sciezka: '/dla-kogo/ksiegowa', priorytet: 0.7, czestotliwosc: 'monthly', zmieniono: MODULY },
   { sciezka: '/dla-kogo/kierowca', priorytet: 0.7, czestotliwosc: 'monthly' },
 
   { sciezka: '/pomoc', priorytet: 0.6, czestotliwosc: 'monthly' },
@@ -129,12 +132,16 @@ export const trasy: Trasa[] = [
       sciezka: `/pomoc/${a.slug}`,
       priorytet: 0.5,
       czestotliwosc: 'monthly',
-      zmieniono: PORADNIKI.includes(a.slug) ? NOWE : undefined,
+      zmieniono: ARTYKULY_MODULY.includes(a.slug)
+        ? MODULY
+        : PORADNIKI.includes(a.slug)
+          ? NOWE
+          : undefined,
     }),
   ),
   // Strony serii „5 kroków” (rolki na Facebooku), tylko po polsku.
   { sciezka: '/itd', priorytet: 0.6, czestotliwosc: 'monthly', zmieniono: '2026-11-30' },
-  { sciezka: '/ksef', priorytet: 0.6, czestotliwosc: 'monthly', zmieniono: '2026-11-30' },
+  { sciezka: '/ksef', priorytet: 0.6, czestotliwosc: 'monthly', zmieniono: MODULY },
   { sciezka: '/kalkulator', priorytet: 0.6, czestotliwosc: 'monthly', zmieniono: '2026-11-30' },
 
   { sciezka: '/kontakt', priorytet: 0.5, czestotliwosc: 'yearly' },

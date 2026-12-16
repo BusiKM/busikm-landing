@@ -32,7 +32,7 @@ const TEKSTY: Tlumaczenia<{
     punkty: [
       ['Paragon zdjęciem', 'Kierowca robi zdjęcie na stacji. Kwotę, datę i sprzedawcę BusiKM odczyta sam, a koszt trafia do właściwego zlecenia.'],
       ['Faktury kosztowe wpadają same', 'Z KSeF i z maila. Koszt w obcej walucie przeliczony po kursie z dnia.'],
-      ['Księgowa dostaje komplet jednym przyciskiem (plan Firma)', 'Dekrety do FK, rejestry VAT, płace i diety, delegacje, ewidencje przebiegu i JPK.'],
+      ['Księgowa dostaje paczkę jednym przyciskiem', 'Rejestry VAT, dekrety do FK i JPK_V7M w jednym pliku. Płace, delegacje i ewidencje przebiegu pobiera obok.'],
       ['W programie, którego już używa', 'Comarch Optima, Insert GT, Symfonia albo CSV. Księgowa z zewnątrz dostaje własny dostęp.'],
     ],
     wiecej: [
@@ -55,7 +55,7 @@ const TEKSTY: Tlumaczenia<{
     punkty: [
       ['A receipt as a photo', 'The driver takes a photo at the fuel station. BusiKM reads the amount, date and seller itself, and the cost goes to the right order.'],
       ['Cost invoices arrive by themselves', 'From KSeF and from email. Foreign-currency costs converted at the day’s rate.'],
-      ['Your accountant gets the full set in one click (Business plan)', 'Ledger entries, VAT registers, payroll and allowances, business trips, mileage logs and JPK files.'],
+      ['Your accountant gets the pack in one click', 'VAT registers, ledger entries and JPK_V7M in one file. Payroll, business trips and mileage logs download next to it.'],
       ['In the software they already use', 'Comarch Optima, Insert GT, Symfonia or CSV. An external accountant gets their own login.'],
     ],
     wiecej: [

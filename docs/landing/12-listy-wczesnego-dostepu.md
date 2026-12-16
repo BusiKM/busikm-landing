@@ -2,7 +2,7 @@
 
 > **Stan od 22.11.2026: dokument historyczny.** Rejestracja jest publiczna
 > w panelu (`BKM-1858`). „Zaloguj się” prowadzi do logowania w panelu, skąd
-> jest przejście do zakładania konta, „Wypróbuj 14 dni” wprost do
+> jest przejście do zakładania konta, „Załóż konto” wprost do
 > `/register/`, a `/zaloguj` na landingu tylko przekierowuje do panelu
 > (`appLinks` w `src/content/navigation.ts`). Lista `zapisy-konto` nie
 > przyjmuje już nowych adresów. Opis poniżej zostaje jako zapis decyzji.
@@ -91,6 +91,9 @@ odrzucony, a formularz pokaże błąd z odesłaniem na `kontakt@busikm.pl`.
 To samo dla `/zaloguj`, gdy dojdzie publiczna rejestracja (`BKM-1858`).
 
 ## Plan i okres z cennika
+
+> Od 16.12.2026 cennik nie ma planów Start i Firma i nie wysyła tego wyboru. Kod zostaje
+> tylko po to, żeby czytać zapisy z listy otwarcia, które mają `plan` i `okres`.
 
 Przycisk „Wypróbuj 14 dni" w cenniku prowadzi na `/zaloguj` z wyborem
 w adresie:

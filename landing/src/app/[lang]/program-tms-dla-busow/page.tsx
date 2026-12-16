@@ -2,7 +2,7 @@ import Link from '@/i18n/Link';
 import { MockupSlot } from '@/components/ui/MockupSlot';
 import { MapaFloty } from '@/components/mockups/MapaFloty';
 import { StronaFrazy, type TrescFrazy } from '@/components/pages/frazy/StronaFrazy';
-import { brutto, CENA_POJAZDU, plans, VAT_PROCENT, zWaluta } from '@/content/cennik';
+import { brutto, CENA_PAKIETU, cenaModulu, LIMITY, VAT_PROCENT, zWaluta } from '@/content/cennik';
 import { metadataPodstrony } from '@/lib/metadata';
 import { jezykZParametrow, type ParametryJezyka } from '@/i18n/serwer';
 import type { Jezyk, Tlumaczenia } from '@/i18n/jezyki';
@@ -22,9 +22,6 @@ export const generateMetadata = metadataPodstrony('program-tms-dla-busow');
  */
 function tresc(jezyk: Jezyk): TrescFrazy {
   const m = TEKSTY[jezyk];
-  const p = plans[jezyk];
-  const start = p.find((x) => x.id === 'start')!;
-  const firma = p.find((x) => x.id === 'firma')!;
   const mapa = (
     <MockupSlot file="mockup-mapa-flota-desktop.png" label={m.label} note={m.note} ratio="16:10">
       <MapaFloty />
@@ -37,7 +34,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         {
           naglowek: 'Who this TMS is for',
           akapity: [
-            'For transport companies running 2.5-3.5 t vans, at home and abroad. From one owner who drives and does the paperwork in the evening, to a company with a dispatcher, a dozen drivers and an outside accountant. Trailers and semi-trailers don’t count towards the plan, so a van with a trailer is still one vehicle.',
+            'For transport companies running 2.5-3.5 t vans, at home and abroad. From one owner who drives and does the paperwork in the evening, to a company with a dispatcher, a dozen drivers and an outside accountant. Trailers and semi-trailers don’t count towards the vehicle limit, so a van with a trailer is still one vehicle.',
             <>
               Each of the four people sees their own part: the{' '}
               <Link href="/dla-kogo/wlasciciel">owner</Link> and the{' '}
@@ -92,9 +89,9 @@ function tresc(jezyk: Jezyk): TrescFrazy {
             <>
               Your accountant picks the month and downloads the{' '}
               <Link href="/co-robi/dane-dla-ksiegowej">office pack</Link>: accounting entries for
-              Comarch Optima, Insert GT or Symfonia, VAT registers, payroll and per diems, business
-              trips and mileage logs (Business plan). The system says what’s missing before the month
-              is closed.
+              Comarch Optima, Insert GT or Symfonia, VAT registers and JPK_V7M in one file. Payroll,
+              business trips and mileage logs download next to it. The system says what’s missing
+              before the month is closed.
             </>,
             <>
               Insurance, inspections, driving licences, medicals and the tachograph sit in{' '}
@@ -113,7 +110,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         {
           naglowek: 'One account instead of four',
           akapity: [
-            'Instead of a tracker, working time software, a separate system for orders and invoices and a spreadsheet you keep yourself, you have one account and one invoice for the subscription. The data doesn’t need moving between programs, because the order, the route, the cost and the invoice are the same record.',
+            'Instead of a tracker, working time software, a separate system for orders and invoices and a spreadsheet you keep yourself, you have one account and one bill. The data doesn’t need moving between programs, because the order, the route, the cost and the invoice are the same record.',
           ],
         },
         {
@@ -123,40 +120,32 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           ],
           punkty: [
             'GPS from the driver’s phone, with no tracker to fit',
-            'You pay for vehicles, not people: drivers and office are unlimited',
-            'Trailers don’t count towards the plan',
+            `Free for up to ${LIMITY.pojazdy} vans, with unlimited drivers`,
+            'Trailers don’t count towards the vehicle limit',
             'No rollout, training or meeting with a salesperson',
             'Per diems, mileage log and KSeF invoices in the same place as the orders',
             'The tachograph records, BusiKM shows the driver how much longer they can drive',
           ],
         },
         {
-          naglowek: 'Pricing: from PLN 149 net a month',
+          naglowek: 'Pricing: start for free',
           akapity: [
+            `The Free plan covers ${LIMITY.pojazdy} vehicles, ${LIMITY.biuro} office users and unlimited drivers. Orders, routes, the mileage log in PDF and costs have no limit, and you get ${LIMITY.faktury} KSeF invoices a month. It has no end date and needs no card.`,
             <>
-              {start.name}: {zWaluta(start.monthly, 'en')} net a month (
-              {zWaluta(brutto(start.monthly), 'en', true)} gross) for up to 3 vehicles.{' '}
-              {firma.name}: {zWaluta(firma.monthly, 'en')} net a month (
-              {zWaluta(brutto(firma.monthly), 'en', true)} gross) with 10 vehicles included,{' '}
-              {zWaluta(CENA_POJAZDU, 'en')} net a month for each additional one, up to 50. Paying
-              yearly, two months are free: {zWaluta(start.yearly, 'en')} or{' '}
-              {zWaluta(firma.yearly, 'en')} net.
-            </>,
-            <>
-              Prices are net, {VAT_PROCENT}% VAT is added to every invoice. Start runs
-              the whole company, including the live fleet map, profit per trip and fleet cost
-              reports. The Business plan adds a bigger fleet and files for your accountant’s
-              software: the monthly office pack, journal entries, VAT registers, JPK_V7M and the
-              payroll list. You can choose it for any fleet size. Full comparison on the{' '}
-              <Link href="/cennik">pricing page</Link>.
+              When you need more, you add a module at a fixed price, from{' '}
+              {zWaluta(cenaModulu('ai'), 'en')} to {zWaluta(cenaModulu('flota'), 'en')} net a
+              month, however many vans and people you have. All of them together cost{' '}
+              {zWaluta(CENA_PAKIETU, 'en')} net a month ({zWaluta(brutto(CENA_PAKIETU), 'en', true)}{' '}
+              gross). Prices are net, {VAT_PROCENT}% VAT is added to every invoice. The full list is
+              on the <Link href="/cennik">pricing page</Link>.
             </>,
           ],
         },
         {
           naglowek: 'Your data stays yours',
           akapity: [
-            'Servers in Europe, in Frankfurt. A daily encrypted backup with a second provider. You can see who changed what and when, and once a month is closed nobody changes invoices, routes or payroll after the fact. The owner’s account can be protected with a code from the phone at sign-in.',
-            'You can cancel at any time, with no fixed-term contract. After you cancel, the account stays read-only: you download invoices, mileage logs, summaries and exports in files you can open without us.',
+            'Servers in Europe, in Amsterdam. A daily encrypted backup with a second provider. You can see who changed what and when, and once a month is closed nobody changes invoices, routes or payroll after the fact. The owner’s account can be protected with a code from the phone at sign-in.',
+            'You can turn a module off at any time, with no fixed-term contract. The free limits then return and your data stays: you download invoices, mileage logs, summaries and exports in files you can open without us.',
           ],
         },
         {
@@ -181,7 +170,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           {
             href: '/cennik',
             tytul: 'Pricing',
-            opis: 'What you’ll pay for your number of vehicles.',
+            opis: 'What’s free and which modules you can add.',
           },
           {
             href: '/demo',
@@ -227,7 +216,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           ],
           [
             'Can I try it before I pay?',
-            'Yes. The demo works now, without an account. With your own account, the first 14 days are free.',
+            `Yes. The demo works without an account. Your own account is free for up to ${LIMITY.pojazdy} vans, with no time limit and no card, and every module has a free trial amount.`,
           ],
         ],
       },
@@ -239,7 +228,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
       {
         naglowek: 'Dla kogo jest ten program TMS',
         akapity: [
-          'Dla firm transportowych z busami 2,5-3,5 t, w kraju i za granicą. Od jednego właściciela, który jeździ, a wieczorem robi papiery, po firmę z dyspozytorem, kilkunastoma kierowcami i księgową z zewnątrz. Przyczepy i naczepy nie liczą się do abonamentu, więc bus z przyczepą to nadal jeden pojazd.',
+          'Dla firm transportowych z busami 2,5-3,5 t, w kraju i za granicą. Od jednego właściciela, który jeździ, a wieczorem robi papiery, po firmę z dyspozytorem, kilkunastoma kierowcami i księgową z zewnątrz. Przyczepy i naczepy nie liczą się do limitu pojazdów, więc bus z przyczepą to nadal jeden pojazd.',
           <>
             Każda z czterech osób widzi swoje:{' '}
             <Link href="/dla-kogo/wlasciciel">właściciel</Link> i{' '}
@@ -294,9 +283,9 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           <>
             Księgowa wybiera miesiąc i pobiera{' '}
             <Link href="/co-robi/dane-dla-ksiegowej">paczkę dla biura</Link>: dekrety do Comarch
-            Optima, Insert GT albo Symfonii, rejestry VAT, płace i diety, delegacje i ewidencje
-            przebiegu (plan Firma). System sam mówi, czego brakuje, zanim miesiąc zostanie
-            zamknięty.
+            Optima, Insert GT albo Symfonii, rejestry VAT i JPK_V7M w jednym pliku. Płace,
+            delegacje i ewidencje przebiegu pobiera obok. System sam mówi, czego brakuje, zanim
+            miesiąc zostanie zamknięty.
           </>,
           <>
             Ubezpieczenia, przeglądy, prawa jazdy, badania i tachograf siedzą w{' '}
@@ -315,7 +304,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
       {
         naglowek: 'Jedno konto zamiast czterech',
         akapity: [
-          'Zamiast lokalizatora, programu do czasu pracy, osobnego systemu do zleceń i faktur oraz arkusza prowadzonego samemu masz jedno konto i jedną fakturę za abonament. Danych nie trzeba przenosić między programami, bo zlecenie, trasa, koszt i faktura to ten sam zapis.',
+          'Zamiast lokalizatora, programu do czasu pracy, osobnego systemu do zleceń i faktur oraz arkusza prowadzonego samemu masz jedno konto i jeden rachunek. Danych nie trzeba przenosić między programami, bo zlecenie, trasa, koszt i faktura to ten sam zapis.',
         ],
       },
       {
@@ -325,40 +314,32 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         ],
         punkty: [
           'GPS z telefonu kierowcy, bez montowania lokalizatora',
-          'Płacisz za pojazdy, nie za ludzi: kierowcy i biuro bez limitu',
-          'Przyczepy nie liczą się do abonamentu',
+          `Do ${LIMITY.pojazdy} busów za darmo, kierowcy bez limitu`,
+          'Przyczepy nie liczą się do limitu pojazdów',
           'Bez wdrożenia, szkolenia i spotkania z handlowcem',
           'Diety, ewidencja przebiegu i faktury KSeF w tym samym miejscu co zlecenia',
           'Tachograf zapisuje, BusiKM pokazuje kierowcy, ile jeszcze może jechać',
         ],
       },
       {
-        naglowek: 'Cennik: od 149 zł netto miesięcznie',
+        naglowek: 'Cennik: zaczynasz za darmo',
         akapity: [
+          `Darmowy plan obejmuje ${LIMITY.pojazdy} pojazdy, ${LIMITY.biuro} osoby w biurze i kierowców bez limitu. Zlecenia, trasy, ewidencja przebiegu w PDF i koszty są bez limitu, a faktur z KSeF wystawisz ${LIMITY.faktury} miesięcznie. Plan nie ma daty końca i nie wymaga karty.`,
           <>
-            {start.name}: {zWaluta(start.monthly, 'pl')} netto miesięcznie (
-            {zWaluta(brutto(start.monthly), 'pl', true)} brutto), do 3 pojazdów. {firma.name}:{' '}
-            {zWaluta(firma.monthly, 'pl')} netto miesięcznie (
-            {zWaluta(brutto(firma.monthly), 'pl', true)} brutto), 10 pojazdów w cenie,{' '}
-            {zWaluta(CENA_POJAZDU, 'pl')} netto miesięcznie za każdy kolejny, do 50. Przy płatności
-            rocznej dwa miesiące gratis: {zWaluta(start.yearly, 'pl')} albo{' '}
-            {zWaluta(firma.yearly, 'pl')} netto.
-          </>,
-          <>
-            Ceny są netto, do każdej faktury doliczamy {VAT_PROCENT}% VAT. Start
-            prowadzi całą firmę, łącznie z mapą floty na żywo, zyskiem na kursie i raportami
-            kosztów floty. Plan Firma dokłada większą flotę i pliki do programu księgowej: paczkę
-            dla biura, dekrety, rejestry VAT, JPK_V7M i listę płac. Wybierzesz go przy dowolnej
-            liczbie busów. Pełne porównanie w{' '}
-            <Link href="/cennik">cenniku</Link>.
+            Gdy potrzebujesz więcej, dokupujesz moduł o stałej cenie, od{' '}
+            {zWaluta(cenaModulu('ai'), 'pl')} do {zWaluta(cenaModulu('flota'), 'pl')} netto
+            miesięcznie, bez względu na liczbę busów i osób. Wszystkie razem kosztują{' '}
+            {zWaluta(CENA_PAKIETU, 'pl')} netto miesięcznie (
+            {zWaluta(brutto(CENA_PAKIETU), 'pl', true)} brutto). Ceny są netto, do każdej faktury
+            doliczamy {VAT_PROCENT}% VAT. Pełna lista w <Link href="/cennik">cenniku</Link>.
           </>,
         ],
       },
       {
         naglowek: 'Twoje dane zostają Twoje',
         akapity: [
-          'Serwery w Europie, we Frankfurcie. Kopia codziennie, zaszyfrowana, u drugiego dostawcy. Widać, kto co zmienił i kiedy, a po zamknięciu miesiąca nikt nie zmienia wstecz faktur, tras ani płac. Konto właściciela zabezpieczysz kodem z telefonu przy logowaniu.',
-          'Rezygnujesz w dowolnej chwili, bez umowy na czas określony. Po rezygnacji konto zostaje do odczytu: pobierasz faktury, ewidencje przebiegu, zestawienia i eksporty w plikach, które otworzysz bez nas.',
+          'Serwery w Europie, w Amsterdamie. Kopia codziennie, zaszyfrowana, u drugiego dostawcy. Widać, kto co zmienił i kiedy, a po zamknięciu miesiąca nikt nie zmienia wstecz faktur, tras ani płac. Konto właściciela zabezpieczysz kodem z telefonu przy logowaniu.',
+          'Moduł wyłączasz w dowolnej chwili, bez umowy na czas określony. Wracają wtedy darmowe limity, a dane zostają: pobierasz faktury, ewidencje przebiegu, zestawienia i eksporty w plikach, które otworzysz bez nas.',
         ],
       },
       {
@@ -383,7 +364,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         {
           href: '/cennik',
           tytul: 'Cennik',
-          opis: 'Ile zapłacisz przy swojej liczbie pojazdów.',
+          opis: 'Co jest za darmo i jakie moduły dokupisz.',
         },
         {
           href: '/demo',
@@ -429,7 +410,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         ],
         [
           'Czy mogę sprawdzić, zanim zapłacę?',
-          'Tak. Demo działa już teraz, bez zakładania konta. Na własnym koncie pierwsze 14 dni jest bez opłat.',
+          `Tak. Demo działa bez zakładania konta. Własne konto jest darmowe do ${LIMITY.pojazdy} busów, bez limitu czasu i bez karty, a każdy moduł sprawdzisz na próbę.`,
         ],
       ],
     },

@@ -35,7 +35,7 @@ const TEKSTY: Tlumaczenia<{
     tytul: 'Liczymy odwiedziny i mierzymy reklamy. Tylko za Twoją zgodą.',
     opis: 'Licznik pokazuje nam, które strony są czytane. Piksel Meta mierzy nasze reklamy na Facebooku i Instagramie i pozwala pokazać je osobom, które już tu były. Każdą zgodę dajesz osobno. Nie sprzedajemy danych.',
     odnosnik: 'Co dokładnie zapisujemy',
-    zgoda: 'Zgadzam się na wszystko',
+    zgoda: 'Akceptuję wszystko',
     odmowa: 'Tylko niezbędne',
     wlasny: 'Wybiorę sam',
     zapisz: 'Zapisz wybór',
@@ -82,7 +82,7 @@ const PRZED_HYDRACJA = () => false;
  *
  * Baner jest obowiązkowy, bo licznik odwiedzin i piksel Meta zapisują
  * ciasteczka, a te – inaczej niż niezbędne – wymagają zgody (art. 399 Prawa
- * komunikacji elektronicznej i RODO). „Zgadzam się na wszystko" i „Tylko
+ * komunikacji elektronicznej i RODO). „Akceptuję wszystko" i „Tylko
  * niezbędne" są równorzędne, bo zgoda ma być dobrowolna: „odrzuć" schowane
  * albo wyszarzone to najczęściej kwestionowany wzorzec. „Wybiorę sam"
  * pozwala zgodzić się na jeden cel bez drugiego.
@@ -148,7 +148,7 @@ export function BanerZgody() {
   };
 
   // Szerokość od tekstu, bez łamania. Przy `flex-1` każdy przycisk miał
-  // połowę karty i „Zgadzam się na wszystko” łamało się w dwie linie
+  // połowę karty i „Akceptuję wszystko” łamało się w dwie linie
   // w sztywnych 40 px. `flex-auto` dzieli resztę miejsca po równo.
   const przycisk =
     'inline-flex h-11 flex-auto items-center justify-center rounded-btn px-4 text-[14px] font-semibold whitespace-nowrap transition-colors';

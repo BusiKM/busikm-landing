@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 
+import { KsefZaDarmoRamka } from '@/components/pages/faktury/KsefZaDarmo';
 import { StronaMaterialu, type TrescMaterialu } from '@/components/pages/material/StronaMaterialu';
 import { MATERIALY } from '@/content/materialy';
 import { jezykZParametrow, type ParametryJezyka } from '@/i18n/serwer';
@@ -35,6 +36,7 @@ const TRESC: TrescMaterialu = {
       'Sprzedajesz więcej niż 10\u00a0000\u00a0zł brutto miesięcznie? Wystawianie w KSeF obowiązuje Cię już od 1.04.2026.',
   },
   zrodlo: 'Źródło: ksef.podatki.gov.pl',
+  dodatek: <KsefZaDarmoRamka />,
 };
 
 export async function generateMetadata({ params }: ParametryJezyka) {

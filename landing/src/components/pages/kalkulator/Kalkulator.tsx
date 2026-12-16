@@ -258,7 +258,7 @@ export function Kalkulator() {
               href={appLinks.demo}
               className="mt-2.5 inline-flex h-11 items-center rounded-full bg-ink px-4.5 font-semibold text-white transition-colors hover:bg-ink/85 hover:text-white"
             >
-              Zobacz demo bez konta
+              Zobacz demo
             </a>
           </div>
         </div>

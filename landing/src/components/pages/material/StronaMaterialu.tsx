@@ -29,6 +29,8 @@ export type TrescMaterialu = {
   listaNaglowek: string;
   punkty: readonly string[];
   ramka: { tytul: string; tekst: string };
+  /** Blok przed ciemną ramką z demo, np. co z tego tematu jest w BusiKM za darmo. */
+  dodatek?: React.ReactNode;
   /** Dodatkowe drobne zdanie pod ramką (np. źródło), przed stanem przepisów. */
   zrodlo?: string;
 };
@@ -100,8 +102,10 @@ export function StronaMaterialu({ material, tresc }: { material: Material; tresc
             className="mt-7 inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-btn bg-blue-soft px-5 text-[15px] font-semibold text-blue transition-colors hover:bg-blue/15 lg:self-start"
           >
             <Mail className="size-4.5" aria-hidden />
-            Dostawaj maile o zmianach przepisów
+            Zmiany przepisów mailem
           </PrzyciskArkusza>
+
+          {tresc.dodatek}
 
           <div className="mt-7 rounded-card bg-ink px-5 py-5.5 text-paper lg:mt-10 lg:p-8">
             <h2 className="text-[21px] leading-tight font-bold tracking-[-0.015em] text-balance lg:text-[26px]">
@@ -111,7 +115,7 @@ export function StronaMaterialu({ material, tresc }: { material: Material; tresc
               Przykładowa firma z flotą, bez zakładania konta.
             </p>
             <Button href={appLinks.demo} fullWidth className="mt-4.5 lg:w-auto">
-              Zobacz demo bez konta
+              Zobacz demo
             </Button>
           </div>
         </div>

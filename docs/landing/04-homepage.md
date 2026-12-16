@@ -118,27 +118,37 @@ niebieski przycisk „Zobacz demo”.
 > **Powrót do hero marki** po okresie startu: treść poprzedniego hero („Kierowca jedzie. Reszta
 > dzieje się sama.”) jest w historii gita, w commicie przed zmianą „hero premiery”.
 
-**Nadtytuł** *(caption, wersaliki, szary — nad nagłówkiem)*
-> BUSY 2,5–3,5 T · TRANSPORT KRAJOWY I MIĘDZYNARODOWY
+> **Zmiana 16.12.2026: hero marki wraca na tło premiery.** To jest stan obecny, wcześniejsze
+> uwagi w tej ramce to historia. Niebieska scena z ikonami BusiKM Kierowca i pulpitem
+> wychodzącym z banera zostaje bez zmian, a treść mówi do właściciela firmy. Główne przyciski
+> prowadzą do konta i dema, odznaki sklepów pod nimi są dla kierowcy. Hero nie zależy już od
+> flagi App Store poza tym, które odznaki pokazuje `OdznakiSklepow`. Głowa robota, logo
+> Android, komponent `MarkaAndroid`, `ustepujeMarce` i przełączniki `markaAndroid`
+> i `robotWHero` (`NEXT_PUBLIC_MARKA_ANDROID`) są usunięte, razem z notą o licencji robota.
 
-*Ta jedna linia zdejmuje pytanie „czy to dla mnie” zanim ktokolwiek zacznie czytać.*
+**Nadtytuł** *(biały, tylko na komputerze)*
+> Busy 2,5-3,5 t, transport krajowy i międzynarodowy
 
-**Nagłówek** *(display)*
+**Nagłówek** *(display, druga linia w `blue-mist`)*
 > Kierowca jedzie.
 > Reszta dzieje się sama.
 
-**Podtytuł** *(lead, maks. dwie linie)*
-> Zlecenia, trasy, koszty, faktury i komplet dla księgowej — w jednym miejscu.
+**Podtytuł** *(lead)*
+> Zlecenia, trasy, koszty, faktury i komplet dla księgowej w jednym miejscu.
 > Kierowca ma telefon w kieszeni, Ty masz robotę zrobioną.
 
-**Przyciski:** `Wypróbuj 14 dni` (niebieski) · `Zobacz demo` (obrysowany)
+Na telefonie tylko pierwsze zdanie, żeby odznaki sklepów było widać od razu.
 
-**Pod przyciskami, drobnym szarym:**
-> Przez pierwsze 14 dni nie płacisz. Rezygnujesz jednym kliknięciem.
+**Przyciski:** `Załóż konto` (biały) i `Zobacz demo` (obrysowany)
 
-**Makieta:** duży, wyśrodkowany pulpit właściciela, lekko uniesiony nad stroną —
-trzy liczby na górze (przychód, koszty, **zysk**), obok mapa z linią trasy,
-pod spodem lista trzech aktywnych zleceń ze statusami.
+**Pod przyciskami, drobnym** *(liczba z `LIMITY` w `content/cennik.ts`)*
+> Do 3 busów za darmo, bez limitu czasu i bez karty.
+
+**Nad odznakami sklepów, na środku:**
+> Jesteś kierowcą? Pobierz aplikację BusiKM Kierowca.
+
+**Makieta:** pulpit właściciela wychodzi z niebieskiego banera na jasną stronę, obok telefon
+z ekranem „Dziś”.
 
 **Animacja:** sekwencja wejścia (nagłówek → podtytuł → przyciski → makieta),
 makieta unosi się i lekko powiększa. Przy przewijaniu delikatnie odjeżdża w górę.
@@ -502,8 +512,6 @@ To sekcja, która buduje zaufanie do produktu jako do czegoś **przemyślanego**
 - Komplet dokumentów dla księgowej
 
 **Przycisk:** `Wejdź do demo` (niebieski)
-**Pod nim:** `Chcesz na swoich danych? Wypróbuj 14 dni →`
-
 ---
 
 ## 17 · Pierwszy dzień — J *(tło `mist`)*
@@ -545,34 +553,32 @@ Dwie kolumny, bez nazw konkurencji i bez cen cudzych produktów.
 
 ## 19 · Cennik — J
 
+Porównanie lewa/prawa zaakceptowane przez właściciela 16.12.2026. Zastąpiło karty planów.
+
 **Nagłówek**
-> Płacisz za pojazdy. Nie za ludzi.
+> Zacznij za darmo.
+> Dokup to, czego używasz.
 
 **Podtytuł**
-> Kierowcy i pracownicy biura bez limitu. Przyczepy i naczepy nie liczą się do abonamentu.
+> Darmowy plan nie ma daty końca i pozwala sprawdzić każdą funkcję.
 
-**Przełącznik:** Miesięcznie / Rocznie. Przy rocznym etykieta **„2 miesiące gratis”** —
-nie procent.
+**Przełącznik:** Miesięcznie / Rocznie, obok „Rocznie 2 miesiące gratis”, nie procent.
 
-| | **Start** | **Firma** |
-|---|---|---|
-| Miesięcznie | 149 zł netto | 299 zł netto |
-| Rocznie | 1 490 zł netto | 2 990 zł netto |
-| Pojazdy | do 3 | do 10, każdy kolejny +29 zł |
-| Kierowcy | bez limitu | bez limitu |
-| Pracownicy biura | bez limitu | bez limitu |
+**Porównanie** (`components/pages/cennik/Porownanie.tsx`): z lewej **Darmowy** za 0 zł, z prawej
+niebieska kolumna **Wszystko w jednym** z ceną netto, brutto i sumą modułów kupionych osobno
+w tym samym okresie. Dziewięć wierszy: pojazdy, osoby w biurze, kierowcy, zlecenia i CMR,
+godzina przyjazdu na żywo, faktury z KSeF, dokumenty AI, paczka dla księgowej, dokumenty diet.
+Na telefonie nazwa wiersza stoi nad dwiema komórkami.
 
-Karta **Firma** wyróżniona obwódką i etykietą „Najczęściej wybierany”.
+Wszystkie liczby, ceny i wiersze są w `content/cennik.ts` (`LIMITY`, `porownanie`); wiersz
+z `glowny: true` trafia na stronę główną, `/cennik` pokazuje wszystkie. Nie wpisuj ich tutaj
+ani w komponencie. Układ z siatki ma role tabeli, żeby czytnik ekranu czytał nazwę wiersza
+i kolumny przy każdej liczbie.
 
-**W Start:** zlecenia i dyspozytornia · mapa i trasy · czas pracy · koszty i paragony ·
-faktury dla klientów · aplikacja dla kierowców
+**Przyciski:** `Załóż konto` i `Wybierz pakiet`, ta sama szerokość i wysokość, jedna linia.
 
-**W Firma:** wszystko ze Start, a do tego: komplet dla księgowej w formacie jej programu ·
-zestawienia sprzedaży i zakupów · rentowność zleceń · raporty kosztów floty
-
-**Pod kartami, drobnym:**
-> Bez umowy na czas określony. Rezygnujesz jednym kliknięciem.
-> Twoje dane pobierzesz zawsze — także po rezygnacji.
+**Pod porównaniem:** odsyłacz „Zobacz pełne porównanie i pojedyncze moduły” do `/cennik`
+i zdanie o cenach netto.
 
 ---
 
@@ -595,6 +601,9 @@ Cztery krótkie punkty w rzędzie:
 
 Akordeon, domyślnie zamknięty. Dziewięć pozycji — to są prawdziwe obiekcje,
 w kolejności, w jakiej padają.
+
+**Czy naprawdę jest za darmo?** (od 16.12.2026)
+> Tak, do 3 busów, bez limitu czasu i bez karty. Płacisz dopiero, gdy sam dokupisz moduł.
 
 **Mój kierowca tego nie ruszy.**
 > Kierowca ma trzy przyciski: rusz, zrób zdjęcie, zakończ. Dostaje kod, wpisuje go raz
@@ -626,7 +635,7 @@ w kolejności, w jakiej padają.
 > i osoba od rozliczeń.
 
 **Czy przyczepa liczy się jako pojazd?**
-> Nie. Płacisz tylko za pojazdy napędzane.
+> Nie. Do limitu pojazdów liczą się tylko pojazdy z silnikiem.
 
 **Co z danymi, gdy zrezygnuję?**
 > Zostają Twoje. Pobierzesz je w komplecie, w formatach do wczytania gdzie indziej.
@@ -639,9 +648,9 @@ w kolejności, w jakiej padają.
 > Zacznij od jednej trasy.
 
 **Podtytuł**
-> 14 dni bez opłat. Bez umowy. Bez dzwonienia do handlowca.
+> Za darmo do 3 busów. Bez umowy. Bez dzwonienia do handlowca.
 
-**Przyciski:** `Wypróbuj 14 dni` (niebieski) · `Zobacz demo` (obrysowany)
+**Przyciski:** `Załóż konto` (niebieski) i `Zobacz demo` (obrysowany)
 
 ---
 

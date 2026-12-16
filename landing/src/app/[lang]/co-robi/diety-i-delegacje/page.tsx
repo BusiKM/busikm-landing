@@ -3,6 +3,7 @@ import { MockupSlot } from '@/components/ui/MockupSlot';
 import { DniWKrajach } from '@/components/mockups/czas/DniWKrajach';
 import { RozliczenieKierowcy } from '@/components/mockups/ksiegowa/RozliczenieKierowcy';
 import { StronaFrazy, type TrescFrazy } from '@/components/pages/frazy/StronaFrazy';
+import { LIMITY } from '@/content/cennik';
 import { metadataPodstrony } from '@/lib/metadata';
 import { jezykZParametrow, type ParametryJezyka } from '@/i18n/serwer';
 import type { Jezyk, Tlumaczenia } from '@/i18n/jezyki';
@@ -95,7 +96,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
             'At month end you click Settle allowances and see the gaps before confirming',
             'You check each driver’s settlement and correct a trip while it’s still a draft',
             'You approve payroll and per diems',
-            'Your accountant downloads the payroll and business trips, or the whole pack (Business plan)',
+            'Your accountant downloads the payroll and business trips',
             'You close the month',
           ],
         },
@@ -116,12 +117,12 @@ function tresc(jezyk: Jezyk): TrescFrazy {
             'BusiKM doesn’t calculate income tax advances or social security contributions. That’s the job of the accountant’s payroll software. It does prepare everything that software needs: base pay, overtime, bonuses, domestic and foreign per diems, the overnight allowance, advances and deductions, each line with a code the accountant maps once.',
             <>
               The payroll and per diems download as Excel or CSV, and drivers’ business trips as a
-              ZIP. Both are in the <Link href="/co-robi/dane-dla-ksiegowej">office pack</Link>,
-              which also holds accounting entries, VAT registers and{' '}
+              ZIP, next to the <Link href="/co-robi/dane-dla-ksiegowej">office pack</Link> and the{' '}
               <Link href="/co-robi/ewidencja-przebiegu">mileage logs</Link>. For the office there’s
               also a summary of how much of the per diems and overnight allowances is free of
-              income tax and of social security. These files are in the Business plan, which you
-              can choose for any fleet size.
+              income tax and of social security. Per diems on screen have no limit, and on the Free
+              plan you download documents for {LIMITY.dietyKierowcy} driver a month. The Per diems
+              and business trips module covers every driver.
             </>,
           ],
         },
@@ -136,8 +137,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
             </>,
             <>
               Settlements are seen by the owner and the accountant; the dispatcher doesn’t have them
-              in the menu. The accountant can be from an outside firm. Files for accounting
-              software are in the Business plan, details on the{' '}
+              in the menu. The accountant can be from an outside firm. Modules and prices are on the{' '}
               <Link href="/cennik">pricing page</Link>.
             </>,
           ],
@@ -159,7 +159,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           {
             href: '/co-robi/dane-dla-ksiegowej',
             tytul: 'Data for your accountant',
-            opis: 'Payroll, business trips and registers in one pack (Business plan).',
+            opis: 'Registers, journal entries and JPK_V7M in one pack.',
           },
           {
             href: '/pomoc/eksport-dla-ksiegowej',
@@ -268,7 +268,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           'Na koniec miesiąca klikasz Rozlicz diety i przed potwierdzeniem widzisz braki',
           'Sprawdzasz rozliczenie każdego kierowcy i poprawiasz wyjazd, dopóki jest szkicem',
           'Zatwierdzasz płace i diety',
-          'Księgowa pobiera listę płac i delegacje albo całą paczkę (plan Firma)',
+          'Księgowa pobiera listę płac i delegacje',
           'Zamykasz miesiąc',
         ],
       },
@@ -288,12 +288,13 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         akapity: [
           'BusiKM nie liczy zaliczki na podatek ani składek ZUS. To robi program kadrowo-płacowy księgowej. Przygotowuje za to wszystko, czego ten program potrzebuje: wynagrodzenie zasadnicze, nadgodziny, premie, diety krajowe i zagraniczne, ryczałt za nocleg, zaliczki i potrącenia, każdy składnik z kodem, który księgowa mapuje raz.',
           <>
-            Listę płac i diety pobierasz w Excelu albo CSV, a delegacje kierowców w pliku ZIP. Oba
-            są w <Link href="/co-robi/dane-dla-ksiegowej">paczce dla biura</Link>, razem
-            z dekretami, rejestrami VAT i{' '}
-            <Link href="/co-robi/ewidencja-przebiegu">ewidencjami przebiegu</Link>. Dla biura jest
+            Listę płac i diety pobierasz w Excelu albo CSV, a delegacje kierowców w pliku ZIP, obok{' '}
+            <Link href="/co-robi/dane-dla-ksiegowej">paczki dla biura</Link> i{' '}
+            <Link href="/co-robi/ewidencja-przebiegu">ewidencji przebiegu</Link>. Dla biura jest
             też zestawienie, jaka część diet i noclegów jest wolna od podatku, a jaka od składek
-            ZUS. Te pliki są w planie Firma, który wybierzesz przy dowolnej liczbie busów.
+            ZUS. Diety na ekranie są bez limitu, a w darmowym planie pobierzesz dokumenty{' '}
+            {LIMITY.dietyKierowcy} kierowcy miesięcznie. Moduł Diety i delegacje obejmuje wszystkich
+            kierowców.
           </>,
         ],
       },
@@ -308,8 +309,8 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           </>,
           <>
             Rozliczenia widzą właściciel i księgowa, dyspozytor nie ma ich w menu. Księgowa może
-            być z zewnętrznego biura. Pliki do programu księgowego są w planie Firma, szczegóły
-            w <Link href="/cennik">cenniku</Link>.
+            być z zewnętrznego biura. Moduły i ceny znajdziesz w{' '}
+            <Link href="/cennik">cenniku</Link>.
           </>,
         ],
       },
@@ -330,7 +331,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         {
           href: '/co-robi/dane-dla-ksiegowej',
           tytul: 'Dane dla księgowej',
-          opis: 'Płace, delegacje i rejestry w jednej paczce (plan Firma).',
+          opis: 'Rejestry, dekrety i JPK_V7M w jednej paczce.',
         },
         {
           href: '/pomoc/eksport-dla-ksiegowej',

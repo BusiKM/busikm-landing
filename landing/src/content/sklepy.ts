@@ -79,25 +79,6 @@ export const pasekAppStore = false;
 export const iosDoPobrania = iosWSklepie && !pasekAppStore;
 
 /**
- * Głowa robota i znak słowny Android w hero (`MarkaAndroid`) oraz nota
- * o licencji robota w stopce. Pliki z Partner Marketing Hub są poufne do
- * akceptacji zespołu marki Android (zgłoszenie a384508e8b7b), a repozytorium
- * jest publiczne. Do tego czasu plików nie ma w repo i przełącznik stoi na
- * `false`. Po akceptacji: dodać `public/marki/android-glowa.png`
- * i `android-znak.svg` (usunąć je z .git/info/exclude) i ustawić `true`.
- * Lokalny podgląd: `NEXT_PUBLIC_MARKA_ANDROID=1` w `.env.local`.
- */
-export const markaAndroid = process.env.NEXT_PUBLIC_MARKA_ANDROID === '1';
-
-/**
- * Głowa robota i znak słowny Android stoją w hero tylko, dopóki aplikacji
- * nie ma w App Store. Apple pozwala pokazać inne platformy wyłącznie
- * tekstem albo odznaką, więc hero obu sklepów jest bez robota. Od tego
- * zależy też nota o licencji robota w stopce.
- */
-export const robotWHero = markaAndroid && !iosWSklepie;
-
-/**
  * Oficjalna odznaka App Store w języku strony, czarna (wersja zalecana przy
  * odznakach innych platform). Pliki SVG z toolbox.marketingtools.apple.com,
  * bez zmian. Kadr 119,66 × 40 to sama odznaka, bez marginesu.

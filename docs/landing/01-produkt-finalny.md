@@ -20,8 +20,8 @@ To są zmiany, przez które obecny landing opisuje aplikację, której **już ni
 | **Dyspozytor** | Nie istniał — właściciel robił wszystko | **Nowa, pełnoprawna rola.** Układa zlecenia, przypisuje kierowców i pojazdy, prowadzi trasy |
 | **Role** | Jedna rola na użytkownika | **Zbiór ról** — jedna osoba może być właścicielem i dyspozytorem naraz, z przełącznikiem widoku |
 | **Aplikacja mobilna** | Kierowca + okrojony panel właściciela | **Wyłącznie kierowca.** Ekrany właściciela usunięte z aplikacji. Właściciel pracuje w przeglądarce, także na telefonie |
-| **Pilotaż** | „Dożywotnio gratis”, bez karty, zapisy przez Calendly | **Usunięty z produktu w całości.** Normalna sprzedaż: 14 dni próby, potem abonament |
-| **Cennik** | „Ogłosimy po pilotażu”, brak kwot | **Dwa plany: Start i Firma.** Cennik czytany z API, płatność przez Stripe, portal klienta, faktura VAT za abonament |
+| **Pilotaż** | „Dożywotnio gratis”, bez karty, zapisy przez Calendly | **Usunięty z produktu w całości.** Od 16.12.2026 darmowy plan z limitami i moduły |
+| **Cennik** | „Ogłosimy po pilotażu”, brak kwot | **Darmowy plan z limitami, dziewięć modułów po 19-49 zł netto i pakiet „Wszystko w jednym” za 149 zł netto** (od 16.12.2026; wcześniej plany Start i Firma). Płatność przez Stripe, faktura VAT po każdej opłacie |
 | **Rejestracja** | Zgłoszenie do pilotażu | **Samodzielna rejestracja właściciela.** Reszta ludzi wchodzi z zaproszenia |
 | **Wejście kierowcy** | Login i hasło od pracodawcy | **Kod z zaproszenia.** Kierowca wpisuje kod, ustawia własne hasło. Nie zakłada konta |
 | **Demo** | Brak | **Publiczne demo bez rejestracji** — prawdziwa aplikacja z danymi przykładowymi, tylko do odczytu, kasowana i odtwarzana co noc |
@@ -52,7 +52,7 @@ Widzi wszystko i za wszystko płaci. Pierwszy ekran po zalogowaniu odpowiada na 
 - Zatwierdzanie tras i zleceń
 - Raporty kosztów per pojazd, kierowca, zlecenie, kraj
 - Zaproszenia dla wszystkich ról biurowych i dla drugiego właściciela
-- Konto i płatności: plan, faktury za abonament, portal klienta
+- Konto i płatności: moduły, karta, faktury za BusiKM (Ustawienia → Moduły)
 
 ### 2.2 Dyspozytor — przeglądarka *(rola nowa)*
 
@@ -160,11 +160,12 @@ walidacja przed eksportem · historia eksportów · zamknięcie miesiąca ·
 zestawienie kursów · zgłoszenie pojazdu do pełnego odliczenia.
 
 ### Konto, plan i płatności
-Samodzielna rejestracja właściciela · 14 dni próby · plany Start i Firma ·
-**płatność za pojazdy napędzane — naczepy i przyczepy nie liczą się do abonamentu** ·
-kierowcy i pracownicy biura bez limitu · dopłata za pojazd ponad limit, z potwierdzeniem ·
-płatność kartą, portal klienta, faktura VAT za abonament ·
-tryb tylko do odczytu po wygaśnięciu (dane zostają, nic nie ginie).
+Samodzielna rejestracja właściciela, darmowy plan bez limitu czasu i bez karty:
+3 pojazdy, 2 osoby w biurze, kierowcy bez limitu, pozostałe limity w `landing/src/content/cennik.ts`,
+**moduły o stałej cenie, bez względu na liczbę busów i osób**, pakiet „Wszystko w jednym”,
+naczepy i przyczepy nie liczą się do limitu pojazdów,
+płatność kartą, miesięczna albo roczna (rok = 10 miesięcy), faktura VAT po każdej opłacie,
+po wyłączeniu modułu wracają darmowe limity, dane zostają.
 
 ### Pierwsze uruchomienie
 Publiczne demo bez rejestracji · sensowne komunikaty na pustych ekranach ·
@@ -221,12 +222,12 @@ Legenda:
 | Przypomnienia o terminach dokumentów | **[I]** | |
 | Tachograf — BusiKM **nie** pilnuje terminów tachografu | — ✅ | **Rozstrzygnięte: tachograf to inne urządzenie i inna rola.** Tachograf zapisuje, bo jest wymagany. BusiKM jest **pomocą wizualną dla kierowcy** — pokazuje na ekranie, ile jeszcze może jechać. Nie zastępuje tachografu i tego nie sugeruje |
 | Publiczne demo bez rejestracji, dane resetowane co noc | **[P]** | Etap 5 |
-| 14 dni próby | **[P]** | Etap 2 |
-| Plany Start i Firma, kwoty 149 / 299 zł | **[P]** ✅ | **Kwoty potwierdzone przez właściciela produktu** |
-| Płacisz za pojazdy napędzane, przyczepy gratis | **[P]** | Etap 2 |
-| Kierowcy i pracownicy biura bez limitu | **[P]** | Etap 2 |
-| Karta wymagana przy starcie okresu próbnego | **[P]** ✅ | Zostaje. **Nie komunikujemy tego głośno i nie pisemy „bez karty”** — patrz `02` |
-| Rezygnacja jednym kliknięciem, dane zostają | **[P]** | Portal klienta, tryb tylko do odczytu — etap 2 i 3 |
+| Darmowy plan bez limitu czasu i bez karty | **[P]** ✅ | Decyzja właściciela z 12.12.2026. **Wolno pisać „bez karty”** |
+| Limity darmowego planu i ceny modułów | **[P]** ✅ | Katalog w backendzie, `apps/billing/modules.py`. Na stronie tylko z `content/cennik.ts` |
+| Kierowcy bez limitu, w biurze 2 osoby za darmo | **[P]** ✅ | Więcej osób: moduł Zespół biura albo pakiet |
+| Przyczepy i naczepy nie liczą się do limitu pojazdów | **[P]** ✅ | |
+| Wyłączenie modułu w ustawieniach, dane zostają | **[P]** ✅ | Moduł działa do końca opłaconego okresu, potem wracają darmowe limity |
+| Plany Start i Firma, 14 dni próby, dopłata za pojazd | **USUNIĘTE** | **Nie wolno pisać** (od 16.12.2026) |
 | Dane na serwerach w Unii, RODO, umowa powierzenia | **[P]** | Etap 7 |
 | Biuro rachunkowe, panel multi-tenant | **USUNIĘTE** | **Nie wolno pisać** |
 | Pilotaż, dożywotnio gratis | **USUNIĘTE** | **Nie wolno pisać** |
@@ -235,6 +236,9 @@ Legenda:
 | Kabotaż, mapa parkingów, plan wymiany tachografów | **[I] [?]** | Nie ma w v2. Domyślnie **nie piszemy** |
 
 ### Rozstrzygnięcia właściciela produktu (2 września 2026)
+
+> Punkty 2 i 3 są nieaktualne od 16.12.2026: nie ma planów Start i Firma ani okresu
+> próbnego, a konto zakłada się bez karty.
 
 Wszystkie pięć otwartych kwestii zamkniętych:
 

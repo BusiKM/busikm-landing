@@ -35,14 +35,14 @@ export const artykulyStartEn: Artykul[] = [
               { tytul: 'Set a password' },
               {
                 tytul: 'Confirm your email address',
-                opis: 'Click the link in the email. Your account is active and the 14-day trial - no card needed - has started.',
+                opis: 'Click the link in the email. Your account is active on the Free plan, with no card and no time limit.',
               },
             ],
           },
           {
             typ: 'uwaga',
             tresc:
-              'The trial is available once per company. If a company with that NIP already has a BusiKM account, sign-up tells you straight away and shows you what to do next.',
+              'One company has one account. If a company with that NIP already has a BusiKM account, sign-up tells you straight away and shows you what to do next.',
           },
         ],
       },
@@ -172,7 +172,7 @@ export const artykulyStartEn: Artykul[] = [
           {
             typ: 'akapit',
             tresc:
-              'We check the registration number and VIN against your fleet, so the same vehicle can’t be added twice. Trailers and semi-trailers don’t count towards your plan’s vehicle limit.',
+              'We check the registration number and VIN against your fleet, so the same vehicle can’t be added twice. Trailers and semi-trailers don’t count towards the vehicle limit.',
           },
         ],
       },

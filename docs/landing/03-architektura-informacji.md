@@ -146,21 +146,24 @@ bez powodu.
 
 | Rodzaj | Napis | Dokąd | Gdzie występuje |
 |---|---|---|---|
-| Główny (niebieski) | **Wypróbuj 14 dni** | rejestracja w aplikacji | Hero, cennik, finał, każda podstrona na dole |
+| Główny (niebieski, w hero biały) | **Załóż konto** | rejestracja w aplikacji | Hero, cennik, finał, każda podstrona na dole |
 | Drugi (obrysowany) | **Zobacz demo** | demo w aplikacji | Pasek nawigacji, hero, sekcja demo, podstrony |
 | Trzeci (tekst ze strzałką) | **Zobacz, jak to działa →** | podstrona funkcji | Pod każdą sekcją na stronie głównej |
 | Tekstowy z ikoną sylwetki | **Zaloguj się** | logowanie w aplikacji | Tylko pasek nawigacji |
 
 **Zasada:** na jednym ekranie nigdy więcej niż jeden niebieski przycisk.
 
+**Krótkie napisy** (decyzja właściciela z 16.12.2026): przycisk ma 1-3 słowa. „Za darmo”
+i „bez karty” mówi tekst obok. W cenniku drugi przycisk to **Wybierz pakiet** i też prowadzi
+do rejestracji, bo moduły kupuje się w panelu. Po angielsku „Create account” i „Choose the
+bundle”.
+
 **Demo w pasku zostaje obrysowane.** Wypełnienie kolorem `ink` było sprawdzone i odrzucone —
 za ciężkie na jasnym pasku. „Zaloguj się" zostaje tekstem z ikoną sylwetki i stonowanym
 kolorem, bo to droga dla tych, którzy już mają konto, a nie zaproszenie dla nowych.
 
-Pod głównym przyciskiem zawsze ten sam podpis, drobnym szarym:
-> Przez pierwsze 14 dni nie płacisz. Rezygnujesz jednym kliknięciem.
-
-*(Nie piszemy „bez karty” — patrz `02`, punkt o pułapce.)*
+Pod głównym przyciskiem w hero, drobnym:
+> Do 3 busów za darmo, bez limitu czasu i bez karty.
 
 ---
 
@@ -181,7 +184,7 @@ od pustego pulpitu. Zawiera:
 - Cztery kafelki: co warto zobaczyć w środku *(pulpit z zyskiem · dyspozytornia ·
   zlecenie z fakturą · komplet dla księgowej)*
 - Duży przycisk: **Wejdź do demo**
-- Pod nim: **Chcesz na swoich danych? Wypróbuj 14 dni →**
+- Na dole: **Wolisz własne konto? Załóż konto**
 
 **Wewnątrz aplikacji** (wymaganie do zespołu produktowego, nie do projektanta strony):
 - pasek u góry: *„To jest demo. Dane przykładowe, resetują się co noc.”* plus przycisk

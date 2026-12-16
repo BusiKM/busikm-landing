@@ -93,14 +93,13 @@ function liczniki(w: Record<string, unknown>, jezyk: Jezyk): Liczniki {
 
 const DEMO: Tlumaczenia<string> = { pl: 'Zobacz demo', en: 'See the demo' };
 const CENNIK: Tlumaczenia<string> = { pl: 'Zobacz cennik', en: 'See pricing' };
-const ZOBACZ: Tlumaczenia<string> = { pl: 'Zobacz', en: 'See' };
 
 function celRolki(cel: string, jezyk: Jezyk): Rolka['cel'] {
   if (cel === '/cennik') return { href: cel, etykieta: CENNIK[jezyk] };
   const funkcja = nawigacja(jezyk)
     .coRobi.flatMap((g) => g.items)
     .find((i) => i.href === cel);
-  if (funkcja) return { href: cel, etykieta: `${ZOBACZ[jezyk]}: ${funkcja.label}` };
+  if (funkcja) return { href: cel, etykieta: funkcja.label };
   return { href: appLinks.demo, etykieta: DEMO[jezyk] };
 }
 

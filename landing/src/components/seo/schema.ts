@@ -3,7 +3,7 @@ import { KODY, type Jezyk } from '@/i18n/jezyki';
 import { lokalizuj } from '@/i18n/trasy';
 import { firma } from '@/content/firma';
 import { pages } from '@/content/pages';
-import { plans } from '@/content/cennik';
+import { CENA_PAKIETU, NAZWY_PLANOW, moduly } from '@/content/cennik';
 import type { Rolka } from '@/content/rolki';
 import type { Artykul } from '@/content/pomoc/typy';
 import { iosWSklepie, linkAppStore, linkGooglePlay } from '@/content/sklepy';
@@ -84,9 +84,10 @@ function witryna(jezyk: Jezyk) {
 /**
  * Produkt z cenami.
  *
- * Ceny biorą się z tej samej tablicy, co cennik na stronie – rozjazd między
- * ceną w wyniku wyszukiwania a ceną na stronie to zgłoszenie „niezgodna
- * cena" i utrata wyniku rozszerzonego.
+ * Pierwsza oferta to darmowy plan za 0 zł, dalej moduły i pakiet. Ceny biorą
+ * się z tego samego pliku, co cennik na stronie: rozjazd między ceną
+ * w wyniku wyszukiwania a ceną na stronie to zgłoszenie „niezgodna cena”
+ * i utrata wyniku rozszerzonego.
  */
 const FUNKCJE: Record<Jezyk, string[]> = {
   pl: [
@@ -114,7 +115,12 @@ const FUNKCJE: Record<Jezyk, string[]> = {
 };
 
 function aplikacja(jezyk: Jezyk) {
-  const ceny = plans[jezyk].map((p) => p.monthly);
+  const plany = NAZWY_PLANOW[jezyk];
+  const oferty = [
+    { name: plany.darmowy, cena: 0 },
+    ...moduly[jezyk].map((m) => ({ name: m.nazwa, cena: m.cena })),
+    { name: plany.pakiet, cena: CENA_PAKIETU },
+  ];
 
   return {
     '@type': 'SoftwareApplication',
@@ -138,20 +144,20 @@ function aplikacja(jezyk: Jezyk) {
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'PLN',
-      lowPrice: String(Math.min(...ceny)),
-      highPrice: String(Math.max(...ceny)),
-      offerCount: plans[jezyk].length,
+      lowPrice: '0',
+      highPrice: String(CENA_PAKIETU),
+      offerCount: oferty.length,
       url: `${serwis.url}${lokalizuj('/cennik', jezyk)}`,
-      offers: plans[jezyk].map((p) => ({
+      offers: oferty.map((p) => ({
         '@type': 'Offer',
         name: p.name,
-        price: String(p.monthly),
+        price: String(p.cena),
         priceCurrency: 'PLN',
         url: `${serwis.url}${lokalizuj('/cennik', jezyk)}`,
         availability: 'https://schema.org/InStock',
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
-          price: String(p.monthly),
+          price: String(p.cena),
           priceCurrency: 'PLN',
           // Ceny w cenniku są netto: sprzedawca jest czynnym podatnikiem VAT
           // i dolicza 23% do każdej faktury.

@@ -1,3 +1,4 @@
+import { LIMITY, VAT_PROCENT } from '@/content/cennik';
 import type { Artykul } from '@/content/pomoc/typy';
 
 /** Konto, zespół, uprawnienia, bezpieczeństwo i płatności. */
@@ -155,115 +156,98 @@ export const artykulyKonto: Artykul[] = [
   {
     slug: 'plan-i-rezygnacja',
     kategoria: 'konto',
-    tytul: 'Plan, płatność, faktury za BusiKM i rezygnacja',
-    lead: 'Plan, kartę, faktury i rezygnację załatwiasz sam, w ustawieniach - bez pisania do nas.',
+    tytul: 'Moduły, płatność i faktury za BusiKM',
+    lead: 'Moduły, kartę i faktury załatwiasz sam, w ustawieniach - bez pisania do nas.',
     role: ['wlasciciel'],
-    gdzie: 'Ustawienia → Plan i płatności',
+    gdzie: 'Ustawienia → Moduły',
     rozdzialy: [
       {
-        tytul: 'Sprawdzenie planu',
+        tytul: 'Darmowy plan',
         bloki: [
           {
             typ: 'akapit',
             tresc:
-              'W Ustawienia → Plan i płatności widzisz plan firmy, do kiedy jest ważny i jego stan: okres próbny, aktywny albo wygasły. Cena zależy od liczby pojazdów - kierowcy i osoby z biura są bez limitu.',
+              'Każda firma zaczyna na darmowym planie. Nie ma daty końca i nie wymaga karty. Zlecenia, trasy, ewidencja przebiegu i koszty są bez limitu, kierowców też zaprosisz ilu chcesz.',
           },
           {
             typ: 'lista',
             punkty: [
-              'Start - do 3 pojazdów. Cała firma w jednym miejscu: zlecenia, trasy, kierowcy, faktury i koszty, mapa floty na żywo i raporty kosztów. Księgowa ma dostęp do panelu i ewidencji przebiegu.',
-              'Firma - 10 pojazdów w cenie, +29 zł netto/mies. za każdy kolejny, do 50. Wszystko ze Start, a do tego pliki do programu księgowej: paczka dla biura, dekrety FK, rejestry VAT, JPK_V7M i lista płac. Wybierzesz go przy dowolnej liczbie pojazdów. Większa flota - napisz do nas.',
+              `${LIMITY.pojazdy} pojazdy i ${LIMITY.biuro} osoby w biurze. Przyczepy i naczepy się nie liczą.`,
+              `Co miesiąc: ${LIMITY.faktury} faktur, ${LIMITY.dokumentyAi} dokumentów odczytanych przez AI, godzina przyjazdu na żywo dla ${LIMITY.zleceniaNaZywo} zleceń, ${LIMITY.raportyWPliku} raporty w pliku, ${LIMITY.paczki} paczka dla biura, dokumenty diet ${LIMITY.dietyKierowcy} kierowcy i pliki z tachografu ${LIMITY.tachografPojazdy} pojazdu.`,
+              `Na próbę: ${LIMITY.proformy} proformy, ${LIMITY.noty} noty, ${LIMITY.przypomnienia} przypomnienia o płatności, ${LIMITY.kosztyKsef} kosztów z KSeF, ${LIMITY.raportyZaOkres} raporty za dłuższy okres i pełna paczka z JPK_V7M za jeden miesiąc.`,
             ],
+          },
+          {
+            typ: 'akapit',
+            tresc:
+              'Limity miesięczne odnawiają się 1. dnia miesiąca. Gdy dojdziesz do limitu, BusiKM pokaże, kiedy się odnowi i który moduł go znosi. Praca zostaje zapisana, np. kolejna faktura jako szkic.',
+          },
+        ],
+      },
+      {
+        tytul: 'Włączenie modułu',
+        bloki: [
+          {
+            typ: 'kroki',
+            kroki: [
+              { tytul: 'Wejdź w Ustawienia → Moduły' },
+              {
+                tytul: 'W karcie Dołóż, czego potrzebujesz wybierz Miesięcznie albo Rocznie',
+                opis: 'Rok kosztuje tyle co 10 miesięcy. Możesz włączyć pojedynczy moduł albo pakiet Wszystko w jednym.',
+              },
+              {
+                tytul: 'Kliknij Włącz przy module',
+                opis: 'Przed zapłatą zobaczysz kwotę netto, VAT i datę kolejnej płatności.',
+              },
+              {
+                tytul: 'Podaj kartę na stronie płatności Stripe',
+                opis: 'Dane karty wpisujesz u operatora płatności, nie w BusiKM. Moduł działa zaraz po płatności.',
+              },
+            ],
+          },
+          {
+            typ: 'akapit',
+            tresc:
+              'Kolejny moduł dołącza do tej samej płatności. Płacisz wtedy tylko za dni do końca okresu.',
           },
           {
             typ: 'uwaga',
             tresc:
-              'Plan, kartę i faktury za BusiKM zmienia właściciel firmy. Pozostali widzą tylko, jaki plan ma firma.',
+              'Moduły włącza i wyłącza właściciel firmy. Pozostali widzą tylko, które są włączone.',
           },
         ],
       },
       {
-        tytul: 'Wybór planu i płatność',
+        tytul: 'Płatność roczna, karta i faktury',
+        bloki: [
+          {
+            typ: 'lista',
+            punkty: [
+              'Na płatność roczną przejdziesz przyciskiem Przejdź na rozliczenie roczne. Z rocznej na miesięczną wrócisz po opłaconym roku.',
+              'Kartę zmienisz przyciskiem Zmień kartę. Otworzy się strona Stripe.',
+              `Fakturę za każdą opłatę dostajesz mailem i znajdziesz ją na tej samej stronie. Ceny w cenniku są netto, na fakturze doliczamy ${VAT_PROCENT}% VAT.`,
+              'Gdy płatność się nie uda, spróbujemy ponownie, a moduły w tym czasie działają. Jeśli kolejne próby też się nie udadzą, firma wraca na darmowy plan.',
+            ],
+          },
+        ],
+      },
+      {
+        tytul: 'Wyłączenie modułu i dane',
         bloki: [
           {
             typ: 'kroki',
             kroki: [
-              { tytul: 'Wejdź w Ustawienia → Plan i płatności' },
+              { tytul: 'Wejdź w Ustawienia → Moduły' },
               {
-                tytul: 'W sekcji Zmień plan kliknij Wybierz plan',
-                opis: 'Start albo Firma, płatność miesięczna albo roczna.',
-              },
-              {
-                tytul: 'Podaj kartę na stronie płatności Stripe',
-                opis: 'Dane karty wpisujesz u operatora płatności, nie w BusiKM. Jeśli trwa okres próbny, karta zostaje zapisana, a pierwsza opłata schodzi dopiero po jego końcu.',
+                tytul: 'W karcie Twoje moduły kliknij Wyłącz',
+                opis: 'Moduł działa do końca opłaconego okresu, bez zwrotu za jego niewykorzystaną część. Do tego dnia cofniesz to przyciskiem Przywróć.',
               },
             ],
           },
           {
             typ: 'akapit',
             tresc:
-              'Fakturę za każdą opłatę dostajesz mailem. Ceny w cenniku są netto, na fakturze doliczamy 23% VAT.',
-          },
-        ],
-      },
-      {
-        tytul: 'Zmiana planu',
-        bloki: [
-          {
-            typ: 'kroki',
-            kroki: [
-              { tytul: 'Wejdź w Ustawienia → Plan i płatności' },
-              {
-                tytul: 'W karcie Zmień plan kliknij Wybierz przy planie i okresie rozliczenia',
-                opis: 'Przy każdej opcji widzisz cenę i dzień, od którego zmiana zadziała.',
-              },
-              { tytul: 'Potwierdź przyciskiem Zmieniam plan' },
-            ],
-          },
-          {
-            typ: 'akapit',
-            tresc:
-              'Wyższy plan działa od razu, a dopłatę za resztę opłaconego okresu pobierzemy z karty. Niższy plan i zmiana okresu rozliczenia wchodzą z końcem opłaconego okresu. Do tego dnia korzystasz z obecnego planu, a zaplanowaną zmianę odwołasz przyciskiem Odwołaj zmianę.',
-          },
-          {
-            typ: 'akapit',
-            tresc:
-              'W okresie próbnym każda zmiana działa od razu i bez dopłaty. Gdy przechodzisz na plan Start i masz więcej aut, niż obejmuje, wybierasz, które zostają aktywne.',
-          },
-        ],
-      },
-      {
-        tytul: 'Karta i faktury za BusiKM',
-        bloki: [
-          {
-            typ: 'kroki',
-            kroki: [
-              { tytul: 'Wejdź w Ustawienia → Plan i płatności' },
-              {
-                tytul: 'W karcie Karta i faktury za BusiKM kliknij Otwórz panel płatności',
-                opis: 'Otworzy się panel Stripe. Zmienisz w nim kartę, pobierzesz faktury za BusiKM w PDF albo zakończysz subskrypcję.',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        tytul: 'Rezygnacja i dane',
-        bloki: [
-          {
-            typ: 'kroki',
-            kroki: [
-              { tytul: 'Wejdź w Ustawienia → Plan i płatności i kliknij Otwórz panel płatności' },
-              {
-                tytul: 'Zakończ subskrypcję',
-                opis: 'Rezygnacja działa na koniec opłaconego okresu, bez zwrotu za jego niewykorzystaną część. Do tego czasu możesz ją wycofać.',
-              },
-            ],
-          },
-          {
-            typ: 'akapit',
-            tresc:
-              'Do końca opłaconego okresu pracujesz normalnie. Potem konto zostaje do odczytu: przeglądasz dane i pobierasz faktury, ewidencje przebiegu, zestawienia i eksporty.',
+              'Potem wracają darmowe limity. Wszystko, co powstało, zostaje: faktury, ewidencje przebiegu, zestawienia i eksporty dalej otworzysz i pobierzesz.',
           },
           {
             typ: 'akapit',

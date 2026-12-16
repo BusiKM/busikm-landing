@@ -6,7 +6,7 @@ Każda pozycja z nawigacji ma własną stronę. Strony funkcji trzymają jeden s
 Wspólne dla wszystkich podstron:
 - ten sam pasek nawigacji i ta sama stopka,
 - na dole ta sama sekcja finałowa: **„Zacznij od jednej trasy.”**,
-- pod nagłówkiem zawsze dwa przyciski: `Wypróbuj 14 dni` i `Zobacz demo`,
+- pod nagłówkiem zawsze dwa przyciski, w tym `Zobacz demo`; konto zakłada się przyciskiem `Załóż konto`,
 - link powrotny do sąsiednich obszarów („Zobacz też”).
 
 ---
@@ -323,9 +323,12 @@ Cztery karty ról obok siebie, z korzyścią i trzema punktami.
 Pod spodem nota o łączeniu ról.
 
 ## C3 · Cennik — `/cennik`
-Karty Start i Firma (jak na stronie głównej) · **kalkulator: ile pojazdów masz →
-tyle zapłacisz** · co jest w którym planie, tabelą · pytania o płatności
-(faktura, rezygnacja, zmiana planu, co po 14 dniach, co z danymi po rezygnacji).
+Od 16.12.2026 kolejność: nagłówek „Ile za darmo, ile w pakiecie.”, pełne porównanie
+darmowego planu z pakietem, 17 wierszy w czterech grupach, „Potrzebujesz tylko jednej
+rzeczy?”, czyli dziewięć modułów z cenami, pakiet założycielski (do 31 marca 2027, potem
+usunąć), **kalkulator: busy, faktury, osoby i potrzeby → moduły albo pakiet, co tańsze**,
+pytania o płatności. Przełącznik miesięcznie / rocznie steruje porównaniem i listą modułów.
+Liczby i teksty wierszy: `landing/src/content/cennik.ts`.
 
 ## C4 · Demo — `/demo`
 Opisana w `03`, punkt 4.
@@ -377,6 +380,9 @@ Trzy rzeczy, które w tych tekstach są decyzjami, nie standardem, i warto je
    deklaracją i trzeba umieć jej dotrzymać.
 
 ### Stos docelowy w rejestrze podprocesorów
+
+> Nieaktualne od grudnia 2026: serwery i bazy stoją na Railway w Amsterdamie. Wiążąca lista
+> jest w rejestrze podprocesorów pod app.busikm.pl/podprocesorzy.
 
 Lista opisuje **produkcję, nie staging**. Staging chodzi na Railway; produkcja
 idzie na AWS. Decyzja właściciela produktu, potwierdzona 3 września 2026:

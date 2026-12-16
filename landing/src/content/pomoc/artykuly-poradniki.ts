@@ -1,3 +1,4 @@
+import { LIMITY } from '@/content/cennik';
 import type { Artykul } from '@/content/pomoc/typy';
 
 /**
@@ -115,6 +116,7 @@ export const artykulyPoradniki: Artykul[] = [
             typ: 'lista',
             punkty: [
               'Połączenie z KSeF ustawiasz raz, w Ustawienia → KSeF.',
+              `Do ${LIMITY.faktury} faktur miesięcznie z wysyłką do KSeF jest za darmo. Korekty nie liczą się do limitu.`,
               'Na fakturze widzisz jej drogę: Wystawiona, W KSeF, U klienta, Zapłacona.',
               'Fracht w euro przeliczany po kursie NBP.',
               'Faktury z KSeF nie anulujesz ani nie usuniesz, zmieniasz ją korektą.',

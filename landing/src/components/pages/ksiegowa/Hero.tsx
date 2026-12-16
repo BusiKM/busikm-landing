@@ -10,7 +10,7 @@ const TEKSTY: Tlumaczenia<{
   eyebrow: string;
   tytul: [string, string];
   lead: string;
-  /** Który plan daje pliki do programu księgowej - pod leadem, w pierwszym ekranie. */
+  /** Co jest za darmo, a co w module - pod leadem, w pierwszym ekranie. */
   plan: string;
   cennik: string;
   label: string;
@@ -19,8 +19,8 @@ const TEKSTY: Tlumaczenia<{
   pl: {
     eyebrow: 'Dane dla księgowej firmy transportowej',
     tytul: ['Komplet dokumentów.', 'Jednym przyciskiem.'],
-    lead: 'Wybiera miesiąc, klika „Pobierz paczkę dla biura” i ma wszystko - w formacie programu, którego już używa.',
-    plan: 'Paczka dla biura, dekrety do programu FK, rejestry VAT w Excelu, JPK_V7M i lista płac są w planie Firma. W planie Start księgowa ma dostęp do panelu i ewidencji przebiegu, a pliki do swojego programu przygotowuje sama. Plan Firma wybierzesz przy dowolnej liczbie busów.',
+    lead: 'Wybiera miesiąc, klika „Pobierz paczkę dla biura” i ma rejestry, dekrety i JPK_V7M w jednym pliku.',
+    plan: 'W darmowym planie jest jedna paczka miesięcznie z rejestrami w Excelu i PDF. Dekrety do programu FK, JPK_V7M i paczki bez limitu są w module Paczka dla księgowej, a pełną paczkę sprawdzisz za darmo za jeden miesiąc.',
     cennik: 'Cennik →',
     label: 'Rozliczenia → Eksporty (desktop)',
     note: 'Rozliczenia, zakładka Eksporty: dekrety do FK z wyborem programu (Comarch Optima, Insert GT, Symfonia), rejestry VAT, lista płac i diety, delegacje kierowców, ewidencje przebiegu, zwrot VAT z UE i JPK_FA, u góry przycisk „Pobierz paczkę dla biura”.',
@@ -28,8 +28,8 @@ const TEKSTY: Tlumaczenia<{
   en: {
     eyebrow: 'Data for a transport company’s accountant',
     tytul: ['Every document.', 'One button.'],
-    lead: 'Your accountant picks a month, clicks “Download the package for the office” and has the lot - in the format of the accounting software they already use.',
-    plan: 'The office pack, journal entries for accounting software, VAT registers in Excel, JPK_V7M and the payroll list are in the Business plan. In the Start plan your accountant has access to the panel and mileage logs, and prepares the files for their software themselves. You can choose the Business plan for any fleet size.',
+    lead: 'Your accountant picks a month, clicks “Download the package for the office” and has the registers, journal entries and JPK_V7M in one file.',
+    plan: 'The Free plan has one pack a month with the registers in Excel and PDF. Journal entries for accounting software, JPK_V7M and unlimited packs are in the Accountant’s pack module, and you can try the full pack free for one month.',
     cennik: 'Pricing →',
     label: 'Settlements → Exports (desktop)',
     note: 'Settlements, Exports tab: ledger entries with a choice of software (Comarch Optima, Insert GT, Symfonia), VAT registers, payroll and allowances, drivers’ business trips, mileage logs, EU VAT refund and JPK_FA, with a “Download the package for the office” button at the top.',

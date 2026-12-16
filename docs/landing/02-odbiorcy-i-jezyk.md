@@ -153,11 +153,11 @@ Dokładne nazwy dokumentów i przepisów mogą się pojawić **wyłącznie**:
 
 ### Dwie pułapki do ominięcia
 
-**Karta przy okresie próbnym.** Okres próbny startuje z wymaganą kartą i tak zostaje —
-ale tego **nie komunikujemy głośno**. Nie piszemy „bez karty” (bo nieprawda) i nie piszemy
-„wymagana karta” (bo to niepotrzebny próg w treści marketingowej). Piszemy zawsze tak samo:
-*„Przez pierwsze 14 dni nie płacisz. Rezygnujesz jednym kliknięciem.”*
-Ścieżka bez podawania czegokolwiek to **demo** — i tak ją nazywamy.
+**„Za darmo” bez gwiazdki** (od 16.12.2026). Darmowy plan nie ma daty końca i nie wymaga
+karty, więc piszemy to wprost: *„Do 3 busów za darmo, bez limitu czasu i bez karty.”*
+Nie piszemy „okres próbny” ani „14 dni”. Gdy funkcja ma limit, podajemy liczbę zamiast
+obiecywać wszystko. O darmowym planie mówi zdanie obok przycisku, a nie sam przycisk.
+Ścieżka bez zakładania konta to **demo** i tak ją nazywamy.
 
 **Tachograf to nie BusiKM.** Tachograf jest wymagany i **zapisuje**. BusiKM go nie zastępuje,
 nie pilnuje jego terminów i nie udaje urządzenia pokładowego. BusiKM jest **pomocą wizualną

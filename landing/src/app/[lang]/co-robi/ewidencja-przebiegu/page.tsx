@@ -2,6 +2,7 @@ import Link from '@/i18n/Link';
 import { MockupSlot } from '@/components/ui/MockupSlot';
 import { ListaTras } from '@/components/mockups/trasy/ListaTras';
 import { StronaFrazy, type TrescFrazy } from '@/components/pages/frazy/StronaFrazy';
+import { LIMITY } from '@/content/cennik';
 import { metadataPodstrony } from '@/lib/metadata';
 import { jezykZParametrow, type ParametryJezyka } from '@/i18n/serwer';
 import type { Jezyk, Tlumaczenia } from '@/i18n/jezyki';
@@ -99,7 +100,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
             'The driver confirms their trips',
             'The owner checks the type and purpose, then confirms or rejects',
             'The owner or the accountant approves the vehicle’s log for the month',
-            'The log goes out as a PDF and, in the Business plan, in the office pack',
+            'The log downloads as a PDF, ready for your accountant',
           ],
         },
         {
@@ -114,9 +115,8 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           akapity: [
             'The approved log downloads as a PDF for each vehicle and month. At the top: the company, the vehicle and the period. In the table: no., date, trip purpose, route (from and to), kilometres and a column for the driver’s signature.',
             <>
-              In the Business plan, mileage logs are also part of the{' '}
-              <Link href="/co-robi/dane-dla-ksiegowej">office pack</Link>, alongside accounting
-              entries, VAT registers, payroll and business trips. Every file stays in File history
+              Logs for all vehicles at once download as a ZIP, next to the{' '}
+              <Link href="/co-robi/dane-dla-ksiegowej">office pack</Link>. Every file stays in File history
               and can be downloaded again for 30 days. How to export:{' '}
               <Link href="/pomoc/eksport-dla-ksiegowej">Export to accounting software</Link>.
             </>,
@@ -130,15 +130,15 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           ],
         },
         {
-          naglowek: 'In which plan and what it costs',
+          naglowek: 'What it costs',
           akapity: [
             <>
-              Routes and the mileage log are in both plans, including Start at PLN 149 net a month for
-              up to 3 vehicles. You pay for vehicles, not people: drivers and office staff are
-              unlimited. Details on the <Link href="/cennik">pricing page</Link>, and the whole
+              Nothing. Routes and the mileage log in PDF are in the Free plan, without limit, for up
+              to {LIMITY.pojazdy} vehicles and any number of drivers. For a bigger fleet you add
+              the Unlimited fleet module. Details on the <Link href="/cennik">pricing page</Link>, and the whole
               system in one place: <Link href="/program-tms-dla-busow">van TMS</Link>.
             </>,
-            'If you cancel, the account stays read-only, and you download your mileage logs, invoices and exports.',
+            'If you turn a module off, the free limits return and you can still download your mileage logs, invoices and exports.',
           ],
         },
       ],
@@ -158,7 +158,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           {
             href: '/co-robi/dane-dla-ksiegowej',
             tytul: 'Data for your accountant',
-            opis: 'Logs, registers and payroll in one pack (Business plan).',
+            opis: 'Registers, journal entries and JPK_V7M in one pack.',
           },
           {
             href: '/pomoc/przejazdy-i-kilometrowka',
@@ -269,7 +269,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
           'Kierowca potwierdza swoje trasy',
           'Właściciel sprawdza typ i cel, potem potwierdza albo odrzuca',
           'Właściciel albo księgowa zatwierdza ewidencję pojazdu za miesiąc',
-          'Ewidencja wychodzi w PDF, a w planie Firma także w paczce dla biura',
+          'Ewidencję pobierasz w PDF, gotową dla księgowej',
         ],
       },
       {
@@ -284,9 +284,8 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         akapity: [
           'Zatwierdzoną ewidencję pobierasz w PDF, osobno dla każdego pojazdu i miesiąca. Na górze dane firmy, pojazd i okres rozliczeniowy. W tabeli: liczba porządkowa, data, cel wyjazdu, trasa skąd i dokąd, kilometry i miejsce na podpis kierowcy.',
           <>
-            W planie Firma ewidencje przebiegu są też w{' '}
-            <Link href="/co-robi/dane-dla-ksiegowej">paczce dla biura</Link>, obok dekretów,
-            rejestrów VAT, płac i delegacji. Każdy plik zostaje
+            Ewidencje wszystkich pojazdów naraz pobierzesz w jednym pliku ZIP, obok{' '}
+            <Link href="/co-robi/dane-dla-ksiegowej">paczki dla biura</Link>. Każdy plik zostaje
             w Historii plików i pobierzesz go ponownie przez 30 dni. Jak to zrobić:{' '}
             <Link href="/pomoc/eksport-dla-ksiegowej">Eksport do programu księgowego</Link>.
           </>,
@@ -300,15 +299,15 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         ],
       },
       {
-        naglowek: 'W którym planie i ile to kosztuje',
+        naglowek: 'Ile to kosztuje',
         akapity: [
           <>
-            Trasy i ewidencja przebiegu są w obu planach, także w Start za 149 zł netto miesięcznie dla
-            maksymalnie 3 pojazdów. Płacisz za pojazdy, nie za ludzi: kierowcy i biuro bez limitu.
-            Szczegóły w <Link href="/cennik">cenniku</Link>, a cały system w jednym miejscu:{' '}
+            Nic. Trasy i ewidencja przebiegu w PDF są w darmowym planie bez limitu, dla{' '}
+            {LIMITY.pojazdy} pojazdów i dowolnej liczby kierowców. Przy większej flocie dokupujesz
+            moduł Flota bez limitu. Szczegóły w <Link href="/cennik">cenniku</Link>, a cały system w jednym miejscu:{' '}
             <Link href="/program-tms-dla-busow">program TMS dla busów</Link>.
           </>,
-          'Po rezygnacji konto zostaje do odczytu i pobierasz z niego ewidencje przebiegu, faktury i eksporty.',
+          'Gdy wyłączysz moduł, wracają darmowe limity, a ewidencje przebiegu, faktury i eksporty dalej pobierzesz.',
         ],
       },
     ],
@@ -328,7 +327,7 @@ function tresc(jezyk: Jezyk): TrescFrazy {
         {
           href: '/co-robi/dane-dla-ksiegowej',
           tytul: 'Dane dla księgowej',
-          opis: 'Ewidencje, rejestry i płace w jednej paczce (plan Firma).',
+          opis: 'Rejestry, dekrety i JPK_V7M w jednej paczce.',
         },
         {
           href: '/pomoc/przejazdy-i-kilometrowka',

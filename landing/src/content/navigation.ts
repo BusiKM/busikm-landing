@@ -131,7 +131,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
           {
             href: '/co-robi/dane-dla-ksiegowej',
             label: 'Dane dla księgowej',
-            benefit: 'Komplet dokumentów jednym przyciskiem (plan Firma)',
+            benefit: 'Komplet dokumentów jednym przyciskiem',
           },
           {
             href: '/co-robi/dokumenty-i-terminy',
@@ -165,7 +165,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
           {
             href: '/dla-kogo/ksiegowa',
             label: 'Księgowa',
-            benefit: 'Komplet dokumentów jednym przyciskiem (plan Firma)',
+            benefit: 'Komplet dokumentów jednym przyciskiem',
             device: 'Przeglądarka',
           },
           {
@@ -230,7 +230,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
       login: {
         href: LOGOWANIE,
         label: 'Zaloguj się',
-        benefit: 'Nowe konto założysz z ekranu logowania',
+        benefit: 'Gdy masz już konto w BusiKM',
       },
     },
   },
@@ -292,7 +292,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
           {
             href: '/co-robi/dane-dla-ksiegowej',
             label: 'Data for your accountant',
-            benefit: 'The full document pack in one click (Business plan)',
+            benefit: 'The full document pack in one click',
           },
           {
             href: '/co-robi/dokumenty-i-terminy',
@@ -326,7 +326,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
           {
             href: '/dla-kogo/ksiegowa',
             label: 'Accountant',
-            benefit: 'The full document pack in one click (Business plan)',
+            benefit: 'The full document pack in one click',
             device: 'Browser',
           },
           {
@@ -391,7 +391,7 @@ const TEKSTY: Tlumaczenia<Teksty> = {
       login: {
         href: LOGOWANIE,
         label: 'Log in',
-        benefit: 'New accounts start from the sign-in screen',
+        benefit: 'If you already have an account',
       },
     },
   },
@@ -416,10 +416,10 @@ export const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || 'https://app.busikm.
  * `login` prowadzi do logowania w panelu, a stamtąd jest przejście do
  * rejestracji (BKM-1858). Tak działa „Zaloguj się” w pasku i w menu.
  * `rejestracja` idzie wprost do zakładania konta: tam, gdzie czytelnik już
- * zdecydował (cennik, kalkulator, Pierwsze kroki). `/zaloguj` na landingu tylko
+ * zdecydował (hero, cennik, kalkulator, finał, Pierwsze kroki). `/zaloguj` na landingu tylko
  * przekierowuje do panelu, żeby stare odnośniki i zakładki działały.
  *
- * `trial` prowadzi na cennik: najpierw wybór planu, potem rejestracja.
+ * `trial` prowadzi na cennik: najpierw darmowy plan i moduły, potem rejestracja.
  */
 export const appLinks = {
   trial: '/cennik',

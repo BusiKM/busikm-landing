@@ -17,7 +17,7 @@ export const artykulyStart: Artykul[] = [
     tytul: 'Jak założyć konto',
     lead: 'Zaczynasz od NIP-u, resztę danych firmy pobieramy z rejestru.',
     opisSeo:
-      'Jak założyć konto firmy w BusiKM: wpisujesz NIP, resztę danych pobieramy z rejestru. Pięć minut razem z potwierdzeniem maila, 14 dni próby bez karty.',
+      'Jak założyć konto firmy w BusiKM: wpisujesz NIP, resztę danych pobieramy z rejestru. Pięć minut razem z potwierdzeniem maila, za darmo i bez karty.',
     role: ['wlasciciel'],
     czas: 'Pięć minut, razem z potwierdzeniem maila',
     zanim: ['NIP firmy', 'Adres e-mail, na który przyjdzie potwierdzenie'],
@@ -39,14 +39,14 @@ export const artykulyStart: Artykul[] = [
               { tytul: 'Ustaw hasło' },
               {
                 tytul: 'Potwierdź adres e-mail',
-                opis: 'Klikasz odnośnik z maila. Konto jest aktywne, a 14 dni próby - bez karty - już trwa.',
+                opis: 'Klikasz odnośnik z maila. Konto jest aktywne na darmowym planie, bez karty i bez limitu czasu.',
               },
             ],
           },
           {
             typ: 'uwaga',
             tresc:
-              'Okres próbny przysługuje raz na firmę. Jeśli firma o tym NIP-ie ma już konto w BusiKM, rejestracja powie to od razu i pokaże, co dalej.',
+              'Jedna firma ma jedno konto. Jeśli firma o tym NIP-ie ma już konto w BusiKM, rejestracja powie to od razu i pokaże, co dalej.',
           },
         ],
       },
@@ -176,7 +176,7 @@ export const artykulyStart: Artykul[] = [
           {
             typ: 'akapit',
             tresc:
-              'Numer i VIN sprawdzamy w Twojej flocie, więc ten sam pojazd nie doda się dwa razy. Przyczepy i naczepy nie liczą się do limitu pojazdów w planie.',
+              'Numer i VIN sprawdzamy w Twojej flocie, więc ten sam pojazd nie doda się dwa razy. Przyczepy i naczepy nie liczą się do limitu pojazdów.',
           },
         ],
       },

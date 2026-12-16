@@ -1,3 +1,4 @@
+import { LIMITY } from '@/content/cennik';
 import type { Artykul } from '@/content/pomoc/typy';
 
 /**
@@ -105,6 +106,7 @@ export const artykulyPoradnikiEn: Artykul[] = [
             typ: 'lista',
             punkty: [
               'You set up the KSeF connection once, in Settings → KSeF.',
+              `Up to ${LIMITY.faktury} invoices a month sent to KSeF are free. Corrections don’t count towards the limit.`,
               'The invoice shows its path: Issued, In KSeF, With the client, Paid.',
               'Freight in euros converted at the NBP rate.',
               'An invoice in KSeF can’t be cancelled or deleted; you change it with a correction.',

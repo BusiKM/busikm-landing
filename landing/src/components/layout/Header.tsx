@@ -550,7 +550,7 @@ export function Header() {
 
           Układ jak u Apple: na pierwszym ekranie tylko kilka dużych pozycji,
           bez przewijania. Pozycja ze strzałką przesuwa ekran w bok i pokazuje
-          swoją listę, „Menu” wraca. Cennik i Rolki otwierają stronę od razu.
+          swoją listę, „Menu” wraca. Cennik otwiera stronę od razu.
           Demo i logowanie są przypięte do dołu, w tym samym miejscu na
           każdym ekranie menu, pod kciukiem. */}
       {mobileOpen && (

@@ -251,7 +251,6 @@ https://app.busikm.pl/demo/ i 14 dni bez opłat na własnym koncie.
 - Ewidencja przebiegu: https://busikm.pl/co-robi/ewidencja-przebiegu
 - Diety i delegacje: https://busikm.pl/co-robi/diety-i-delegacje
 - Program TMS dla busów: https://busikm.pl/program-tms-dla-busow
-- Rolki (krótkie filmy po polsku): https://busikm.pl/rolki
 - Pomoc: https://busikm.pl/pomoc
 - Poradnik: KSeF dla przewoźnika od 1 stycznia 2027: https://busikm.pl/pomoc/ksef-dla-przewoznika-2027
 - Poradnik: tachograf w busie 2,5-3,5 t od 1 lipca 2026: https://busikm.pl/pomoc/tachograf-w-busie-od-lipca-2026

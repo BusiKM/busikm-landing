@@ -118,6 +118,10 @@ const nextConfig: NextConfig = {
         destination: 'https://app.busikm.pl/polityka-prywatnosci',
         permanent: true,
       },
+      // Rolki oglądasz tylko na Facebooku (decyzja z 16.12.2026). Adres był
+      // w opisach rolek i w Google, więc prowadzi na profil zamiast na 404.
+      { source: '/rolki', destination: 'https://www.facebook.com/busikm', permanent: true },
+      { source: '/en/reels', destination: 'https://www.facebook.com/busikm', permanent: true },
       // Google Play wymaga publicznego adresu usuwania konta; strona żyje w aplikacji webowej.
       {
         source: '/usuwanie-konta',

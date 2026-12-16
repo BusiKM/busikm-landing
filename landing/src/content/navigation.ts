@@ -64,7 +64,7 @@ export type NavEntry =
 type Teksty = {
   coRobi: NavGroup[];
   dlaKogo: NavGroup[];
-  menu: { coRobi: string; dlaKogo: string; cennik: string; rolki: string; pomoc: string };
+  menu: { coRobi: string; dlaKogo: string; cennik: string; pomoc: string };
   promo: { label: string; benefit: string };
   pomoc: NavLeaf[];
   rolesNote: string;
@@ -181,7 +181,6 @@ const TEKSTY: Tlumaczenia<Teksty> = {
       coRobi: 'Co robi',
       dlaKogo: 'Dla kogo',
       cennik: 'Cennik',
-      rolki: 'Rolki',
       pomoc: 'Pomoc',
     },
     promo: {
@@ -206,7 +205,6 @@ const TEKSTY: Tlumaczenia<Teksty> = {
       items: [
         { href: '/program-tms-dla-busow', label: 'Program TMS dla busów', benefit: '' },
         { href: '/cennik', label: 'Cennik', benefit: '' },
-        { href: '/rolki', label: 'Rolki', benefit: '' },
         { href: '/demo', label: 'Demo', benefit: '' },
         { href: '/pomoc', label: 'Pomoc', benefit: '' },
         { href: '/kontakt', label: 'Kontakt', benefit: '' },
@@ -342,7 +340,6 @@ const TEKSTY: Tlumaczenia<Teksty> = {
       coRobi: 'Features',
       dlaKogo: 'Who it’s for',
       cennik: 'Pricing',
-      rolki: 'Reels',
       pomoc: 'Help',
     },
     promo: {
@@ -367,7 +364,6 @@ const TEKSTY: Tlumaczenia<Teksty> = {
       items: [
         { href: '/program-tms-dla-busow', label: 'Van TMS', benefit: '' },
         { href: '/cennik', label: 'Pricing', benefit: '' },
-        { href: '/rolki', label: 'Reels', benefit: '' },
         { href: '/demo', label: 'Demo', benefit: '' },
         { href: '/pomoc', label: 'Help', benefit: '' },
         { href: '/kontakt', label: 'Contact', benefit: '' },
@@ -442,8 +438,6 @@ export function nawigacja(jezyk: Jezyk) {
     },
     { kind: 'mega', label: t.menu.dlaKogo, href: '/dla-kogo', groups: t.dlaKogo, cards: true },
     { kind: 'link', href: '/cennik', label: t.menu.cennik },
-    // Rolki mówią po polsku – po angielsku prowadzi do nich tylko stopka.
-    ...(jezyk === 'pl' ? [{ kind: 'link' as const, href: '/rolki', label: t.menu.rolki }] : []),
     {
       kind: 'mega',
       label: t.menu.pomoc,

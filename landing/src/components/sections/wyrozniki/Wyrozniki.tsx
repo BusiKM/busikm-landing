@@ -12,9 +12,7 @@ import { SLAJDY } from './slajdy';
  *
  * Warstwa z filmem: `<dialog>` z `showModal()` daje pułapkę fokusu, Esc
  * i wyłączenie reszty strony dla czytników. Film rusza od początku
- * z dźwiękiem, bo otwarcie jest kliknięciem. Odtwarzacz rolek
- * (`pages/rolki/Odtwarzacz`) nie pasuje: jest pionowy, z kolejką i opisem,
- * a tu wystarczą natywne kontrolki.
+ * z dźwiękiem, bo otwarcie jest kliknięciem.
  */
 export function Wyrozniki({
   teksty,
